@@ -155,6 +155,7 @@ h2{font-size:18px;font-weight:900;margin:22px 0 8px}
 .row button{padding:10px 16px;border-radius:12px;font-weight:800;min-height:44px;border:1px solid var(--line)}
 .row .pri{background:var(--tom);color:#fff;border-color:var(--tom)}
 .gear{padding:6px 8px}
+body.adm header h1::after{content:"admin";font-size:11px;font-weight:900;background:#ffd23f;color:#111;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
 .set{display:grid;gap:2px}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}
 .srow small{display:block;font-weight:600;color:var(--mute);font-size:13px}
@@ -530,7 +531,7 @@ const renderFoco=()=>{const ts=todaySess();$('s1').textContent=ts.reduce((a,s)=>
  const open=S.tasks.filter(x=>!x.done);if(T().taskId&&!open.some(x=>x.id===T().taskId))T().taskId='';
  $('tsel').innerHTML='<option value="">Escolha a tarefa</option>'+open.map(x=>`<option value="${esc(x.id)}"${x.id===T().taskId?' selected':''}>${esc(x.t)}</option>`).join('');
  $('c-f').value=S.cfg.f;$('c-s').value=S.cfg.s;$('c-l').value=S.cfg.l;
- $('cn').textContent=S.coins;$('gm').textContent=Math.floor(S.gameMs/M);drawTimer()};
+ $('cn').textContent=S.coins;$('gm').textContent=gmTxt();drawTimer()};
 let filt='p';
 const renderTasks=()=>{const sks=S.skills||[];$('tskw').hidden=!sks.length;const cv=$('tsk').value;$('tsk').innerHTML='<option value="">Nenhuma</option>'+sks.map(k=>`<option value="${esc(k.id)}">${esc(k.n)}</option>`).join('');$('tsk').value=sks.some(k=>k.id===cv)?cv:'';
  const skn=id=>{const k=sks.find(q=>q.id===id);return k?`<span class="skchip" style="--c:${k.col}">${esc(k.n)}</span> `:''};const l=S.tasks.filter(x=>filt==='p'?!x.done:x.done).sort((a,b)=>filt==='p'?a.at-b.at:b.doneAt-a.doneAt);
@@ -545,7 +546,7 @@ const drawSky=()=>{const sky=$('sky');if(drag)return;sky.querySelectorAll('.bub'
 const renderIdeas=()=>{const q=$('is').value.trim().toLowerCase();const l=S.ideas.filter(x=>x.t.toLowerCase().includes(q)).sort((a,b)=>b.at-a.at);
  $('il').innerHTML=l.length?l.map(x=>`<div class="idea"><div><p>${esc(x.t)}</p><span class="meta">${new Date(x.at).toLocaleDateString('pt-BR')} às ${hm(x.at)}</span></div><button class="chip" data-id="${esc(x.id)}">Abrir</button></div>`).join(''):'<p class="empty">Nenhuma ideia ainda. Solte a primeira lá em cima.</p>';
  if($('v-ideias').classList.contains('on'))drawSky()};
-const renderAll=()=>{renderFoco();renderTasks();renderIdeas();save()};
+const renderAll=()=>{document.body.classList.toggle('adm',!!S.admin);renderFoco();renderTasks();renderIdeas();save()};
 
 /* ---------- ideia aberta ---------- */
 const openIdea=(id,dec)=>{const x=S.ideas.find(i=>i.id===id);if(!x)return;
@@ -610,13 +611,14 @@ const initFarm=()=>{window.Evo.init(S);window.FarmGame.init(S);window.FishGame.i
 /* ---------- tempo de jogo ---------- */
 let playing=null,lastTick=0;
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const leftTxt=()=>mmss(S.gameMs)+' de lazer';
-const openGame=k=>{if(S.gameMs<=0){$('lock').classList.add('on');return}playing=k;lastTick=Date.now();$('hub').hidden=true;$('farm').hidden=k!=='farm';$('lake').hidden=k!=='lake';$('ttl').textContent=k==='farm'?'Fazenda':'Lago noturno';
+const leftTxt=()=>S.admin?'Admin · sem limite':mmss(S.gameMs)+' de lazer';
+const gmTxt=()=>S.admin?'∞':Math.floor(S.gameMs/M);
+const openGame=k=>{if(S.gameMs<=0&&!S.admin){$('lock').classList.add('on');return}playing=k;lastTick=Date.now();$('hub').hidden=true;$('farm').hidden=k!=='farm';$('lake').hidden=k!=='lake';$('ttl').textContent=k==='farm'?'Fazenda':'Lago noturno';
  $('fl').textContent=$('ll').textContent=leftTxt();API.coins();(k==='farm'?window.FarmGame:window.FishGame).open(API)};
 const closeGame=()=>{if(!playing)return;window.FarmGame.close();window.FishGame.close();playing=null;close();$('hub').hidden=false;$('farm').hidden=true;$('lake').hidden=true;$('ttl').textContent='Jogos';save();renderGames()};
-const renderGames=()=>{$('wl').textContent=Math.floor(S.gameMs/M)+' min '+String(Math.floor(S.gameMs%M/1000)).padStart(2,'0')+'s';$('gm').textContent=Math.floor(S.gameMs/M)};
-setInterval(()=>{if(!playing)return;const n=Date.now();if(document.hidden){lastTick=n;return}S.gameMs=Math.max(0,S.gameMs-(n-lastTick));lastTick=n;$('fl').textContent=$('ll').textContent=leftTxt();$('gm').textContent=Math.floor(S.gameMs/M);
- if(S.gameMs<=0){closeGame();$('lock').classList.add('on')}save()},1000);
+const renderGames=()=>{$('wl').textContent=S.admin?'Sem limite':Math.floor(S.gameMs/M)+' min '+String(Math.floor(S.gameMs%M/1000)).padStart(2,'0')+'s';$('gm').textContent=gmTxt();document.body.classList.toggle('adm',!!S.admin)};
+setInterval(()=>{if(!playing)return;const n=Date.now();if(document.hidden){lastTick=n;return}if(!S.admin)S.gameMs=Math.max(0,S.gameMs-(n-lastTick));lastTick=n;$('fl').textContent=$('ll').textContent=leftTxt();$('gm').textContent=gmTxt();
+ if(S.gameMs<=0&&!S.admin){closeGame();$('lock').classList.add('on')}save()},1000);
 $('g-farm').onclick=()=>openGame('farm');$('g-lake').onclick=()=>openGame('lake');$('fx').onclick=$('lx').onclick=closeGame;
 $('lgo').onclick=()=>{$('lock').classList.remove('on');go('foco')};
 
@@ -624,6 +626,8 @@ $('lgo').onclick=()=>{$('lock').classList.remove('on');go('foco')};
 let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const ADM='8913d9e035481d11bb8afb143eb7dd409354b6d557d8e39ed889d38f64ad2408';
+const sha=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('foco-vini:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}};
 const SAMPLE_IDS=['a','b','c','i1','i2','i3'];
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim().replace(/\s+/g,'')))));
@@ -636,6 +640,8 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  <label class="srow"><span>Notificações<small>${perm==='granted'?'Permitidas neste aparelho':perm==='denied'?'Bloqueadas: libere nas configurações do navegador':'Avisa quando o foco acabar, mesmo com o app em segundo plano'}</small></span><input type="checkbox" class="sw2" id="p-notif" ${p.notif&&perm==='granted'?'checked':''}></label>
  <label class="srow"><span>Tela sempre ligada no foco<small>Evita a tela apagar durante a sessão</small></span><input type="checkbox" class="sw2" id="p-wake" ${p.wake?'checked':''}></label>
  </div>
+ <h4>Modo admin</h4>
+ <div class="inst" id="admw">${S.admin?'<b>Ativo:</b> jogos sem limite de tempo. <button class="chip" id="admx">Sair do modo admin</button>':'<div style="display:flex;gap:8px"><input id="admp" type="password" inputmode="numeric" autocomplete="off" placeholder="Senha" aria-label="Senha do modo admin" style="flex:1;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="chip" id="admg">Ativar</button></div>'}</div>
  <h4>Instalar no celular</h4>
  <div class="inst">${standalone()?'O app já está instalado e rodando como app.':instEv?'<button class="pri wide" id="p-inst">Instalar agora</button>':isIOS?'<b>iPhone:</b><ol><li>Abra este endereço no Safari.</li><li>Toque em Compartilhar (quadrado com seta).</li><li>Toque em "Adicionar à Tela de Início".</li></ol>':'<b>Android:</b><ol><li>Abra este endereço no Chrome.</li><li>Toque no menu ⋮.</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li></ol>'}</div>
  <h4>Backup dos seus dados</h4>
@@ -656,6 +662,9 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  $('p-rest').onclick=()=>{$('p-area').innerHTML='<textarea class="bk" id="bkr" placeholder="Cole aqui o backup"></textarea><button class="pri wide" id="bkg" style="margin-top:8px">Restaurar (substitui os dados deste aparelho)</button>';
   $('bkg').onclick=()=>{let d;try{d=dec($('bkr').value)}catch(x){return toast('Esse texto não parece um backup válido.')}if(!d||!Array.isArray(d.tasks))return toast('Esse texto não parece um backup válido.');const old=S;S=d;load(S);renderAll();applyTheme();close();toast('Dados restaurados!',()=>{S=old;renderAll();applyTheme()})}};
  if($('p-clean'))$('p-clean').onclick=()=>{const keep=S.tasks.filter(t=>!SAMPLE_IDS.includes(t.id)),ki=S.ideas.filter(i=>!SAMPLE_IDS.includes(i.id)),ot=S.tasks,oi=S.ideas;S.tasks=keep;S.ideas=ki;if(SAMPLE_IDS.includes(T().taskId))T().taskId='';renderAll();close();toast('Exemplos apagados',()=>{S.tasks=ot;S.ideas=oi;renderAll()})};
+ const admOff=()=>{S.admin=false;save();renderGames();if(playing&&S.gameMs<=0){closeGame();$('lock').classList.add('on')}else if(playing)$('fl').textContent=$('ll').textContent=leftTxt();close();toast('Modo admin desligado. Tempo de lazer normal.')};
+ if($('admx'))$('admx').onclick=admOff;
+ if($('admg')){const tryA=async()=>{const h=await sha($('admp').value.trim());if(h!==ADM){$('admp').value='';return toast('Senha incorreta')}S.admin=true;save();renderGames();if(playing)$('fl').textContent=$('ll').textContent=leftTxt();close();toast('Modo admin ativo: jogos sem limite.')};$('admg').onclick=tryA;$('admp').onkeydown=e=>{if(e.key==='Enter')tryA()}}
  $('mc').onclick=close};
 $('cfg').onclick=openCfg;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T().running)wake(true)});
