@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Foco">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, warm and encouraging, never noisy
    IDEA a kitchen tomato timer that became a pocket companion
@@ -38,7 +38,7 @@ h1{font-size:22px;font-weight:900;margin:0;letter-spacing:-.02em;white-space:now
 .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:inset -2px -2px 0 #c98d00}
 main{overflow-y:auto;overscroll-behavior:contain}
 .view{display:none;padding:0 16px 24px}.view.on{display:block}
-nav{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
+nav{display:grid;grid-template-columns:repeat(8,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
 nav button{padding:10px 1px 12px;display:grid;justify-items:center;gap:2px;font-size:11.5px;letter-spacing:-.01em;font-weight:800;color:var(--mute);min-height:56px}
 nav button svg{width:23px;height:23px}
 nav button.on{color:var(--tom)}
@@ -431,7 +431,8 @@ body.adm header h1::after{content:"admin";font-size:11px;font-weight:900;backgro
 .tsk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute);margin:-6px 0 10px}
 .tsk select{font-size:15px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .skchip{display:inline-block;font-size:12px;font-weight:800;padding:0 7px;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,transparent);color:var(--ink)}
-nav button{font-size:12px!important}
+nav button{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:400px){nav button{font-size:9.5px!important;letter-spacing:-.03em}nav button svg{width:21px;height:21px}}
 .endov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:var(--fieldbg,linear-gradient(170deg,var(--tom),var(--tomd)));color:#fff;text-align:center}
 .endov.on{display:grid;animation:endin .35s ease-out}
 @keyframes endin{from{opacity:0;transform:scale(1.04)}}
@@ -507,6 +508,75 @@ nav button{font-size:12px!important}
 .hcols{display:flex;gap:8px;flex-wrap:wrap}.hcols button{width:30px;height:30px;border-radius:50%;border:3px solid transparent}.hcols button.on{border-color:var(--ink)}
 .early{display:block;margin:10px auto 0;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;font-weight:900;font-size:15px;border:2px solid rgba(255,255,255,.6)}
 .log .ear{font-size:12px;font-weight:800;color:var(--tom);margin-left:4px}
+
+/* hábito → foco, etapas */
+.hfoot{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;padding-top:4px;border-top:1px dashed var(--line)}
+.hfoot button{font-size:13px;font-weight:800;padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);min-height:34px}
+.hfoot .hfoc{background:var(--c);color:#fff;border-color:transparent}
+.hbadge{display:inline-block;font-size:12px;font-weight:800;padding:0 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 28%,transparent);color:var(--ink)}
+.stpc{font-size:12px;font-weight:800;color:var(--ink)}
+.hlsel{display:grid;gap:4px;font-weight:700;font-size:14px}.hlsel select{font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.stl{display:grid;gap:6px}
+.strow{display:grid;grid-template-columns:26px 1fr 52px 30px 30px 30px;gap:4px;align-items:center}
+.strow input,.stadd input{font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);width:100%}
+.strow button{height:34px;border-radius:8px;background:var(--card);font-weight:900}.strow button:disabled{opacity:.3}
+.stn{width:24px;height:24px;border-radius:50%;background:var(--tom);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
+.strow.ok .stn{background:#2f9e44}
+.stadd{display:grid;grid-template-columns:1fr 60px 44px;gap:6px}.stadd .pri{font-size:22px;border-radius:10px}
+.fsteps{width:100%;max-width:420px;background:rgba(0,0,0,.14);border-radius:14px;padding:10px 12px;display:grid;gap:6px;text-align:left}
+.fsh{display:flex;align-items:center;gap:8px;font-size:14px}.fsh span{opacity:.85;font-weight:800;margin-right:auto}
+.fsh button{color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
+.fstep{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;color:#fff;text-align:left;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.08);font-weight:700;font-size:15px}
+.fstep i{font-style:normal;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font-size:12px;font-weight:900}
+.fstep small{font-size:12px;opacity:.85}
+.fstep.cur{background:rgba(255,255,255,.22);outline:2px solid rgba(255,255,255,.6)}
+.fstep.ok span{text-decoration:line-through;opacity:.7}.fstep.ok i{background:#fff;color:var(--tomd);border-color:#fff}
+/* mapa (estilo Excalidraw) */
+body.onmap main{overflow:hidden}
+#v-mapa.on{display:block;height:100%;padding:0}
+.mwrap{position:relative;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:light-dark(#fff,#121212)}
+.mwrap canvas{display:block;touch-action:none}
+.mtools,.mtop .mbtn,.mgrp,.mprops{background:light-dark(#fff,#232329);border-radius:10px;box-shadow:0 0 0 1px light-dark(#e9ecef,#2e2e35),0 2px 8px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}
+.mtools{position:absolute;top:8px;left:8px;display:flex;gap:2px;padding:4px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:calc(100% - 16px)}
+.mempty[hidden],.mprops[hidden]{display:none!important}
+.mtools::-webkit-scrollbar{display:none}
+.mtools button{flex:none;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;color:light-dark(#1b1b1f,#e3e3e8)}
+.mtools button svg,.mbtn svg,.mgrp svg,.mprops svg{width:19px;height:19px}
+.mtools button.on{background:light-dark(#e0dfff,#403e6a);color:light-dark(#4440bf,#d0ceff)}
+.mtop{position:absolute;bottom:8px;right:8px;display:flex;gap:6px}
+.mbtn{display:flex;align-items:center;gap:6px;height:40px;padding:0 9px;font-size:13px;font-weight:800;color:light-dark(#1b1b1f,#e3e3e8);max-width:130px}
+@media(max-width:430px){.mbtn span{display:none}}
+.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbot{position:absolute;left:8px;bottom:8px;display:flex;gap:8px}
+.mgrp{display:flex;align-items:center;padding:2px}
+.mgrp button{min-width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:18px;font-weight:700;color:light-dark(#1b1b1f,#e3e3e8)}
+#mzv{font-size:13px;min-width:52px}
+.mprops{position:absolute;left:8px;right:8px;bottom:56px;z-index:2;padding:8px 10px;display:grid;gap:6px;max-height:42%;overflow-y:auto;color:light-dark(#1b1b1f,#e3e3e8)}
+@media(min-width:520px){.mprops{right:auto;width:300px;top:60px;bottom:auto;max-height:calc(100% - 130px)}}
+.mpr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mpr>span{font-size:11px;font-weight:800;opacity:.65;width:62px;flex:none}
+.mpr .sw{width:26px;height:26px;border-radius:6px;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.mpr .sw.tr{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0/10px 10px}
+.mpr .sw.on{box-shadow:0 0 0 2px light-dark(#fff,#232329),0 0 0 4px #6965db}
+.mpr .pb{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:light-dark(#f1f0ff,#2e2d39)}
+.mpr .pb.tx{font-size:13px;font-weight:900}
+.mpr .pb.on{background:light-dark(#e0dfff,#403e6a);box-shadow:inset 0 0 0 1px #6965db}
+.mpr .pb.dl{color:#e03131}
+.mref{padding-bottom:6px;border-bottom:1px solid light-dark(#eee,#33333a)}
+.mref b{width:100%;font-size:14px}
+.mref button{font-size:13px;font-weight:800;padding:6px 10px;border-radius:99px;background:light-dark(#f1f0ff,#2e2d39)}
+.mref .mfoc{background:var(--tom);color:#fff}
+.mempty{position:absolute;inset:auto 16px 50% 16px;transform:translateY(50%);margin:auto;max-width:340px;display:grid;gap:8px;text-align:center;justify-items:center;padding:20px;border-radius:16px;font-family:Kalam,Nunito,cursive;color:light-dark(#555,#bbb)}
+.mempty b{font-size:22px;color:light-dark(#1b1b1f,#eee)}
+.mempty .pri{font-family:Nunito,system-ui;margin-top:6px}
+.mhint{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:light-dark(#1b1b1f,#e3e3e8);color:light-dark(#fff,#111);font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.mhint.on{opacity:.9}
+.medit{position:absolute;border:0;outline:1px dashed #6965db;background:transparent;resize:none;overflow:hidden;padding:0;margin:0;z-index:3;white-space:pre-wrap}
+.mhl{display:grid;gap:8px}
+.mhi{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:var(--card);border-left:5px solid var(--c)}
+.mhi span{display:grid;margin-right:auto}.mhi small{color:var(--mute);font-size:12px}
+.mhi i{display:none}
+.mmenu{display:grid;gap:6px}.mmenu button{text-align:left;padding:12px;border-radius:12px;background:var(--card);font-weight:800}
 </style>
 </head>
 <body>
@@ -540,6 +610,7 @@ nav button{font-size:12px!important}
         </div>
         <button class="early" id="ely" hidden>Terminei antes do tempo</button>
         <div class="linked" id="lnk"><label for="tsel">Trabalhando em</label><select id="tsel"></select></div>
+        <div class="fsteps" id="fst" hidden></div>
       </div>
       <div class="stats">
         <div class="stat"><b id="s1">0</b><span>min de foco hoje</span></div>
@@ -581,6 +652,7 @@ nav button{font-size:12px!important}
       <div id="evo-dev" hidden></div>
     </section>
     <section class="view" id="v-feed"><div id="feed"></div></section>
+    <section class="view" id="v-mapa"></section>
     <section class="view" id="v-jogos">
       <div id="hub">
         <div class="wallet"><div><b id="wallm">0 min</b><span>de jogo guardados</span></div><span>30 min de foco = 10 min de lazer</span></div>
@@ -626,6 +698,7 @@ nav button{font-size:12px!important}
     <button data-v="evo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8 8l3 7M16 8l-3 7M8.5 7h7"/></svg>Evolução</button>
     <button data-v="jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15.5 12h.01M18 14h.01"/></svg>Jogos</button>
     <button data-v="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14 15.5c.9-.7 2-1 3-1 2 0 3.7 1.2 4.3 3.5"/></svg>Feed</button>
+    <button data-v="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="14.5" y="15.5" width="7" height="5" rx="1.5"/><path d="M9.5 6c5 0 5.5 3 5 7.5M12.5 11.5l2 2.2 2-2"/></svg>Mapa</button>
   </nav>
 </div>
 
@@ -641,6 +714,7 @@ nav button{font-size:12px!important}
 <script src="feed.js"></script>
 <script src="habits.js"></script>
 <script src="evolution.js"></script>
+<script src="map.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -665,8 +739,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 
 /* ---------- navegação ---------- */
-const names={foco:'Foco',tarefas:'Tarefas',habitos:'Hábitos',ideias:'Ideias',evo:'Evolução',jogos:'Jogos',feed:'Feed'};
-const go=v=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('ttl').textContent=names[v];if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v!=='jogos')closeGame();else renderGames();if(v==='ideias')drawSky();if(v==='evo')window.Evo.open(API);if(v==='habitos')window.Habits.open(API);if(v==='feed')window.Feed.open(API)};
+const names={foco:'Foco',tarefas:'Tarefas',habitos:'Hábitos',ideias:'Ideias',evo:'Evolução',jogos:'Jogos',feed:'Feed',mapa:'Mapa'};
+const go=v=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('ttl').textContent=names[v];if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v!=='jogos')closeGame();else renderGames();if(v==='ideias')drawSky();if(v==='evo')window.Evo.open(API);if(v==='habitos')window.Habits.open(API);if(v==='feed')window.Feed.open(API);document.body.classList.toggle('onmap',v==='mapa');if(v==='mapa')window.Mapa.open(API);else window.Mapa.hide()};
 
 /* ---------- toast com desfazer ---------- */
 let undo=null,tT;
@@ -724,7 +798,7 @@ const credit=ms=>{const t=T(),min=Math.max(1,Math.round(ms/M)),plan=Math.round(t
 const elapsed=()=>T().phase==='foco'?Math.max(0,T().total-remaining()):0;
 const toPause=()=>{const t=T();t.running=false;wake(false);t.cycle++;const next=t.cycle%4===0?'longa':'curta';setPhase(next);return next};
 const earlyDone=()=>{const t=T(),el=elapsed();if(el<30e3||!t.taskId)return false;t.running=false;const{task,min,earn,plan}=credit(el);
- if(task&&!task.done){task.done=true;task.doneAt=Date.now()}filt='d';const next=toPause();chime();endScreen(task,min,earn,next,plan);renderAll();return true};
+ if(task&&!task.done){task.done=true;task.doneAt=Date.now();doneHook(task)}filt='d';const next=toPause();chime();endScreen(task,min,earn,next,plan);renderAll();return true};
 const finish=()=>{const t=T();t.running=false;wake(false);chime();const wasF=t.phase==='foco';notify(wasF?'Foco concluído!':'Pausa acabou',wasF?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.');
  if(t.phase==='foco'){const{task,min,earn}=credit(t.total);
   let next=null;t.cycle++;next=t.cycle%4===0?'longa':'curta';
@@ -740,7 +814,7 @@ const endScreen=(task,min,earn,next,early)=>{const ov=$('endov');
  <div class="endb">${task&&!task.done?`<button class="ey" id="e-yes">Sim, finalizei</button><button class="en" id="e-no">Ainda não</button>`:`<button class="ey" id="e-ok">Continuar</button>`}</div></div>`;
  ov.classList.add('on');
  const after=msg=>{ov.classList.remove('on');renderAll();if(msg)toast(msg);if(next)modal(`<h3>Hora da pausa</h3><p>${next==='longa'?'Pausa longa':'Pausa curta'}: levanta, bebe água, respira.</p><div class="row"><button id="mx">Depois</button><button id="mc" class="pri">Iniciar pausa</button></div>`),$('mc').onclick=()=>{close();start()},$('mx').onclick=close};
- if($('e-yes'))$('e-yes').onclick=()=>{task.done=true;task.doneAt=Date.now();if(T().taskId===task.id)T().taskId='';filt='d';save();after('Tarefa concluída e movida para Feitas!')};
+ if($('e-yes'))$('e-yes').onclick=()=>{task.done=true;task.doneAt=Date.now();doneHook(task);if(T().taskId===task.id)T().taskId='';filt='d';save();after('Tarefa concluída e movida para Feitas!')};
  if($('e-no'))$('e-no').onclick=()=>after('Tudo bem. A tarefa continua vinculada para o próximo bloco.');
  if($('e-ok'))$('e-ok').onclick=()=>after(early?'Tarefa concluída e movida para Feitas!':'')};
 const start=()=>{const t=T();if(t.rem<=0)t.rem=t.total;t.endAt=Date.now()+t.rem;t.running=true;wake(true);save();drawTimer()};
@@ -754,12 +828,12 @@ const renderFoco=()=>{const ts=todaySess();$('s1').textContent=ts.reduce((a,s)=>
  $('log').innerHTML=ts.length?ts.slice().reverse().map(s=>`<li><span>${esc(s.title)} · ${s.min} min${s.plan?`<span class="ear">de ${s.plan} · terminou antes</span>`:''}</span><time>${hm(s.at)}</time></li>`).join(''):'<li><span>Nenhuma sessão ainda. A primeira é a mais difícil.</span></li>';
  const open=S.tasks.filter(x=>!x.done);if(T().taskId&&!open.some(x=>x.id===T().taskId))T().taskId='';
  $('tsel').innerHTML='<option value="">Escolha a tarefa</option>'+open.map(x=>`<option value="${esc(x.id)}"${x.id===T().taskId?' selected':''}>${esc(x.t)}</option>`).join('');
- $('c-f').value=S.cfg.f;$('c-s').value=S.cfg.s;$('c-l').value=S.cfg.l;
+ renderSteps();$('c-f').value=S.cfg.f;$('c-s').value=S.cfg.s;$('c-l').value=S.cfg.l;
  $('cn').textContent=S.coins;$('gm').textContent=gmTxt();drawTimer()};
 let filt='p';
 const renderTasks=()=>{const sks=S.skills||[];$('tskw').hidden=true;const cv=$('tsk').value;$('tsk').innerHTML='<option value="">Nenhuma</option>'+sks.map(k=>`<option value="${esc(k.id)}">${esc(k.n)}</option>`).join('');$('tsk').value=sks.some(k=>k.id===cv)?cv:'';
  const skn=()=>'';const l=S.tasks.filter(x=>filt==='p'?!x.done:x.done).sort((a,b)=>filt==='p'?a.at-b.at:b.doneAt-a.doneAt);
- $('tl').innerHTML=l.length?l.map(x=>`<div class="task${x.done?' done':''}" data-id="${esc(x.id)}"><button class="chk" data-a="tog" aria-label="Concluir">${x.done?'✓':''}</button><div><div class="tt" data-a="ed">${esc(x.t)}</div><div class="meta">${skn(x.skillId)}<span class="toms">${'●'.repeat(Math.min(x.pomos||0,8))}</span> ${x.pomos||0} sessões${x.done&&x.doneAt?' · feita '+hm(x.doneAt):''}</div></div><div class="acts">${x.done?'':'<button class="focar" data-a="foc">Focar</button>'}<button class="del" data-a="del" aria-label="Apagar">✕</button></div></div>`).join(''):`<p class="empty">${filt==='p'?'Nada pendente. Adicione a próxima coisa que você está adiando.':'Nenhuma tarefa feita ainda.'}</p>`;
+ $('tl').innerHTML=l.length?l.map(x=>`<div class="task${x.done?' done':''}" data-id="${esc(x.id)}"><button class="chk" data-a="tog" aria-label="Concluir">${x.done?'✓':''}</button><div><div class="tt" data-a="ed">${esc(x.t)}</div><div class="meta">${habOf(x)?`<span class="hbadge" style="--c:${habOf(x).col}">${esc(habOf(x).n)} · todo dia</span> `:''}${(x.steps||[]).length?`<span class="stpc">${stepsDone(x)}/${x.steps.length} etapas</span> `:''}${skn(x.skillId)}<span class="toms">${'●'.repeat(Math.min(x.pomos||0,8))}</span> ${x.pomos||0} sessões${x.done&&x.doneAt?' · feita '+hm(x.doneAt):''}</div></div><div class="acts">${x.done?'':'<button class="focar" data-a="foc">Focar</button>'}<button class="del" data-a="del" aria-label="Apagar">✕</button></div></div>`).join(''):`<p class="empty">${filt==='p'?'Nada pendente. Adicione a próxima coisa que você está adiando.':'Nenhuma tarefa feita ainda.'}</p>`;
  $('f-p').classList.toggle('on',filt==='p');$('f-d').classList.toggle('on',filt==='d')};
 const drawSky=()=>{const sky=$('sky');if(drag)return;sky.querySelectorAll('.bub').forEach(b=>b.remove());let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
  const list=S.ideas.slice().sort((a,b)=>b.at-a.at).slice(0,6);
@@ -770,7 +844,21 @@ const drawSky=()=>{const sky=$('sky');if(drag)return;sky.querySelectorAll('.bub'
 const renderIdeas=()=>{const q=$('is').value.trim().toLowerCase();const l=S.ideas.filter(x=>x.t.toLowerCase().includes(q)).sort((a,b)=>b.at-a.at);
  $('il').innerHTML=l.length?l.map(x=>`<div class="idea"><div><p>${esc(x.t)}</p><span class="meta">${new Date(x.at).toLocaleDateString('pt-BR')} às ${hm(x.at)}</span></div><button class="chip" data-id="${esc(x.id)}">Abrir</button></div>`).join(''):'<p class="empty">Nenhuma ideia ainda. Solte a primeira lá em cima.</p>';
  if($('v-ideias').classList.contains('on'))drawSky()};
-const renderAll=()=>{document.body.classList.toggle('adm',!!S.admin);renderFoco();renderTasks();renderIdeas();save()};
+/* tarefas ligadas a hábitos voltam todo dia; concluir a tarefa marca o hábito do dia */
+const habOf=x=>x&&x.habitId&&(S.habits||[]).find(h=>h.id===x.habitId&&!h.archived);
+const renew=()=>{S.tasks.forEach(x=>{if(habOf(x)&&x.done&&x.doneAt&&!sameDay(x.doneAt)){x.done=false;x.doneAt=null}})};
+const doneHook=x=>{if(habOf(x)&&window.Habits.markDone(API,x.habitId))setTimeout(()=>toast('Hábito "'+habOf(x).n+'" feito hoje! Amanhã a tarefa volta sozinha.'),900)};
+const stepsDone=x=>(x.steps||[]).filter(s=>s.d===today()).length;
+const focusTask=id=>{const x=S.tasks.find(t=>t.id===id);if(!x)return;close();if(x.done){x.done=false;x.doneAt=null}
+ if(T().running&&T().taskId!==id){go('foco');return toast('Termine ou pause o foco atual antes de trocar de tarefa.')}
+ T().taskId=x.id;if(T().phase!=='foco'&&!T().running)setPhase('foco');renderAll();go('foco');if(!T().running)toast('"'+x.t+'" vinculada. Aperte Começar.')};
+const renderSteps=()=>{const x=S.tasks.find(t=>t.id===T().taskId),el=$('fst');if(!x||!(x.steps||[]).length){el.hidden=true;return}el.hidden=false;
+ const d=today(),cur=x.steps.findIndex(s=>s.d!==d);
+ el.innerHTML=`<div class="fsh"><b>Etapas</b><span>${stepsDone(x)}/${x.steps.length}</span><button id="fst-e">Editar</button><button id="fst-m">Mapa</button></div>`+x.steps.map((s,i)=>`<button class="fstep${s.d===d?' ok':''}${i===cur?' cur':''}" data-i="${i}"><i>${s.d===d?'✓':i+1}</i><span>${esc(s.t)}</span>${s.min?`<small>${s.min} min</small>`:''}</button>`).join('');
+ el.querySelectorAll('.fstep').forEach(b=>b.onclick=()=>{const s=x.steps[+b.dataset.i];s.d=s.d===d?null:d;save();renderSteps();if(navigator.vibrate)navigator.vibrate(20);
+  if(x.steps.every(q=>q.d===d))toast(T().running?'Todas as etapas feitas! Toque em "Terminei antes do tempo" para fechar.':'Todas as etapas de hoje feitas!')});
+ $('fst-e').onclick=()=>window.Habits.editSteps(API,x,renderSteps);$('fst-m').onclick=()=>{if(x.habitId){go('mapa');window.Mapa.focusHabit(x.habitId)}else go('mapa')}};
+const renderAll=()=>{renew();document.body.classList.toggle('adm',!!S.admin);renderFoco();renderTasks();renderIdeas();save()};
 
 /* ---------- ideia aberta ---------- */
 const openIdea=(id,dec)=>{const x=S.ideas.find(i=>i.id===id);if(!x)return;
@@ -808,15 +896,15 @@ $('cus').onclick=()=>{let slot=1;
 $('skp').onclick=()=>{const t=T();if(t.phase==='foco'){const el=elapsed();if(el>=30e3&&t.taskId){const r=credit(el);toPause();renderAll();toast(r.min+' min de foco contados. +'+r.earn+' min de lazer.')}else{t.cycle++;setPhase(t.cycle%4===0?'longa':'curta')}}else setPhase('foco')};
 $('ely').onclick=()=>{earlyDone()};
 ['f','s','l'].forEach(k=>$('c-'+k).onchange=e=>{S.cfg[k]=Math.min(120,Math.max(1,+e.target.value||1));if(!T().running)setPhase(T().phase);save()});
-$('tsel').onchange=e=>{T().taskId=e.target.value;$('lnk').classList.remove('need');save();drawTimer()};
+$('tsel').onchange=e=>{T().taskId=e.target.value;$('lnk').classList.remove('need');save();drawTimer();renderSteps()};
 $('tf').onsubmit=e=>{e.preventDefault();const v=$('ti').value.trim();if(!v)return;S.tasks.push({id:uid(),t:v,done:false,pomos:0,at:Date.now()});$('ti').value='';filt='p';renderAll()};
 $('f-p').onclick=()=>{filt='p';renderTasks()};$('f-d').onclick=()=>{filt='d';renderTasks()};
 $('tl').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const row=a.closest('.task'),x=S.tasks.find(t=>t.id===row.dataset.id);if(!x)return;
  if(a.dataset.a==='tog'&&!x.done&&x.id===T().taskId&&earlyDone())return;
- if(a.dataset.a==='tog'){x.done=!x.done;x.doneAt=x.done?Date.now():null;renderAll();if(x.done)toast('Tarefa concluída',()=>{x.done=false;x.doneAt=null;renderAll()})}
+ if(a.dataset.a==='tog'){x.done=!x.done;x.doneAt=x.done?Date.now():null;if(x.done)doneHook(x);renderAll();if(x.done)toast('Tarefa concluída',()=>{x.done=false;x.doneAt=null;renderAll()})}
  if(a.dataset.a==='foc'){if(!T().running){T().taskId=x.id;if(T().phase!=='foco')setPhase('foco')}renderAll();go('foco');if(!T().running)toast('Tarefa vinculada. Aperte Começar.')}
  if(a.dataset.a==='del'){const i=S.tasks.indexOf(x);S.tasks.splice(i,1);renderAll();toast('Tarefa apagada',()=>{S.tasks.splice(i,0,x);renderAll()})}
- if(a.dataset.a==='ed'){modal(`<h3>Editar tarefa</h3><textarea id="et" aria-label="Texto da tarefa"></textarea><div class="row"><button id="mx">Cancelar</button><button id="ms" class="pri">Salvar</button></div>`);$('et').value=x.t;$('mx').onclick=close;$('ms').onclick=()=>{const v=$('et').value.trim();if(v)x.t=v;renderAll();close()}}};
+ if(a.dataset.a==='ed'){modal(`<h3>Editar tarefa</h3>${habOf(x)?`<p class="meta">Ligada ao hábito <b>${esc(habOf(x).n)}</b>. Volta sozinha todo dia.</p>`:''}<textarea id="et" aria-label="Texto da tarefa"></textarea>${habOf(x)?`<button class="wide" id="mst">Etapas (${(x.steps||[]).length})</button>`:''}<div class="row"><button id="mx">Cancelar</button><button id="ms" class="pri">Salvar</button></div>`);$('et').value=x.t;$('mx').onclick=close;if($('mst'))$('mst').onclick=()=>{const v=$('et').value.trim();if(v)x.t=v;window.Habits.editSteps(API,x,renderAll)};$('ms').onclick=()=>{const v=$('et').value.trim();if(v)x.t=v;renderAll();close()}}};
 $('cf').onsubmit=e=>{e.preventDefault();const v=$('ci').value.trim();if(!v)return;S.ideas.push({id:uid(),t:v,at:Date.now()});$('ci').value='';renderAll();drawSky()};
 let drag=null;
 $('sky').addEventListener('pointerdown',e=>{const b=e.target.closest('.bub');if(!b)return;const r=b.getBoundingClientRect(),sr=$('sky').getBoundingClientRect();drag={b,id:b.dataset.id,x0:e.clientX,y0:e.clientY,ox:r.left-sr.left,oy:r.top-sr.top,mv:false};b.setPointerCapture(e.pointerId)});
@@ -832,8 +920,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T().runni
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(names[v])go(v)});
 
 /* ================= JOGOS ================= */
-const API={get S(){return S},save,toast,modal,close,esc,refreshTasks:()=>renderTasks(),coins:()=>{$('cn').textContent=S.coins;$('fc').textContent=S.coins;$('lc').textContent=S.coins;$('qc').textContent=S.coins}};
-const initFarm=()=>{window.Habits.init(S);window.Evo.init(S);window.FarmGame.init(S);window.FishGame.init(S);window.QuizGame.init(S);window.Feed.init(S);if(S.gameMs==null){S.gameMs=((S.gameMin||0)+10)*M;delete S.gameMin;S.coins+=20}};
+const API={get S(){return S},save,toast,modal,close,esc,go:v=>go(v),focusTask:id=>focusTask(id),refreshTasks:()=>{renew();renderTasks();renderFoco()},coins:()=>{$('cn').textContent=S.coins;$('fc').textContent=S.coins;$('lc').textContent=S.coins;$('qc').textContent=S.coins}};
+const initFarm=()=>{window.Habits.init(S);window.Evo.init(S);window.FarmGame.init(S);window.FishGame.init(S);window.QuizGame.init(S);window.Feed.init(S);window.Mapa.init(S);if(S.gameMs==null){S.gameMs=((S.gameMin||0)+10)*M;delete S.gameMin;S.coins+=20}};
 /* ---------- tempo de jogo ---------- */
 let playing=null,lastTick=0;
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
