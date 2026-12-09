@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e8432e">
-<title>Foco Vini</title>
+<title>Foco</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -613,11 +613,12 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const H=8*36e5,M=6e4;
 const sample=()=>{const n=Date.now();return{
  cfg:{f:25,s:5,l:15},coins:0,gameMin:0,combo:0,theme:'#e8432e',theme2:'',mixv:60,plant:'tomate',
- tasks:[{id:'a',t:'Estudar inglês: 1 capítulo',done:false,pomos:1,at:n-H},{id:'b',t:'Organizar o quarto',done:false,pomos:0,at:n-H+M},{id:'c',t:'Responder e-mails pendentes',done:true,pomos:1,at:n-2*H,doneAt:n-H}],
- ideas:[{id:'i1',t:'App que vira um jardim quando eu termino tarefas',at:n-3*H},{id:'i2',t:'Ligar pro dentista segunda',at:n-H},{id:'i3',t:'Vídeo curto sobre rotina da manhã',at:n-2*M}],
- sessions:[],timer:{mode:'pomo',phase:'foco',running:false,endAt:0,rem:25*M,total:25*M,cycle:0,taskId:'a',free:40},sample:true}};
+ tasks:[],
+ ideas:[],
+ sessions:[],timer:{mode:'pomo',phase:'foco',running:false,endAt:0,rem:25*M,total:25*M,cycle:0,taskId:'',free:40}}};
+const SAMPLE_IDS=['a','b','c','i1','i2','i3'];
 let S;
-const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});initFarm();applyTheme()};
+const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;if(!S.user&&!(S.sessions||[]).length&&S.tasks.every(t=>SAMPLE_IDS.includes(t.id))&&S.ideas.every(i=>SAMPLE_IDS.includes(i.id))){S.tasks=[];S.ideas=[];S.timer.taskId=''}S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});initFarm();applyTheme()};
 const applyTheme=()=>{const A=S.theme,B=S.theme2,r=document.documentElement.style,m=(S.mixv??60)/100;
  if(B){const acc=mix(A,B,m/2);r.setProperty('--tom',acc);r.setProperty('--fieldbg',`linear-gradient(160deg,${A} 0%,${mix(A,B,m*.5)} 45%,${mix(A,B,m)} 100%)`)}else{r.setProperty('--tom',A);r.removeProperty('--fieldbg')}
  document.querySelector('meta[name=theme-color]').content=A};
@@ -675,7 +676,7 @@ const drawTimer=()=>{const t=T(),r=remaining();$('clk').textContent=fmt(r);$('ar
  $('ph').textContent=t.phase==='foco'?'Foco · ciclo '+(t.cycle%4+1)+'/4':t.phase==='curta'?'Pausa curta':'Pausa longa';$('ph2').textContent='Pomodoro · '+GR().n;
  $('go').textContent=t.running?'Pausar':r<t.total?'Continuar':'Começar';
  $('go').classList.toggle('off',t.phase==='foco'&&!t.taskId&&!t.running);
- document.title=t.running?fmt(r)+' · Foco':'Foco Vini'};
+ document.title=t.running?fmt(r)+' · Foco':'Foco'};
 const finish=()=>{const t=T();t.running=false;wake(false);chime();const wasF=t.phase==='foco';notify(wasF?'Foco concluído!':'Pausa acabou',wasF?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.');
  if(t.phase==='foco'){const min=Math.round(t.total/M),task=S.tasks.find(x=>x.id===t.taskId);
   S.sessions.push({at:Date.now(),min,taskId:t.taskId||null,title:task?task.t:'Sem tarefa'});
@@ -778,7 +779,7 @@ $('sky').addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=nul
 $('sky').addEventListener('pointercancel',()=>{drag=null;$('drop').classList.remove('hot');drawSky()});
 $('il').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openIdea(b.dataset.id)};
 $('is').oninput=renderIdeas;
-$('mk').onclick=e=>{if(e.target===$('mk'))close()};
+$('mk').onclick=e=>{if(e.target===$('mk')&&S.user)close()};
 $('tu').onclick=()=>{if(undo)undo();undo=null;$('to').classList.remove('on')};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T().running&&remaining()<=0)finish()});
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(names[v])go(v)});
@@ -808,7 +809,6 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const ADM='8913d9e035481d11bb8afb143eb7dd409354b6d557d8e39ed889d38f64ad2408';
 const sha=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('foco-vini:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}};
-const SAMPLE_IDS=['a','b','c','i1','i2','i3'];
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim().replace(/\s+/g,'')))));
 const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permission:'indisponível';
@@ -822,6 +822,8 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  </div>
  <h4>Modo admin</h4>
  <div class="inst" id="admw">${S.admin?'<b>Ativo:</b> jogos sem limite de tempo. <button class="chip" id="admx">Sair do modo admin</button>':'<div style="display:flex;gap:8px"><input id="admp" type="password" inputmode="numeric" autocomplete="off" placeholder="Senha" aria-label="Senha do modo admin" style="flex:1;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="chip" id="admg">Ativar</button></div>'}</div>
+ ${S.admin?'<h4>Usuários</h4><div class="inst">Veja quem está usando o app. Só aparece no modo admin. <button class="chip" id="p-users">Ver usuários</button></div>':''}
+ <h4>Seu nome</h4><div class="inst">${esc(S.user?.name||'')} <button class="chip" id="p-name">Trocar</button></div>
  <h4>Instalar no celular</h4>
  <div class="inst">${standalone()?'O app já está instalado e rodando como app.':instEv?'<button class="pri wide" id="p-inst">Instalar agora</button>':isIOS?'<b>iPhone:</b><ol><li>Abra este endereço no Safari.</li><li>Toque em Compartilhar (quadrado com seta).</li><li>Toque em "Adicionar à Tela de Início".</li></ol>':'<b>Android:</b><ol><li>Abra este endereço no Chrome.</li><li>Toque no menu ⋮.</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li></ol>'}</div>
  <h4>Backup dos seus dados</h4>
@@ -845,12 +847,46 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  const admOff=()=>{S.admin=false;save();renderGames();if(playing&&S.gameMs<=0){closeGame();$('lock').classList.add('on')}else if(playing)setLeft();close();toast('Modo admin desligado. Tempo de lazer normal.')};
  if($('admx'))$('admx').onclick=admOff;
  if($('admg')){const tryA=async()=>{const h=await sha($('admp').value.trim());if(h!==ADM){$('admp').value='';return toast('Senha incorreta')}S.admin=true;save();renderGames();if(playing)setLeft();close();toast('Modo admin ativo: jogos sem limite.')};$('admg').onclick=tryA;$('admp').onkeydown=e=>{if(e.key==='Enter')tryA()}}
+ if($('p-users'))$('p-users').onclick=openUsers;
+ $('p-name').onclick=()=>askName(true);
  $('mc').onclick=close};
 $('cfg').onclick=openCfg;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T().running)wake(true)});
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
-const boot=d=>{load(d);renderAll();const v=location.hash.slice(1);go(names[v]?v:'foco')};
+/* ================= USUÁRIOS (nome, presença, painel admin) ================= */
+// Endereço do banco Firebase Realtime Database (grátis). Vazio = não envia nada.
+const DB='';
+const myStats=()=>({done:S.tasks.filter(t=>t.done).length,min:Math.round((S.sessions||[]).reduce((a,x)=>a+(x.min||0),0))});
+const devName=()=>{const u=navigator.userAgent;return /iphone/i.test(u)?'iPhone':/ipad/i.test(u)?'iPad':/android/i.test(u)?'Android':/windows/i.test(u)?'Windows':/mac/i.test(u)?'Mac':'Outro'};
+let lastPing=0;
+const ping=(force)=>{if(!DB||!S.user)return;const n=Date.now();if(!force&&n-lastPing<60e3)return;lastPing=n;const st=myStats();
+ const u={name:S.user.name,first:S.user.since,last:n,done:st.done,min:st.min,dev:devName(),app:standalone()?1:0};
+ try{fetch(DB.replace(/\/$/,'')+'/users/'+encodeURIComponent(S.user.id)+'.json',{method:'PUT',body:JSON.stringify(u),keepalive:true}).catch(()=>{})}catch(e){}};
+setInterval(()=>{if(!document.hidden)ping(true)},4*M);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ping()});
+const askName=edit=>{modal(`<h3>${edit?'Seu nome':'Bem-vindo ao Foco!'}</h3>${edit?'':(S.tasks.length||(S.sessions||[]).length)?'<p class="meta">Novidade: agora cada pessoa tem seu nome no app. Seus dados continuam aqui, só confirme como quer ser chamado.</p>':'<p class="meta">Aqui você transforma foco em recompensa: crie uma tarefa, foque nela e ganhe tempo de jogo. Tudo começa do zero e fica guardado só neste aparelho.</p>'}
+ <label class="srow" style="display:grid;gap:6px"><span>Como você quer ser chamado?</span><input id="unm" maxlength="24" autocomplete="name" value="${esc(S.user?.name||S.feed?.name||'')}" placeholder="Seu nome" style="font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></label>
+ <div class="row">${edit?'<button id="ux">Cancelar</button>':''}<button class="pri" id="uok">${edit?'Salvar':'Começar'}</button></div>`);
+ const ok=()=>{const v=$('unm').value.trim();if(!v){$('unm').focus();return toast('Digite seu nome')}
+  if(!S.user)S.user={id:uid()+uid(),since:Date.now()};S.user.name=v;if(S.feed)S.feed.name=v;save();close();ping(true);if(!edit)toast('Prontinho, '+v+'! Crie sua primeira tarefa.')};
+ $('uok').onclick=ok;$('unm').onkeydown=e=>{if(e.key==='Enter')ok()};if($('ux'))$('ux').onclick=close;setTimeout(()=>$('unm').focus(),50)};
+const ago=t=>{const d=Date.now()-t;if(d<6*M)return 'agora';if(d<36e5)return Math.round(d/M)+' min';if(d<864e5)return Math.round(d/36e5)+' h';return Math.round(d/864e5)+' d'};
+const openUsers=async()=>{if(!S.admin)return;
+ if(!DB)return modal('<h3>Usuários</h3><p class="meta">O banco online ainda não foi configurado.</p><div class="row"><button class="pri" id="mc2">Ok</button></div>'),$('mc2').onclick=close;
+ modal('<h3>Usuários</h3><p class="meta">Carregando…</p>');let d;
+ try{const r=await fetch(DB.replace(/\/$/,'')+'/users.json',{cache:'no-store'});d=await r.json()}catch(e){d=null}
+ if(!$('mk').classList.contains('on'))return;
+ const L=Object.entries(d||{}).map(([id,u])=>({id,...u})).filter(u=>u&&u.name).sort((a,b)=>(b.last||0)-(a.last||0));
+ const on=L.filter(u=>Date.now()-(u.last||0)<6*M).length;
+ const df=t=>t?new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'-';
+ modal(`<h3>Usuários</h3><p class="meta">${d===null?'Não consegui carregar agora. Verifique a internet.':L.length+' pessoa'+(L.length===1?'':'s')+' · '+on+' online agora'}</p>
+ <div style="display:grid;gap:8px;max-height:55vh;overflow:auto">${L.map(u=>{const live=Date.now()-(u.last||0)<6*M,me=S.user&&u.id===S.user.id;
+  return `<div class="inst" style="display:grid;gap:2px"><b>${live?'🟢 ':''}${esc(u.name)}${me?' (você)':''}</b><small class="meta" style="margin:0">Visto ${ago(u.last||0)==='agora'?'agora':'há '+ago(u.last||0)} · desde ${df(u.first)} · ${esc(u.dev||'')}${u.app?' (app instalado)':''}</small><small class="meta" style="margin:0">${u.done||0} tarefas feitas · ${Math.round((u.min||0)/6)/10} h de foco</small></div>`}).join('')}</div>
+ <div class="row"><button id="ur">Atualizar</button><button class="pri" id="mc2">Fechar</button></div>`);
+ $('ur').onclick=openUsers;$('mc2').onclick=close};
+
+const boot=d=>{load(d);renderAll();const v=location.hash.slice(1);go(names[v]?v:'foco');if(!S.user)askName(false);else ping(true)};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
