@@ -12,7 +12,9 @@ const events=()=>{const ev=[],ach=(window.Evo&&window.Evo.ACH)||[];
  for(const[id,at]of Object.entries(S.achv||{})){const a=ach.find(x=>x[0]===id);if(a)ev.push({id:'a-'+id,k:'ach',at,t:`Desbloqueou a conquista <b>${a[1]}</b>`,s:a[2]})}
  const done=S.tasks.filter(t=>t.done&&t.doneAt).sort((a,b)=>a.doneAt-b.doneAt),days=new Map();
  done.forEach((t,i)=>{const k=new Date(t.doneAt).toDateString();if(!days.has(k))days.set(k,{at:0,tasks:[],min:0,foc:0});const d=days.get(k);d.tasks.push(t.t);d.at=Math.max(d.at,t.doneAt);
-  const n=i+1,lv=LVN.find(l=>l[0]===n);if(lv&&n>0)ev.push({id:'b-'+n,k:'brain',at:t.doneAt+1,t:`O cérebro evoluiu para <b>${lv[1]}</b>`,s:`${n} neurônios acesos`})});
+});
+ (window.Evo&&window.Evo.neurons?window.Evo.neurons(S):[]).forEach((q,i)=>{const n=i+1,lv=LVN.find(l=>l[0]===n);if(lv&&n>0)ev.push({id:'b-'+n,k:'brain',at:q.at+1,t:`O cérebro evoluiu para <b>${lv[1]}</b>`,s:`${n} neurônios acesos`})});
+ Object.keys(S.hperf||{}).forEach(d=>ev.push({id:'h-'+d,k:'brain',at:S.hperf[d],t:'<b>Dia completo</b> de hábitos',s:'Um neurônio novo acendeu'}));
  S.sessions.forEach(x=>{const k=new Date(x.at).toDateString();if(!days.has(k))days.set(k,{at:0,tasks:[],min:0,foc:0});const d=days.get(k);d.min+=x.min||0;d.foc++;d.at=Math.max(d.at,x.at)});
  for(const[k,d]of days){const parts=[];if(d.tasks.length)parts.push(d.tasks.length+(d.tasks.length===1?' tarefa concluída':' tarefas concluídas'));if(d.foc)parts.push(d.foc+(d.foc===1?' foco':' focos')+' ('+d.min+' min)');
   ev.push({id:'d-'+k,k:'day',at:d.at,t:d.tasks.length>=3||d.min>=90?`Dia produtivo: <b>${parts.join(', ')}</b>`:`<b>${parts.join(', ')}</b>`,s:d.tasks.slice(-3).map(esc).join(' · ')})}

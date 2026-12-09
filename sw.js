@@ -1,6 +1,6 @@
 /* Funciona offline: guarda os arquivos do app e atualiza em segundo plano. */
-const V='foco-v7';
-const FILES=['./','./index.html','./growers.js','./farm.js','./fish.js','./evolution.js','./quiz.js','./feed.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-180.png'];
+const V='foco-v8';
+const FILES=['./','./index.html','./growers.js','./farm.js','./fish.js','./habits.js','./evolution.js','./quiz.js','./feed.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

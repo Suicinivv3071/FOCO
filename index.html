@@ -38,9 +38,9 @@ h1{font-size:22px;font-weight:900;margin:0;letter-spacing:-.02em;white-space:now
 .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:inset -2px -2px 0 #c98d00}
 main{overflow-y:auto;overscroll-behavior:contain}
 .view{display:none;padding:0 16px 24px}.view.on{display:block}
-nav{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
-nav button{padding:10px 4px 12px;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:800;color:var(--mute);min-height:56px}
-nav button svg{width:24px;height:24px}
+nav{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
+nav button{padding:10px 1px 12px;display:grid;justify-items:center;gap:2px;font-size:11.5px;letter-spacing:-.01em;font-weight:800;color:var(--mute);min-height:56px}
+nav button svg{width:23px;height:23px}
 nav button.on{color:var(--tom)}
 /* foco */
 .field{margin:0 -16px;background:var(--tom);color:#fff;padding:18px 16px 22px;display:grid;justify-items:center;gap:14px}
@@ -473,6 +473,40 @@ nav button{font-size:12px!important}
 @keyframes myth{to{filter:drop-shadow(0 0 22px var(--tc))}}
 @media(prefers-reduced-motion:reduce){.rays,.fbig,.fbig .swim{animation:none}}
 .dx svg{max-width:100%}
+/* ---- hábitos ---- */
+.hhero{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin:4px 0 14px}
+.hhero div{display:grid;gap:3px}.hhero b{font-size:20px;font-weight:900}.hhero span{font-size:14px;color:var(--mute)}.hhero span b{font-size:14px;color:var(--ink)}
+.hhero.perf{background:linear-gradient(135deg,color-mix(in srgb,#ffd23f 28%,var(--card)),var(--card));border-color:#ffd23f}
+.hlist{display:grid;gap:10px}
+.hcard{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);transition:background .3s}
+.hcard.ok{background:color-mix(in srgb,var(--c) 16%,var(--card))}
+.hcard.arc{opacity:.65}
+.hmain{display:flex;gap:12px;align-items:center;text-align:left;min-width:0}
+.hav{border-radius:16px;object-fit:cover;flex:none;display:block}
+.hini{display:grid;place-items:center;background:var(--c);color:#fff;font-weight:900;font-size:24px}
+.htx{display:grid;gap:2px;min-width:0}.htx b{font-size:17px;overflow-wrap:anywhere}.htx small{font-size:12.5px;color:var(--mute)}
+.hdl{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:2px 0}.hdl i{display:block;height:100%;background:var(--c);border-radius:9px}
+.hwk{display:flex;gap:3px;margin-top:3px}.hwk i{width:18px;height:18px;border-radius:6px;font:800 10px/18px Nunito,sans-serif;font-style:normal;text-align:center;background:var(--line);color:var(--mute)}
+.hwk i.on{background:var(--c);color:#fff}.hwk i.td{outline:2px solid var(--ink);outline-offset:1px}
+.hact{display:grid;justify-items:center;gap:4px;grid-template-columns:auto auto;align-items:center}
+.hact small{grid-column:1/-1;font-size:12px;color:var(--mute);font-weight:800;white-space:nowrap}
+.hck{grid-column:1/-1;width:56px;height:56px;border-radius:50%;border:3px solid var(--c);font-size:28px;font-weight:900;color:#fff;transition:transform .15s}
+.hcard.ok .hck{background:var(--c)}
+.hck:active,.hq:active{transform:scale(.9)}
+.hq{position:relative;width:56px;height:56px;display:grid;place-items:center}.hq svg{position:absolute;inset:0;width:100%;height:100%}.hq span{position:relative;font-weight:900;font-size:13px}
+.hcard.ok .hq span{font-size:24px;color:var(--c)}
+.hm{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:18px;font-weight:900;color:var(--mute)}
+.hnew{margin-top:14px}
+.hsug,.hdays{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.hform{display:grid;gap:10px}.hform label{display:grid;gap:4px;font-weight:800;font-size:14px}.hform small{color:var(--mute);font-weight:600}
+.hform input{font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.himg{display:flex;gap:10px;align-items:center}
+.hpick{width:84px;height:84px;border-radius:18px;border:2px dashed var(--line);display:grid;place-items:center;cursor:pointer;overflow:hidden;color:var(--mute);font-weight:800;font-size:13px;background:var(--card)}
+.hpick img{width:100%;height:100%;object-fit:cover}
+.hcols{display:flex;gap:8px;flex-wrap:wrap}.hcols button{width:30px;height:30px;border-radius:50%;border:3px solid transparent}.hcols button.on{border-color:var(--ink)}
+.early{display:block;margin:10px auto 0;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;font-weight:900;font-size:15px;border:2px solid rgba(255,255,255,.6)}
+.log .ear{font-size:12px;font-weight:800;color:var(--tom);margin-left:4px}
 </style>
 </head>
 <body>
@@ -504,6 +538,7 @@ nav button{font-size:12px!important}
           <button class="go" id="go">Começar</button>
           <button class="ghost" id="skp" aria-label="Pular fase">Pular</button>
         </div>
+        <button class="early" id="ely" hidden>Terminei antes do tempo</button>
         <div class="linked" id="lnk"><label for="tsel">Trabalhando em</label><select id="tsel"></select></div>
       </div>
       <div class="stats">
@@ -519,7 +554,7 @@ nav button{font-size:12px!important}
       </div>
       <h2>Sessões de hoje</h2>
       <ul class="log" id="log"></ul>
-      <p class="note">Cada 30 min de foco concluído vale 10 min de lazer (1 min a cada 3). Use na aba Jogos. O relógio só começa com uma tarefa vinculada.</p>
+      <p class="note">Cada 30 min de foco vale 10 min de lazer (1 min a cada 3). Terminou antes? Toque em "Terminei antes do tempo" e o tempo real conta. O relógio só começa com uma tarefa vinculada.</p>
     </section>
 
     <section class="view" id="v-tarefas">
@@ -528,6 +563,8 @@ nav button{font-size:12px!important}
       <div class="tabs2"><button id="f-p" class="on">A fazer</button><button id="f-d">Feitas</button></div>
       <div id="tl"></div>
     </section>
+
+    <section class="view" id="v-habitos"><div id="hab"></div></section>
 
     <section class="view" id="v-ideias">
       <div class="sky" id="sky">
@@ -584,6 +621,7 @@ nav button{font-size:12px!important}
   <nav>
     <button data-v="foco" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>Foco</button>
     <button data-v="tarefas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11"/></svg>Tarefas</button>
+    <button data-v="habitos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg>Hábitos</button>
     <button data-v="ideias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideias</button>
     <button data-v="evo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8 8l3 7M16 8l-3 7M8.5 7h7"/></svg>Evolução</button>
     <button data-v="jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15.5 12h.01M18 14h.01"/></svg>Jogos</button>
@@ -601,6 +639,7 @@ nav button{font-size:12px!important}
 <script src="fish.js"></script>
 <script src="quiz.js"></script>
 <script src="feed.js"></script>
+<script src="habits.js"></script>
 <script src="evolution.js"></script>
 <script>
 {
@@ -626,8 +665,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 
 /* ---------- navegação ---------- */
-const names={foco:'Foco',tarefas:'Tarefas',ideias:'Ideias',evo:'Evolução',jogos:'Jogos',feed:'Feed'};
-const go=v=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('ttl').textContent=names[v];if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v!=='jogos')closeGame();else renderGames();if(v==='ideias')drawSky();if(v==='evo')window.Evo.open(API);if(v==='feed')window.Feed.open(API)};
+const names={foco:'Foco',tarefas:'Tarefas',habitos:'Hábitos',ideias:'Ideias',evo:'Evolução',jogos:'Jogos',feed:'Feed'};
+const go=v=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('ttl').textContent=names[v];if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v!=='jogos')closeGame();else renderGames();if(v==='ideias')drawSky();if(v==='evo')window.Evo.open(API);if(v==='habitos')window.Habits.open(API);if(v==='feed')window.Feed.open(API)};
 
 /* ---------- toast com desfazer ---------- */
 let undo=null,tT;
@@ -676,12 +715,18 @@ const drawTimer=()=>{const t=T(),r=remaining();$('clk').textContent=fmt(r);$('ar
  $('ph').textContent=t.phase==='foco'?'Foco · ciclo '+(t.cycle%4+1)+'/4':t.phase==='curta'?'Pausa curta':'Pausa longa';$('ph2').textContent='Pomodoro · '+GR().n;
  $('go').textContent=t.running?'Pausar':r<t.total?'Continuar':'Começar';
  $('go').classList.toggle('off',t.phase==='foco'&&!t.taskId&&!t.running);
+ $('ely').hidden=!(t.phase==='foco'&&t.taskId&&elapsed()>=30e3);
  document.title=t.running?fmt(r)+' · Foco':'Foco'};
+/* conta o tempo real de foco (inclusive quando termina antes) */
+const credit=ms=>{const t=T(),min=Math.max(1,Math.round(ms/M)),plan=Math.round(t.total/M),task=S.tasks.find(x=>x.id===t.taskId);
+ const s={at:Date.now(),min,taskId:t.taskId||null,title:task?task.t:'Sem tarefa'};if(min<plan)s.plan=plan;S.sessions.push(s);
+ if(task)task.pomos=(task.pomos||0)+1;const earn=Math.floor(min/3);S.gameMs+=earn*M;S.coins+=min;S.combo=(S.combo||0)+1;return{task,min,earn,plan}};
+const elapsed=()=>T().phase==='foco'?Math.max(0,T().total-remaining()):0;
+const toPause=()=>{const t=T();t.running=false;wake(false);t.cycle++;const next=t.cycle%4===0?'longa':'curta';setPhase(next);return next};
+const earlyDone=()=>{const t=T(),el=elapsed();if(el<30e3||!t.taskId)return false;t.running=false;const{task,min,earn,plan}=credit(el);
+ if(task&&!task.done){task.done=true;task.doneAt=Date.now()}filt='d';const next=toPause();chime();endScreen(task,min,earn,next,plan);renderAll();return true};
 const finish=()=>{const t=T();t.running=false;wake(false);chime();const wasF=t.phase==='foco';notify(wasF?'Foco concluído!':'Pausa acabou',wasF?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.');
- if(t.phase==='foco'){const min=Math.round(t.total/M),task=S.tasks.find(x=>x.id===t.taskId);
-  S.sessions.push({at:Date.now(),min,taskId:t.taskId||null,title:task?task.t:'Sem tarefa'});
-  if(task)task.pomos=(task.pomos||0)+1;
-  const earn=Math.floor(min/3);S.gameMs+=earn*M;S.coins+=min;S.combo=(S.combo||0)+1;
+ if(t.phase==='foco'){const{task,min,earn}=credit(t.total);
   let next=null;t.cycle++;next=t.cycle%4===0?'longa':'curta';
   if(next)setPhase(next);else{t.rem=t.total;save();drawTimer()}
   endScreen(task,min,earn,next);
@@ -689,15 +734,15 @@ const finish=()=>{const t=T();t.running=false;wake(false);chime();const wasF=t.p
  renderAll()};
 
 /* ---------- tela de fim do foco ---------- */
-const endScreen=(task,min,earn,next)=>{const ov=$('endov');
- ov.innerHTML=`<div class="endc"><div class="endart">${icon(S.plant)}</div><p class="endk">Tempo acabou!</p><h2>Você finalizou a tarefa?</h2>${task?`<p class="endt">${esc(task.t)}</p>`:''}
- <p class="endr"><span><b>${min}</b> min de foco</span><span><b>+${min}</b> moedas</span><span><b>+${earn}</b> min de lazer</span></p>
+const endScreen=(task,min,earn,next,early)=>{const ov=$('endov');
+ ov.innerHTML=`<div class="endc"><div class="endart">${icon(S.plant)}</div><p class="endk">${early?'Terminou antes do tempo!':'Tempo acabou!'}</p><h2>${early?`Tarefa feita em ${min} de ${early} min`:'Você finalizou a tarefa?'}</h2>${task?`<p class="endt">${esc(task.t)}</p>`:''}
+ <p class="endr"><span><b>${min}</b> min de foco${early?' contados':''}</span><span><b>+${min}</b> moedas</span><span><b>+${earn}</b> min de lazer</span></p>
  <div class="endb">${task&&!task.done?`<button class="ey" id="e-yes">Sim, finalizei</button><button class="en" id="e-no">Ainda não</button>`:`<button class="ey" id="e-ok">Continuar</button>`}</div></div>`;
  ov.classList.add('on');
  const after=msg=>{ov.classList.remove('on');renderAll();if(msg)toast(msg);if(next)modal(`<h3>Hora da pausa</h3><p>${next==='longa'?'Pausa longa':'Pausa curta'}: levanta, bebe água, respira.</p><div class="row"><button id="mx">Depois</button><button id="mc" class="pri">Iniciar pausa</button></div>`),$('mc').onclick=()=>{close();start()},$('mx').onclick=close};
  if($('e-yes'))$('e-yes').onclick=()=>{task.done=true;task.doneAt=Date.now();if(T().taskId===task.id)T().taskId='';filt='d';save();after('Tarefa concluída e movida para Feitas!')};
  if($('e-no'))$('e-no').onclick=()=>after('Tudo bem. A tarefa continua vinculada para o próximo bloco.');
- if($('e-ok'))$('e-ok').onclick=()=>after()};
+ if($('e-ok'))$('e-ok').onclick=()=>after(early?'Tarefa concluída e movida para Feitas!':'')};
 const start=()=>{const t=T();if(t.rem<=0)t.rem=t.total;t.endAt=Date.now()+t.rem;t.running=true;wake(true);save();drawTimer()};
 const pause=()=>{const t=T();t.rem=t.endAt-Date.now();t.running=false;wake(false);save();drawTimer()};
 setInterval(()=>{if(T().running){if(remaining()<=0)finish();else drawTimer()}},250);
@@ -706,14 +751,14 @@ setInterval(()=>{if(T().running){if(remaining()<=0)finish();else drawTimer()}},2
 const todaySess=()=>S.sessions.filter(s=>{const d=new Date(s.at);return today()===d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
 const sameDay=ts=>{const d=new Date(ts),n=new Date();return d.toDateString()===n.toDateString()};
 const renderFoco=()=>{const ts=todaySess();$('s1').textContent=ts.reduce((a,s)=>a+s.min,0);$('s2').textContent=ts.length;$('s3').textContent=S.tasks.filter(x=>x.done&&x.doneAt&&sameDay(x.doneAt)).length;
- $('log').innerHTML=ts.length?ts.slice().reverse().map(s=>`<li><span>${esc(s.title)} · ${s.min} min</span><time>${hm(s.at)}</time></li>`).join(''):'<li><span>Nenhuma sessão ainda. A primeira é a mais difícil.</span></li>';
+ $('log').innerHTML=ts.length?ts.slice().reverse().map(s=>`<li><span>${esc(s.title)} · ${s.min} min${s.plan?`<span class="ear">de ${s.plan} · terminou antes</span>`:''}</span><time>${hm(s.at)}</time></li>`).join(''):'<li><span>Nenhuma sessão ainda. A primeira é a mais difícil.</span></li>';
  const open=S.tasks.filter(x=>!x.done);if(T().taskId&&!open.some(x=>x.id===T().taskId))T().taskId='';
  $('tsel').innerHTML='<option value="">Escolha a tarefa</option>'+open.map(x=>`<option value="${esc(x.id)}"${x.id===T().taskId?' selected':''}>${esc(x.t)}</option>`).join('');
  $('c-f').value=S.cfg.f;$('c-s').value=S.cfg.s;$('c-l').value=S.cfg.l;
  $('cn').textContent=S.coins;$('gm').textContent=gmTxt();drawTimer()};
 let filt='p';
-const renderTasks=()=>{const sks=S.skills||[];$('tskw').hidden=!sks.length;const cv=$('tsk').value;$('tsk').innerHTML='<option value="">Nenhuma</option>'+sks.map(k=>`<option value="${esc(k.id)}">${esc(k.n)}</option>`).join('');$('tsk').value=sks.some(k=>k.id===cv)?cv:'';
- const skn=id=>{const k=sks.find(q=>q.id===id);return k?`<span class="skchip" style="--c:${k.col}">${esc(k.n)}</span> `:''};const l=S.tasks.filter(x=>filt==='p'?!x.done:x.done).sort((a,b)=>filt==='p'?a.at-b.at:b.doneAt-a.doneAt);
+const renderTasks=()=>{const sks=S.skills||[];$('tskw').hidden=true;const cv=$('tsk').value;$('tsk').innerHTML='<option value="">Nenhuma</option>'+sks.map(k=>`<option value="${esc(k.id)}">${esc(k.n)}</option>`).join('');$('tsk').value=sks.some(k=>k.id===cv)?cv:'';
+ const skn=()=>'';const l=S.tasks.filter(x=>filt==='p'?!x.done:x.done).sort((a,b)=>filt==='p'?a.at-b.at:b.doneAt-a.doneAt);
  $('tl').innerHTML=l.length?l.map(x=>`<div class="task${x.done?' done':''}" data-id="${esc(x.id)}"><button class="chk" data-a="tog" aria-label="Concluir">${x.done?'✓':''}</button><div><div class="tt" data-a="ed">${esc(x.t)}</div><div class="meta">${skn(x.skillId)}<span class="toms">${'●'.repeat(Math.min(x.pomos||0,8))}</span> ${x.pomos||0} sessões${x.done&&x.doneAt?' · feita '+hm(x.doneAt):''}</div></div><div class="acts">${x.done?'':'<button class="focar" data-a="foc">Focar</button>'}<button class="del" data-a="del" aria-label="Apagar">✕</button></div></div>`).join(''):`<p class="empty">${filt==='p'?'Nada pendente. Adicione a próxima coisa que você está adiando.':'Nenhuma tarefa feita ainda.'}</p>`;
  $('f-p').classList.toggle('on',filt==='p');$('f-d').classList.toggle('on',filt==='d')};
 const drawSky=()=>{const sky=$('sky');if(drag)return;sky.querySelectorAll('.bub').forEach(b=>b.remove());let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
@@ -760,12 +805,14 @@ $('cus').onclick=()=>{let slot=1;
  $('cc').oninput=e=>set(e.target.value);$('mxv').oninput=e=>{S.mixv=+e.target.value;ui()};$('nomix').onclick=()=>{S.theme2='';slot=1;ui()};
  $('gw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.plant=b.dataset.p;save();lastP=-1;drawTimer();document.querySelectorAll('#gw button').forEach(x=>x.classList.toggle('on',x===b))};
  ui();$('mc').onclick=close};
-$('skp').onclick=()=>{const t=T();if(t.phase==='foco'){t.cycle++;setPhase(t.cycle%4===0?'longa':'curta')}else setPhase('foco')};
+$('skp').onclick=()=>{const t=T();if(t.phase==='foco'){const el=elapsed();if(el>=30e3&&t.taskId){const r=credit(el);toPause();renderAll();toast(r.min+' min de foco contados. +'+r.earn+' min de lazer.')}else{t.cycle++;setPhase(t.cycle%4===0?'longa':'curta')}}else setPhase('foco')};
+$('ely').onclick=()=>{earlyDone()};
 ['f','s','l'].forEach(k=>$('c-'+k).onchange=e=>{S.cfg[k]=Math.min(120,Math.max(1,+e.target.value||1));if(!T().running)setPhase(T().phase);save()});
 $('tsel').onchange=e=>{T().taskId=e.target.value;$('lnk').classList.remove('need');save();drawTimer()};
-$('tf').onsubmit=e=>{e.preventDefault();const v=$('ti').value.trim();if(!v)return;S.tasks.push({id:uid(),t:v,done:false,pomos:0,at:Date.now(),skillId:$('tsk').value||''});$('ti').value='';filt='p';renderAll()};
+$('tf').onsubmit=e=>{e.preventDefault();const v=$('ti').value.trim();if(!v)return;S.tasks.push({id:uid(),t:v,done:false,pomos:0,at:Date.now()});$('ti').value='';filt='p';renderAll()};
 $('f-p').onclick=()=>{filt='p';renderTasks()};$('f-d').onclick=()=>{filt='d';renderTasks()};
 $('tl').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const row=a.closest('.task'),x=S.tasks.find(t=>t.id===row.dataset.id);if(!x)return;
+ if(a.dataset.a==='tog'&&!x.done&&x.id===T().taskId&&earlyDone())return;
  if(a.dataset.a==='tog'){x.done=!x.done;x.doneAt=x.done?Date.now():null;renderAll();if(x.done)toast('Tarefa concluída',()=>{x.done=false;x.doneAt=null;renderAll()})}
  if(a.dataset.a==='foc'){if(!T().running){T().taskId=x.id;if(T().phase!=='foco')setPhase('foco')}renderAll();go('foco');if(!T().running)toast('Tarefa vinculada. Aperte Começar.')}
  if(a.dataset.a==='del'){const i=S.tasks.indexOf(x);S.tasks.splice(i,1);renderAll();toast('Tarefa apagada',()=>{S.tasks.splice(i,0,x);renderAll()})}
@@ -786,7 +833,7 @@ window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(name
 
 /* ================= JOGOS ================= */
 const API={get S(){return S},save,toast,modal,close,esc,refreshTasks:()=>renderTasks(),coins:()=>{$('cn').textContent=S.coins;$('fc').textContent=S.coins;$('lc').textContent=S.coins;$('qc').textContent=S.coins}};
-const initFarm=()=>{window.Evo.init(S);window.FarmGame.init(S);window.FishGame.init(S);window.QuizGame.init(S);window.Feed.init(S);if(S.gameMs==null){S.gameMs=((S.gameMin||0)+10)*M;delete S.gameMin;S.coins+=20}};
+const initFarm=()=>{window.Habits.init(S);window.Evo.init(S);window.FarmGame.init(S);window.FishGame.init(S);window.QuizGame.init(S);window.Feed.init(S);if(S.gameMs==null){S.gameMs=((S.gameMin||0)+10)*M;delete S.gameMin;S.coins+=20}};
 /* ---------- tempo de jogo ---------- */
 let playing=null,lastTick=0;
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
