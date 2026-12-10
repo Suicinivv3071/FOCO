@@ -711,14 +711,14 @@ body.onmap main{overflow:hidden}
 <div class="lock" id="lock"><div><h3>Tempo de jogo acabou</h3><p>Foque mais um bloco para ganhar mais minutos.</p><button id="lgo">Ir focar</button></div></div>
 <div class="toast" id="to"><span id="tt"></span><button id="tu">Desfazer</button></div>
 
-<script src="growers.js?v=14"></script>
-<script src="farm.js?v=14"></script>
-<script src="fish.js?v=14"></script>
-<script src="quiz.js?v=14"></script>
-<script src="feed.js?v=14"></script>
-<script src="habits.js?v=14"></script>
-<script src="evolution.js?v=14"></script>
-<script src="map.js?v=14"></script>
+<script src="growers.js?v=15"></script>
+<script src="farm.js?v=15"></script>
+<script src="fish.js?v=15"></script>
+<script src="quiz.js?v=15"></script>
+<script src="feed.js?v=15"></script>
+<script src="habits.js?v=15"></script>
+<script src="evolution.js?v=15"></script>
+<script src="map.js?v=15"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -801,7 +801,7 @@ const credit=ms=>{const t=T(),min=Math.max(1,Math.round(ms/M)),plan=Math.round(t
  if(task)task.pomos=(task.pomos||0)+1;const earn=Math.floor(min/3);S.gameMs+=earn*M;S.coins+=min;S.combo=(S.combo||0)+1;return{task,min,earn,plan}};
 const elapsed=()=>T().phase==='foco'?Math.max(0,T().total-remaining()):0;
 const CY=()=>Math.max(1,Math.round(S.cfg.c||4));
-const cycDone=t=>{if(t.cycle%CY()===0)setTimeout(()=>toast('Você completou os '+CY()+' ciclos! Mandou bem.'),1200)};
+const cycDone=t=>{t.owed=false;if(t.cycle%CY()===0)setTimeout(()=>toast('Você completou os '+CY()+' ciclos! Mandou bem.'),1200)};
 const toPause=()=>{const t=T();t.running=false;wake(false);t.cycle++;cycDone(t);setPhase('curta');return 'curta'};
 const earlyDone=()=>{const t=T(),el=elapsed();if(el<30e3||!t.taskId)return false;t.running=false;const{task,min,earn,plan}=credit(el);
  if(task&&!task.done){task.done=true;task.doneAt=Date.now();doneHook(task)}filt='d';const next=toPause();chime();endScreen(task,min,earn,next,plan);renderAll();return true};
@@ -819,7 +819,10 @@ const endScreen=(task,min,earn,next,early)=>{const ov=$('endov');
  <p class="endr"><span><b>${min}</b> min de foco${early?' contados':''}</span><span><b>+${min}</b> moedas</span><span><b>+${earn}</b> min de lazer</span></p>
  <div class="endb">${task&&!task.done?`<button class="ey" id="e-yes">Sim, finalizei</button><button class="en" id="e-no">Ainda não</button>`:`<button class="ey" id="e-ok">Continuar</button>`}</div></div>`;
  ov.classList.add('on');
- const after=msg=>{ov.classList.remove('on');renderAll();if(msg)toast(msg);if(next)modal(`<h3>Hora da pausa</h3><p>Descanso: levanta, bebe água, respira.</p><div class="row"><button id="mx">Depois</button><button id="mc" class="pri">Iniciar pausa</button></div>`),$('mc').onclick=()=>{close();start()},$('mx').onclick=close};
+ const after=msg=>{ov.classList.remove('on');renderAll();if(msg)toast(msg);if(next){modal(`<h3>Hora da pausa</h3><p>Descanso: levanta, bebe água, respira.</p><div class="row"><button id="mx">Depois</button><button id="mc" class="pri">Iniciar pausa</button></div>`);$('mc').onclick=()=>{close();start()};$('mx').onclick=again}};
+ const again=()=>{setPhase('foco');T().owed=true;renderAll();modal(`<h3>Iniciar ciclo novamente?</h3><p>O relógio volta para ${S.cfg.f} min de foco e começa a contar na hora. A pausa fica guardada: é só tocar em Pular quando quiser descansar.</p><div class="row"><button id="ag-n">Agora não</button><button id="ag-y" class="pri">Sim, começar</button></div>`);
+  $('ag-n').onclick=close;
+  $('ag-y').onclick=()=>{close();if(!T().taskId){go('foco');const l=$('lnk');l.classList.remove('need');void l.offsetWidth;l.classList.add('need');return toast('Escolha a tarefa do próximo ciclo e aperte Começar')}start()}};
  if($('e-yes'))$('e-yes').onclick=()=>{task.done=true;task.doneAt=Date.now();doneHook(task);if(T().taskId===task.id)T().taskId='';filt='d';save();after('Tarefa concluída e movida para Feitas!')};
  if($('e-no'))$('e-no').onclick=()=>after('Tudo bem. A tarefa continua vinculada para o próximo bloco.');
  if($('e-ok'))$('e-ok').onclick=()=>after(early?'Tarefa concluída e movida para Feitas!':'')};
@@ -899,7 +902,7 @@ $('cus').onclick=()=>{let slot=1;
  $('cc').oninput=e=>set(e.target.value);$('mxv').oninput=e=>{S.mixv=+e.target.value;ui()};$('nomix').onclick=()=>{S.theme2='';slot=1;ui()};
  $('gw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.plant=b.dataset.p;save();lastP=-1;drawTimer();document.querySelectorAll('#gw button').forEach(x=>x.classList.toggle('on',x===b))};
  ui();$('mc').onclick=close};
-$('skp').onclick=()=>{const t=T();if(t.phase==='foco'){const el=elapsed();if(el>=30e3&&t.taskId){const r=credit(el);toPause();renderAll();toast(r.min+' min de foco contados. +'+r.earn+' min de lazer.')}else{t.cycle++;setPhase('curta')}}else setPhase('foco')};
+$('skp').onclick=()=>{const t=T();if(t.phase==='foco'){const el=elapsed();if(el>=30e3&&t.taskId){const r=credit(el);toPause();renderAll();toast(r.min+' min de foco contados. +'+r.earn+' min de lazer.')}else{if(!t.owed)t.cycle++;t.owed=false;setPhase('curta')}}else setPhase('foco')};
 $('ely').onclick=()=>{earlyDone()};
 const setCy=v=>{S.cfg.c=Math.min(99,Math.max(1,Math.round(+v||4)));$('c-c').value=S.cfg.c;save();drawTimer()};$('c-c').onchange=e=>setCy(e.target.value);$('c-cm').onclick=()=>setCy(CY()-1);$('c-cp').onclick=()=>setCy(CY()+1);
 ['f','s'].forEach(k=>$('c-'+k).onchange=e=>{S.cfg[k]=Math.min(120,Math.max(1,+e.target.value||1));if(!T().running)setPhase(T().phase);save()});
