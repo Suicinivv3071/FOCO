@@ -81,7 +81,7 @@ const VENUES=[
 const RIV=['Tico Faísca','Juju Pistão','Beto Rolamento','Lara Catraca','Dona Graxa','Nando Turbina','Kika Embreagem','Rafa Vela','Tati Nitro','Zé Bigorna',
  'Duda Biela','Malu Cárter','Gui Comando','Lia Escape','Barão da Avenida','Caio Coletor','Nina Diferencial','Toni Virabrequim','Bela Intercooler','Rainha da Madrugada',
  'Léo Válvula','Pri Blow-off','Dani Cabeçote','Fê Pistonada','Fantasma do Viaduto','Igor Corte-Giro','Sol Arrancada','Vito Slick','Mila Redline','Lenda do Asfalto'];
-const NST=RIV.length,DIST=402;
+const NST=RIV.length,DIST=804;
 const boss=s=>s%5===0;
 
 /* ================= FÍSICA ================= */
@@ -138,7 +138,7 @@ function stepR(r,dt,thr){
  const Fr=.5*1.2*P.cda*r.v*r.v+(r.v>.1?.012*m*GR:0);
  const a=(F-Fr)/(m*(1.04+.06/(r.gi+1)));
  r.acc=a;r.v=Math.max(0,r.v+a*dt);r.pos+=r.v*dt;r.top=Math.max(r.top,r.v);
- if(!r.ft&&r.pos>=18.3)r.ft=r.t;
+ if(!r.ft&&r.pos>=18.3)r.ft=r.t;if(!r.qt&&r.pos>=402)r.qt=r.t;if(!r.ht&&r.pos>=201)r.ht=r.t;
  // turbo
  if(P.tb){const tg=thr&&!r.sh?clamp((r.rpm-P.spool)/(P.red*.35),0,1):0;const was=r.boost;r.boost+=(tg-r.boost)*Math.min(1,dt*(tg>r.boost?P.spr:6));if(was>.45&&(r.sh>0||!thr)&&!r.bovd){r.bov=1;r.bovd=1}if(r.boost<.25)r.bovd=0}
  if(r.nt>0)r.nt-=dt;
@@ -151,7 +151,7 @@ function nosR(r){if(r.st!=='go'||r.nl<=0||r.nt>0)return false;r.nl--;r.nt=r.P.nd
 function launchR(r,t){r.st='go';r.slip=1;r.rt=t;r.cut=0;r.cutT=0}
 /* simulação de um piloto: sk 1 = perfeito */
 function simRun(P,o){o=o||{};const r=racer(P),dt=1/120;r.rpm=o.lr||P.red*.6;launchR(r,0);r.t=o.rt||0;let guard=0,noD=false;
- while(!r.fin&&guard++<6000){const q=r.rpm/P.red;if(!r.sh&&q>=(o.sr||.95)&&r.gi<P.g.length-1)shiftR(r);
+ while(!r.fin&&guard++<9000){const q=r.rpm/P.red;if(!r.sh&&q>=(o.sr||.95)&&r.gi<P.g.length-1)shiftR(r);
   if(!noD&&r.gi>=1&&r.nl>0&&!r.nt){nosR(r);if(r.nl<=0)noD=true}stepR(r,dt,1)}
  return{et:r.fin||99,ft:r.ft,top:r.top}}
 const bestLaunch=(P,stp)=>{let best=99,lr=P.red*.6,res=[];for(let q=.3;q<=1.0001;q+=stp||.025){const t=simRun(P,{lr:P.red*q}).et;res.push([q,t]);if(t<best){best=t;lr=q}}
@@ -161,7 +161,7 @@ const etOf=(c,L)=>{const k=c.id+L;if(etCache[k])return etCache[k];const up={};PA
 /* rivais: alvo de tempo por fase, do Fagulha original ao Furacão preparado */
 let STAGES=null;
 /* tabela calculada com a simulação (tempo-alvo de cada fase, do Fagulha original ao Furacão preparado) */
-const STG='fag0:0.832 fag0:0.949 fag0:1.056 fag1:0.728 ves0:0.981 ves0:1.047 fag2:0.795 ves1:0.757 rot0:0.812 rot0:0.901 bri0:0.862 ves2:0.873 brv0:0.845 tor0:0.841 ral0:0.846 rot2:0.764 fal0:0.929 cin0:0.857 ral1:0.947 tro0:0.934 ral2:0.926 fal1:0.929 fal2:0.699 cin2:0.970 fur1:0.944 tro1:0.996 fen2:0.863 fen3:0.582 tro3:0.770 fur3:0.625'.split(' ');
+const STG='fag0:0.830 fag0:0.958 fag0:1.074 fag1:0.721 ves0:0.981 ves0:1.065 fag2:0.817 ves1:0.760 rot0:0.816 rot0:0.907 bri0:0.815 ves2:0.920 brv0:0.876 tor0:0.799 ral0:0.873 rot2:0.796 fal0:0.975 cin0:0.886 ral1:1.040 tro0:1.024 ral2:1.055 fal1:0.930 fal2:0.771 cin2:1.095 fur1:0.740 tro3:0.751 fen2:0.893 fen3:0.702 fen5:0.458 fur3:1.066'.split(' ');
 function buildStages(){if(STAGES)return STAGES;STAGES=[];
  for(let s=1;s<=NST;s++){const k=STG[s-1].split(':')[0],m=+STG[s-1].split(':')[1],sk=clamp(.55+s*.015,.55,.97);
   STAGES.push({s,n:RIV[s-1],c:CBY[k.slice(0,3)],L:+k[3],m,sk,v:VENUES[Math.floor((s-1)/5)%VENUES.length],prize:Math.round((30+s*14)*(boss(s)?2.5:1)/5)*5})}
@@ -491,7 +491,7 @@ const muteBtn=()=>`<button class="crmute" data-mute aria-label="${mute()?'Ligar 
 const setMute=()=>{C.mute=!C.mute;api.save();if(Snd.master)Snd.master.gain.setTargetAtTime(C.mute?0:.9,Snd.ctx.currentTime,.03);root.querySelectorAll('[data-mute]').forEach(b=>{b.innerHTML=mute()?ICON_MUTE:ICON_SND;b.setAttribute('aria-label',mute()?'Ligar som':'Desligar som')})};
 
 const statBars=(c,up)=>{const P=spec(c,up),e=etOf0(c,up);const rows=[['Potência',P.hp/1100,fmt(P.hp)+' cv'],['Peso',1-(P.kg-900)/1000,fmt(P.kg-75)+' kg'],['Aderência',(P.mu*P.rs)/1.25,(P.mu*P.rs*100/1.2).toFixed(0)],['Câmbio',1-(P.shift-.1)/.35,(P.shift*1000|0)+' ms'],['Nitro',P.nos/5,P.nc?P.nc+'×':'—']];
- return `<div class="crst">${rows.map(r=>`<span>${r[0]}</span><i><b style="width:${clamp(r[1],.04,1)*100}%"></b></i><span>${r[2]}</span>`).join('')}</div><div class="crst" style="grid-template-columns:1fr auto"><span>Arrancada 402 m (pilotando perfeito)</span><span style="color:#ffd23f;font-size:15px">${sec(e)}</span></div>`};
+ return `<div class="crst">${rows.map(r=>`<span>${r[0]}</span><i><b style="width:${clamp(r[1],.04,1)*100}%"></b></i><span>${r[2]}</span>`).join('')}</div><div class="crst" style="grid-template-columns:1fr auto"><span>Meia milha, 804 m (pilotando perfeito)</span><span style="color:#ffd23f;font-size:15px">${sec(e)}</span></div>`};
 const etMemo={};
 const etOf0=(c,up)=>{const k=c.id+JSON.stringify(up||{});if(etMemo[k])return etMemo[k];const P=spec(c,up);const b=bestLaunch(P,.05);return etMemo[k]=simRun(P,{lr:P.red*b.lr,sr:.95}).et};
 
@@ -555,7 +555,7 @@ function shop(el){stopEng();el.innerHTML=`<div class="crhd"><button id="crbk">�
  $('crbk').onclick=()=>go('home');const ls=$('crls');
  CARS.forEach(c=>{const own=C.own.includes(c.id),cur=C.cur===c.id,P=spec(c,ups(c.id)),et=etOf0(c,own?ups(c.id):{});
   const d=document.createElement('div');d.className='crcard';d.innerHTML=`<div class="cv"></div><div class="crrow"><h4 class="sp">${esc(c.n)}</h4>${own?'':`<span class="chip"><i class="dot"></i>${c.p?fmt(c.p):'Grátis'}</span>`}</div><p>${esc(c.tag)}</p>
-  <div class="crspec"><span>${esc(c.ds)}</span><span>${fmt(P.hp)} cv</span><span>${fmt(c.kg)} kg</span><span>${c.g.length} marchas</span><span>${c.awd?'tração 4x4':'tração traseira'}</span><span>402 m: ${sec(et)}</span></div>
+  <div class="crspec"><span>${esc(c.ds)}</span><span>${fmt(P.hp)} cv</span><span>${fmt(c.kg)} kg</span><span>${c.g.length} marchas</span><span>${c.awd?'tração 4x4':'tração traseira'}</span><span>804 m: ${sec(et)}</span></div>
   <div class="crrow"><button class="crbtn alt" data-hear>Ouvir</button><button class="crbtn alt" data-mot>Motor</button><span class="sp"></span>${cur?'<button class="crbtn crok" disabled>Em uso</button>':own?'<button class="crbtn" data-use>Usar</button>':`<button class="crbtn" data-buy ${S.coins<c.p?'disabled':''}>Comprar</button>`}</div>`;
   d.querySelector('.cv').appendChild(thumb(c,paint(c),300,110,own?ups(c.id):{},own?visOf(c.id).eq:{}));
   d.querySelector('[data-hear]').onclick=e=>hear(c,e.currentTarget);d.querySelector('[data-mot]').onclick=()=>{cancelAnimationFrame(hearT);if(gv)gv.set({g:0});PV={id:c.id,k:'eng',l:own?lvl(ups(c.id),'eng'):0,back:'shop'};go('part')};
@@ -714,7 +714,7 @@ const rivalVis=st=>({rim:st.s%6,rimc:(st.s*3)%6,kit:st.L>=2?Math.min(3,st.L-1):0
 /* ---------- peças ---------- */
 let PV=null;
 function partsScr(el){stopEng();const c=car(),up=ups(c.id);
- el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Peças · ${esc(c.n)}</h3></div><div class="cret"><span>Arrancada 402 m</span><b>${sec(etOf0(c,up))}</b></div><p class="note" style="margin:10px 0 0">Toque numa peça para ver ela inteira, nível por nível.</p><div class="crl" id="crpl" style="margin-top:12px"></div>`;
+ el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Peças · ${esc(c.n)}</h3></div><div class="cret"><span>Meia milha (804 m)</span><b>${sec(etOf0(c,up))}</b></div><p class="note" style="margin:10px 0 0">Toque numa peça para ver ela inteira, nível por nível.</p><div class="crl" id="crpl" style="margin-top:12px"></div>`;
  $('crbk').onclick=()=>go('home');const pl=$('crpl');
  PARTS.forEach(p=>{const l=lvl(up,p.k),cost=l<MAXL?partCost(c,p.k,l+1):0;const d=document.createElement('div');d.className='crpart crpk';
   d.innerHTML=`<canvas class="crpi" width="168" height="112"></canvas><div class="crpt"><h4>${p.k==='trb'&&!c.turbo&&c.sc?'Compressor':p.n}</h4><small>${esc(partName(c,p.k,l))}</small><div class="crdots">${Array.from({length:MAXL},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</div></div>${l<MAXL?`<button class="crbtn" ${S.coins<cost?'disabled':''}>Nv ${l+1} · ${fmt(cost)}</button>`:'<button class="crbtn crok" disabled>Máximo</button>'}<p>${p.d} Agora: ${p.fx(l,c)}${l<MAXL?' → próximo: '+p.fx(l+1,c):''}</p>`;
@@ -773,7 +773,7 @@ function raceScr(el){const st=R.st,c=car(),up=ups(c.id);
  <div class="crctl"><button class="crsh" id="crshift">EMBRE-<br>AGEM</button><button class="crnos" id="crnos">NITRO</button><button class="crgas" id="crgas">ACELE-<br>RADOR</button></div></div>`;
  const P=spec(c,up),BP=spec(st.c,allUp(st.L));BP.T*=st.m;BP.hp*=st.m;const me=racer(P),bot=racer(BP);const lw=bestLaunch(P),bl=bestLaunch(BP);
  const ai={rt:lerp(.55,.17,st.sk)+Math.random()*.12*(1-st.sk),lr:clamp(bl.lr+(Math.random()-.5)*(1-st.sk)*.5,.3,1),sr:()=>clamp(.95+(Math.random()-.55)*(1-st.sk)*.35,.8,.995),nx:0};ai.nx=ai.sr();
- R=Object.assign(R,{rc:rivalCol(st,paint(c)),rv:rivalVis(st),me,bot,P,BP,lw,ai,ph:'stage',t:0,tree:-1,green:0,thr:0,msg:'',msgT:0,parts:[],marks:[],fin:0,done:0,wa:0,wb:0,ft:0,fls:[],jump:0,cam:0});
+ R=Object.assign(R,{rc:rivalCol(st,paint(c)),rv:rivalVis(st),me,bot,P,BP,lw,ai,ph:'stage',sp:{},post:null,t:0,tree:-1,green:0,thr:0,msg:'',msgT:0,parts:[],marks:[],fin:0,done:0,wa:0,wb:0,ft:0,fls:[],jump:0,cam:0});
  // som
  (async()=>{await Snd.init();if(!Snd.ok||!R||R.me!==me)return;if(gv){gv.set({g:0})}R.vm=gv||Snd.voice();gv=R.vm;R.vb=Snd.voice();if(R.vm){R.vm.set({cfg:sndCfg(c,up),rpm:c.idle,jump:1,g:1,st:0,exh:lvl(up,'exh')});R.vm.vol(.95);R.vm.panTo(0)}if(R.vb){R.vb.set({cfg:sndCfg(st.c,allUp(st.L)),rpm:st.c.idle,jump:1,g:1,exh:st.L});R.vb.vol(.3)}})();
  const gas=$('crgas'),sh=$('crshift'),nb=$('crnos');
@@ -809,6 +809,8 @@ function tickRace(dt){const me=R.me,bot=R.bot,P=R.P,ai=R.ai;R.t+=dt;if(R.msgT>0)
  if(me.st==='pre'&&R.ph==='tree'&&R.green&&R.t-R.green>2.5&&!R.done){me.st='out';endRace(false,'Você não largou a tempo.')}
  // som
  const dx=bot.pos-me.pos;
+ // parciais: aviso a cada trecho (201, 402, 603 m) com a diferença para o rival
+ if(me.st==='go'&&!me.fin){const sp=R.sp||(R.sp={});[201,402,603].forEach(m=>{if(!sp[m]&&me.pos>=m){sp[m]=me.t;const bt=bot.pos>=m?(bot.rt+(sp['b'+m]||bot.t)):0,mt=me.rt+me.t;const d=bt?mt-bt:-(bot.pos<m?1:0);say(m+' m · '+mt.toFixed(2).replace('.',',')+' s'+(bt?(d<=0?'  ▲ '+(-d).toFixed(2).replace('.',','):'  ▼ '+d.toFixed(2).replace('.',',')):'  ▲ na frente'),d<=0?'#5ee87a':'#ff6b6b')}if(!sp['b'+m]&&bot.pos>=m)sp['b'+m]=bot.t})}
  if(me.eng){me.eng=0;if(R.vm)R.vm.set({clunk:.55})}if(bot.eng){bot.eng=0;if(R.vb)R.vb.set({clunk:.4})}
  if(R.vm)R.vm.set({rpm:me.rpm,ld:me.st==='out'?0:me.load,cut:me.cut,sq:me.spin*(me.v>.5||me.st==='go'?1:0),nos:me.nt>0?1:0,bst:me.boost});
  if(R.vb){R.vb.set({rpm:bot.rpm,ld:bot.load,cut:bot.cut,sq:bot.spin*.7,nos:bot.nt>0?1:0,bst:bot.boost});R.vb.vol(.55/(1+Math.abs(dx)/12));R.vb.panTo(dx/25)}
@@ -826,7 +828,7 @@ function showRes(){if(!R||R.ph==='res')return;R.ph='res';const me=R.me,bot=R.bot
  const c=car(),et=me.fin?me.fin:0;if(et){C.best[c.id]=Math.min(C.best[c.id]||99,et)}if(prize)gain(prize);api.save();
  const tr=(a,b,c)=>`<span>${a}</span><b>${b}</b><b>${c}</b>`;const v=x=>x?fmt(x*3.6)+' km/h':'—',T=x=>x?sec(x):'—';
  const box=document.createElement('div');box.className='crres';box.innerHTML=`<div class="crbox"><h3 class="${R.win?'w':'l'}">${R.win?'VITÓRIA!':'DERROTA'}</h3>${R.why?`<p style="margin:0;text-align:center;opacity:.8">${esc(R.why)}</p>`:''}
- <div class="crtab"><span class="h"></span><b class="h">Você</b><b class="h">${esc(st.n.split(' ')[0])}</b>${tr('Reação',me.st!=='out'?(me.rt*1000|0)+' ms':'—',(bot.rt*1000|0)+' ms')}${tr('18 m (60 pés)',T(me.ft),T(bot.ft))}${tr('402 m',me.fin?T(me.fin):'faltou '+Math.max(1,Math.round(DIST-me.pos))+' m',bot.fin?T(bot.fin):'faltou '+Math.max(1,Math.round(DIST-bot.pos))+' m')}${tr('Velocidade final',v(me.top),v(bot.top))}</div>
+ <div class="crtab"><span class="h"></span><b class="h">Você</b><b class="h">${esc(st.n.split(' ')[0])}</b>${tr('Reação',me.st!=='out'?(me.rt*1000|0)+' ms':'—',(bot.rt*1000|0)+' ms')}${tr('18 m (60 pés)',T(me.ft),T(bot.ft))}${tr('201 m',T(me.ht),T(bot.ht))}${tr('402 m',T(me.qt),T(bot.qt))}${tr('804 m',me.fin?T(me.fin):'faltou '+Math.max(1,Math.round(DIST-me.pos))+' m',bot.fin?T(bot.fin):'faltou '+Math.max(1,Math.round(DIST-bot.pos))+' m')}${tr('Velocidade final',v(me.top),v(bot.top))}</div>
  ${prize?`<div class="crprize">+${fmt(prize)} moedas</div>`:''}${R.win&&first&&R.s===NST?'<div class="crprize">Você é a nova Lenda do Asfalto!</div>':''}
  ${!R.win&&!R.why?`<p style="margin:0;font-size:13px;opacity:.8;text-align:center">Dica: ${tip()}</p>`:''}
  <div class="crrow">${R.win&&R.s<NST?`<button class="crbtn" data-nx>Próxima fase</button>`:''}<button class="crbtn ${R.win?'alt':''}" data-again>Correr de novo</button><span class="sp"></span><button class="crbtn alt" data-gar>Garagem</button></div></div>`;
@@ -918,7 +920,7 @@ function hud(x,w,h,T){const me=R.me,bot=R.bot,P=R.P;
 
 /* ================= CONTROLE ================= */
 function stopLoops(){cancelAnimationFrame(raf);raf=0;cancelAnimationFrame(hearT)}
-function initC(s){if(!s.cars||typeof s.cars!=='object')s.cars={};const c=s.cars;if(!Array.isArray(c.own)||!c.own.length)c.own=['fag'];if(!c.cur||!CBY[c.cur]||!c.own.includes(c.cur))c.cur=c.own[0];if(!c.up||typeof c.up!=='object')c.up={};if(!c.paint||typeof c.paint!=='object')c.paint={};if(!(c.stage>=1))c.stage=1;c.wins=c.wins|0;c.races=c.races|0;if(!c.best||typeof c.best!=='object')c.best={};if(!c.vis||typeof c.vis!=='object')c.vis={};if(c.mute==null)c.mute=false}
+function initC(s){if(!s.cars||typeof s.cars!=='object')s.cars={};const c=s.cars;if(!Array.isArray(c.own)||!c.own.length)c.own=['fag'];if(!c.cur||!CBY[c.cur]||!c.own.includes(c.cur))c.cur=c.own[0];if(!c.up||typeof c.up!=='object')c.up={};if(!c.paint||typeof c.paint!=='object')c.paint={};if(!(c.stage>=1))c.stage=1;c.wins=c.wins|0;c.races=c.races|0;if(!c.best||typeof c.best!=='object'||c.dist!==804){c.best={};c.dist=804}if(!c.vis||typeof c.vis!=='object')c.vis={};if(c.mute==null)c.mute=false}
 function bind(){if(!document.getElementById('crcss')){const st=document.createElement('style');st.id='crcss';st.textContent=CSS;document.head.appendChild(st)}
  root.addEventListener('click',e=>{if(e.target.closest('[data-mute]'))setMute()});
  document.addEventListener('visibilitychange',()=>{if(!raf&&scr!=='home')return;if(document.hidden)Snd.suspend();else if(api&&root&&!root.closest('[hidden]'))Snd.resume()})}
