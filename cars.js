@@ -51,9 +51,27 @@ const CARS=[
  snd:{cyl:12,rev:2,amp:[1,.96,1,.95,.99,.96,1,.95,.98,.96,1,.95],dl:[0,.2,0,.2,0,.2,0,.2,0,.2,0,.2],p1:1.1,p2:.5,muf:2100,rasp:.25,dist:2,bass:.45,lope:.1,pop:.3,vol:.9}},
 {id:'fur',n:'Furacão FP8',b:'super',c:'#111418',hp:920,kg:1480,red:8500,idle:1000,g:[3.2,2.2,1.65,1.3,1.05,.86,.72],fd:4.0,cda:.58,mu:1.35,awd:0,turbo:1,shift:.15,p:11000,
  ds:'V8 4.0 biturbo (virabrequim plano)',tag:'Hipercarro. V8 plano que grita como dois 4 cilindros e dois turbos enormes.',
- snd:{cyl:8,rev:2,amp:[1,.93,1,.94,1,.93,1,.94],dl:[0,.3,0,.3,0,.3,0,.3],p1:1.3,p2:.7,muf:1600,rasp:.35,dist:2.4,bass:.6,lope:.2,pop:.45,vol:.95,wh:1.2,bov:1.3}}
+ snd:{cyl:8,rev:2,amp:[1,.93,1,.94,1,.93,1,.94],dl:[0,.3,0,.3,0,.3,0,.3],p1:1.3,p2:.7,muf:1600,rasp:.35,dist:2.4,bass:.6,lope:.2,pop:.45,vol:.95,wh:1.2,bov:1.3}},
+{id:'gat',n:'Gato 1.4 Turbo',b:'hatch',c:'#7c3aed',hp:165,kg:1150,red:6800,idle:850,g:[3.6,2.1,1.45,1.1,.9,.75],fd:4.0,cda:.63,mu:1,awd:0,turbo:1,shift:.36,p:650,
+ ds:'4 cilindros 1.4 turbo',tag:'Hatch pequeno e bravo. Turbinho que assobia fino e dá "tsss" no alívio.',
+ snd:{cyl:4,rev:2,amp:[1,.93,.97,.9],dl:[0,.12,.06,.15],p1:1.3,p2:.7,muf:1000,rasp:.26,dist:1.6,bass:.5,lope:.15,pop:.15,vol:.95,wh:.9,bov:.9}},
+{id:'tuc',n:'Tucano V6 Picape',b:'pickup',c:'#b45309',hp:370,kg:1900,red:6200,idle:700,g:[3.5,2.2,1.5,1.15,.9,.72],fd:3.9,cda:.9,mu:1,awd:0,turbo:0,shift:.42,p:1100,
+ ds:'V6 3.5 aspirado',tag:'Picape de fazenda com alma de arrancada. V6 grosso e rouco.',
+ snd:{cyl:6,rev:2,amp:[1,.85,.97,.86,.99,.84],dl:[0,.3,0,.3,0,.3],p1:1.8,p2:1.1,muf:750,rasp:.25,dist:1.9,bass:.85,lope:.45,pop:.2,vol:1}},
+{id:'lob',n:'Lobo V8 Perua',b:'wagon',c:'#2f5d62',hp:520,kg:1880,red:6600,idle:650,g:[3.0,2.0,1.4,1.05,.82,.65],fd:3.5,cda:.7,mu:1.12,awd:0,turbo:0,shift:.3,p:2400,
+ ds:'V8 6.2 aspirado',tag:'Parece carro de família. Debaixo do capô, um V8 6.2 que treme o chão.',
+ snd:{cyl:8,rev:2,amp:[1,.78,1,.95,.8,.76,.8,1],dl:[0,.35,0,0,.35,.35,.35,0],p1:2.3,p2:1.4,muf:620,rasp:.2,dist:2.1,bass:1.05,lope:.6,pop:.2,vol:1}},
+{id:'rai',n:'Raio GT-R',b:'coupe',c:'#0ea5e9',hp:560,kg:1700,red:7800,idle:900,g:[4.06,2.3,1.59,1.25,1,.8],fd:3.7,cda:.62,mu:1.12,awd:1,turbo:1,shift:.22,p:4400,
+ ds:'6 em linha 2.6 biturbo, 4x4',tag:'Lenda das ruas: seis em linha biturbo com tração 4x4. Assobia e cospe fogo.',
+ snd:{cyl:6,rev:2,amp:[1,.96,.99,.95,.98,.96],dl:[0,.06,.12,.05,.09,.03],p1:1.5,p2:.85,muf:1150,rasp:.28,dist:1.9,bass:.6,lope:.12,pop:.3,vol:.95,wh:1.15,bov:1.2}},
+{id:'cor',n:'Corisco V8',b:'gt',c:'#14b8a6',hp:730,kg:1400,red:9000,idle:1000,g:[3.4,2.3,1.75,1.4,1.15,.97,.82],fd:4.0,cda:.6,mu:1.25,awd:0,turbo:0,shift:.17,p:7500,
+ ds:'V8 4.5 aspirado (virabrequim plano)',tag:'Conversível de motor central. V8 plano aspirado que grita até 9.000.',
+ snd:{cyl:8,rev:2,amp:[1,.95,1,.95,1,.95,1,.95],dl:[0,.25,0,.25,0,.25,0,.25],p1:1.2,p2:.55,muf:1900,rasp:.33,dist:2.3,bass:.5,lope:.15,pop:.35,vol:.95}},
+{id:'tit',n:'Titã W16',b:'super',c:'#1e3a8a',hp:1300,kg:1950,red:7000,idle:900,g:[3.6,2.3,1.65,1.3,1.05,.86,.72],fd:3.5,cda:.62,mu:1.45,awd:1,turbo:1,shift:.14,p:15000,
+ ds:'W16 8.0 com quatro turbos, 4x4',tag:'O rei da reta. Dezesseis cilindros, quatro turbos e um ronco grave que parece avião.',
+ snd:{cyl:16,rev:2,amp:[1,.92,1,.93,1,.92,1,.93,1,.92,1,.93,1,.92,1,.93],dl:[0,.15,0,.15,0,.15,0,.15,0,.15,0,.15,0,.15,0,.15],p1:1.9,p2:1.1,muf:900,rasp:.2,dist:1.8,bass:.9,lope:.1,pop:.25,vol:.9,wh:1.3,bov:1.4}}
 ];
-const CBY={};CARS.forEach((c,i)=>{c.i=i;CBY[c.id]=c});
+const CBY={};CARS.slice().sort((a,b)=>a.p-b.p).forEach((c,i)=>{c.i=i;CBY[c.id]=c});
 
 /* ================= PEÇAS ================= */
 const PARTS=[
@@ -161,7 +179,7 @@ const etOf=(c,L)=>{const k=c.id+L;if(etCache[k])return etCache[k];const up={};PA
 /* rivais: alvo de tempo por fase, do Fagulha original ao Furacão preparado */
 let STAGES=null;
 /* tabela calculada com a simulação (tempo-alvo de cada fase, do Fagulha original ao Furacão preparado) */
-const STG='fag0:0.830 fag0:0.958 fag0:1.074 fag1:0.721 ves0:0.981 ves0:1.065 fag2:0.817 ves1:0.760 rot0:0.816 rot0:0.907 bri0:0.815 ves2:0.920 brv0:0.876 tor0:0.799 ral0:0.873 rot2:0.796 fal0:0.975 cin0:0.886 ral1:1.040 tro0:1.024 ral2:1.055 fal1:0.930 fal2:0.771 cin2:1.095 fur1:0.740 tro3:0.751 fen2:0.893 fen3:0.702 fen5:0.458 fur3:1.066'.split(' ');
+const STG='fag0:0.830 fag0:0.958 fag0:1.074 fag1:0.721 ves0:0.981 ves0:1.065 gat0:0.599 ves1:0.760 rot0:0.816 rot0:0.907 bri0:0.815 tuc0:1.206 brv0:0.876 tor0:0.799 ral0:0.873 lob0:1.226 fal0:0.975 cin0:0.886 rai0:0.793 tro0:1.024 ral2:1.055 fal1:0.930 fal2:0.771 cor1:0.837 fur1:0.740 tro3:0.751 fen2:0.893 fen3:0.702 fen5:0.458 tit2:0.754'.split(' ');
 function buildStages(){if(STAGES)return STAGES;STAGES=[];
  for(let s=1;s<=NST;s++){const k=STG[s-1].split(':')[0],m=+STG[s-1].split(':')[1],sk=clamp(.55+s*.015,.55,.97);
   STAGES.push({s,n:RIV[s-1],c:CBY[k.slice(0,3)],L:+k[3],m,sk,v:VENUES[Math.floor((s-1)/5)%VENUES.length],prize:Math.round((30+s*14)*(boss(s)?2.5:1)/5)*5})}
@@ -278,27 +296,43 @@ const EXT={
  cin:{lay:'I5',li:'2.5',fm:[[160,.42],[1000,.26]],mech:.4,ih:.05,gb:'Manual de 6 marchas',tire:['255/35 R19',19]},
  tro:{lay:'V10',li:'5.2',fm:[[260,.2],[2600,.36]],mech:.3,ih:.3,gb:'Dupla embreagem de 7 marchas',tire:['305/30 R20',20]},
  fen:{lay:'V12',li:'6.5',fm:[[300,.2],[3100,.42]],mech:.25,ih:.5,gb:'Automatizado de 7 marchas',tire:['335/30 R20',20]},
- fur:{lay:'V8F',li:'4.0',fm:[[200,.3],[1800,.32]],mech:.3,ih:.1,gb:'Dupla embreagem de 7 marchas',tire:['325/30 R21',21]}};
+ fur:{lay:'V8F',li:'4.0',fm:[[200,.3],[1800,.32]],mech:.3,ih:.1,gb:'Dupla embreagem de 7 marchas',tire:['325/30 R21',21]},
+ gat:{lay:'I4',li:'1.4',fm:[[190,.3],[1500,.2]],mech:.45,ih:.1,gb:'Manual de 6 marchas',tire:['205/45 R17',17]},
+ tuc:{lay:'V6',li:'3.5',fm:[[110,.5],[520,.24]],mech:.45,ih:.1,gb:'Manual de 6 marchas',tire:['265/60 R18',18]},
+ lob:{lay:'V8',li:'6.2',fm:[[75,.62],[380,.3]],mech:.45,ih:.2,gb:'Automático de 6 marchas',tire:['285/35 R20',20],sc:1},
+ rai:{lay:'I6',li:'2.6',fm:[[200,.28],[1600,.3]],mech:.35,ih:.2,cam:.72,gb:'Manual de 6 marchas',tire:['275/35 R18',18]},
+ cor:{lay:'V8F',li:'4.5',fm:[[240,.25],[2300,.38]],mech:.3,ih:.45,cam:.65,gb:'Dupla embreagem de 7 marchas',tire:['305/30 R20',20]},
+ tit:{lay:'W16',li:'8.0',fm:[[150,.4],[900,.3]],mech:.3,ih:.2,gb:'Dupla embreagem de 7 marchas',tire:['355/25 R21',21]}};
 CARS.forEach(c=>Object.assign(c,EXT[c.id]));
 const sndCfg=(c,up)=>{const t=lvl(up,'trb'),sc=!c.turbo&&c.sc&&t;return Object.assign({},c.snd,{red:c.red,fm:c.fm,mech:c.mech,ih:c.ih,cam:c.cam||0,wh:sc?0:c.snd.wh?c.snd.wh*(1+t*.1):(t?.7+t*.08:0),bov:sc?0:c.snd.bov||(t?1:0),sc:sc?.8+t*.1:0})};
 
 /* ================= DESENHO DOS CARROS ================= */
 const BODY={
- hatch:{L:3.95,tail:.30,deck:.04,ra:.16,rb:.50,rh:.395,wx:.69,hood:.27,nose:.2,wr:.17,wf:.82,rad:.08},
- sedan:{L:4.6,tail:.27,deck:.2,ra:.33,rb:.58,rh:.365,wx:.735,hood:.26,nose:.19,wr:.17,wf:.81,rad:.071,doors:4},
- rally:{L:4.55,tail:.27,deck:.2,ra:.33,rb:.58,rh:.37,wx:.735,hood:.265,nose:.19,wr:.17,wf:.81,rad:.073,wing:3,scoop:1,doors:4},
- coupe:{L:4.4,tail:.255,deck:.22,ra:.37,rb:.55,rh:.33,wx:.735,hood:.24,nose:.165,wr:.17,wf:.81,rad:.074},
- muscle:{L:4.8,tail:.28,deck:.22,ra:.38,rb:.555,rh:.345,wx:.70,hood:.285,nose:.225,wr:.16,wf:.81,rad:.073,scoop:1,stripe:1},
- gt:{L:4.5,tail:.25,deck:.07,ra:.40,rb:.55,rh:.32,wx:.75,hood:.21,nose:.15,wr:.18,wf:.83,rad:.075,wing:2},
- super:{L:4.6,tail:.235,deck:.15,ra:.37,rb:.5,rh:.265,wx:.70,hood:.165,nose:.11,wr:.18,wf:.82,rad:.074,wing:1,intake:1}};
+ hatch:{L:3.95,tail:0.24,deck:.05,ra:.17,rb:.52,rh:.355,wx:.69,hood:0.21,nose:.175,wr:.17,wf:.82,rad:.088,crown:.015},
+ sedan:{L:4.6,tail:0.215,deck:.2,ra:.32,rb:.6,rh:.325,wx:.75,hood:0.2,nose:.165,wr:.165,wf:.815,rad:.082,crown:.02,doors:4},
+ rally:{L:4.55,tail:0.22,deck:.2,ra:.32,rb:.6,rh:.33,wx:.75,hood:0.205,nose:.17,wr:.165,wf:.815,rad:.085,crown:.02,wing:3,scoop:1,doors:4},
+ coupe:{L:4.4,tail:0.205,deck:.19,ra:.36,rb:.58,rh:.3,wx:.75,hood:0.185,nose:.15,wr:.17,wf:.815,rad:.085,crown:.02},
+ muscle:{L:4.8,tail:0.22,deck:.23,ra:.38,rb:.57,rh:.31,wx:.72,hood:0.22,nose:.2,wr:.16,wf:.815,rad:.084,crown:.01,scoop:1,stripe:1},
+ gt:{gs:.2,L:4.5,tail:0.195,deck:.1,ra:.38,rb:.58,rh:.29,wx:.77,hood:0.165,nose:.135,wr:.175,wf:.83,rad:.088,crown:.025,wing:2},
+ pickup:{bed:1,lo:.065,gs:.49,L:5.2,tail:.27,deck:.42,ra:.5,rb:.68,rh:.36,wx:.76,hood:.26,nose:.23,wr:.17,wf:.83,rad:.095,crown:.008,doors:4},
+ wagon:{L:4.9,tail:.25,deck:.03,ra:.1,rb:.6,rh:.32,wx:.76,hood:.22,nose:.165,wr:.16,wf:.83,rad:.084,crown:.006,doors:4},
+ super:{gs:.27,L:4.6,tail:0.2,deck:.14,ra:.34,rb:.52,rh:.245,wx:.72,hood:0.125,nose:.105,wr:.18,wf:.82,rad:.09,crown:.03,wing:1,intake:1}};
 /* detalhes próprios de cada modelo */
-const BO={fag:{rh:.41,ra:.15,rb:.52,ant:1},ves:{rh:.385,wx:.68,nose:.185},rot:{rh:.325,hood:.225,nose:.15,ra:.39,rb:.56,popup:1},bri:{},brv:{},tor:{wx:.76,hood:.235,ra:.4,rb:.57},ral:{},fal:{},cin:{rh:.36,flare:1},
- tro:{rh:.26,deck:.17,ra:.38,rb:.5,wx:.69,nose:.1,wing:0,angular:1},fen:{rh:.27,wx:.68,hood:.16,nose:.105,wing:0,ra:.4,rb:.52},fur:{rh:.255,nose:.1,hood:.155,ra:.39,rb:.5,wing:4,intake:2}};
-const bodyOf=c=>Object.assign({},BODY[c.b],BO[c.id]||{});
+const BO={fag:{rh:.37,ra:.16,rb:.53,ant:1},ves:{rh:.35,wx:.68},rot:{rh:.29,hood:0.175,nose:.14,ra:.38,rb:.58,popup:1},bri:{},brv:{},tor:{wx:.77,hood:0.19,ra:.39,rb:.6},ral:{},fal:{},cin:{rh:.33,flare:1},
+ tro:{rh:.255,deck:.16,ra:.36,rb:.52,wx:.71,nose:.1,wing:0,angular:1},fen:{rh:.265,wx:.7,hood:0.125,nose:.1,wing:0,ra:.38,rb:.55},cor:{rh:.255,ra:.4,rb:.56,wing:0},tit:{rh:.265,nose:.11,wing:1},fur:{rh:.25,nose:.095,hood:0.12,ra:.37,rb:.52,wing:4,intake:2}};
+const bodyOf=c=>{const B=Object.assign({},BODY[c.b],BO[c.id]||{});if(B.belt==null)B.belt=Math.max(B.tail,B.hood)+.008;return B};
 const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=k<0?0:255,t=Math.abs(k);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return 'rgb('+r+','+g+','+b+')'};
-function bodyPath(ctx,B,X,Y){const lo=B.lo||.045;const P=[[.005,lo+.015],[0,B.tail*.72],[.02,B.tail],[B.deck,B.tail+.012],[B.ra,B.rh],[B.rb,B.rh],[B.wx,B.hood+.016],[.93,B.nose+.03],[1,B.nose],[1.005,lo+.03],[.975,lo],[.03,lo]];
- ctx.beginPath();ctx.moveTo(X((P[0][0]+P[P.length-1][0])/2),Y((P[0][1]+P[P.length-1][1])/2));
- for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];const sharp=i===4||i===5||(B.angular&&(i===3||i===6||i===7));if(sharp){ctx.lineTo(X(a[0]),Y(a[1]));ctx.lineTo(X((a[0]+b[0])/2),Y((a[1]+b[1])/2))}else ctx.quadraticCurveTo(X(a[0]),Y(a[1]),X((a[0]+b[0])/2),Y((a[1]+b[1])/2))}ctx.closePath()}
+/* curva suave que passa por todos os pontos (Catmull-Rom); pontos com 3º valor 1 viram quina */
+function spl(ctx,P,X,Y,closed){const n=P.length,g=k=>closed?P[(k+n)%n]:P[Math.max(0,Math.min(n-1,k))];
+ ctx.moveTo(X(P[0][0]),Y(P[0][1]));for(let i=0;i<(closed?n:n-1);i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);const t1=p1[2]?0:1,t2=p2[2]?0:1;
+  ctx.bezierCurveTo(X(p1[0]+(p2[0]-p0[0])/6*t1),Y(p1[1]+(p2[1]-p0[1])/6*t1),X(p2[0]-(p3[0]-p1[0])/6*t2),Y(p2[1]-(p3[1]-p1[1])/6*t2),X(p2[0]),Y(p2[1]))}}
+/* perfil lateral: traseira (u=0) até a frente (u=1), v = altura em comprimentos do carro */
+function bodyPts(B){const lo=B.lo||.05,cr=B.crown||.012,rm=(B.ra+B.rb)/2;
+ return[[.03,lo,1],[.004,lo+.03],[-.004,B.tail*.62],[.006,B.tail-.012],[B.deck*.5+.02,B.tail+.006],[B.deck+.02,B.tail+.012],
+  [B.ra-.02,B.rh-.025],[B.ra+.02,B.rh-.002],[rm,B.rh+cr*.3],[B.rb,B.rh-.004],[B.rb+(B.wx-B.rb)*.45,B.rh-(B.rh-B.hood)*.45],[B.wx,B.hood+.014],
+  [(B.wx+.96)/2,(B.hood+B.nose)/2+.01],[.955,B.nose+.006],[.995,B.nose-.025],[1.004,lo+.04],[.98,lo,1]]}
+function bodyPath(ctx,B,X,Y){const P=bodyPts(B);if(B.angular)[5,11,13].forEach(k=>P[k]=[P[k][0],P[k][1],1]);ctx.beginPath();spl(ctx,P,X,Y,true);ctx.closePath()}
+function glassPts(B){const belt=B.belt;return[[B.gs!=null?B.gs:B.deck+.045,belt+.006,1],[B.ra+.012,B.rh-.024],[B.ra+.05,B.rh-.014],[(B.ra+B.rb)/2,B.rh-.012+(B.crown||.012)*.2],[B.rb-.01,B.rh-.02],[B.wx-.035,belt+.004,1]]}
 const RIMC=['#c9ced6','#1c1e22','#d4af37','#a8743f','#f2f2f2','#e8eef5'];
 const LIGHTC=['#fff1c4','#cfe6ff','#ffffff'];
 const NEONC=[null,'#3b82f6','#ff4fd8','#34e06b','#a855f7'];
@@ -322,33 +356,41 @@ function drawCar(ctx,c,col,x,gy,s,o){o=o||{};const B=bodyOf(c),up=o.up||{},vis=o
  if(lvl(up,'wgt')>=4)carb(B.ra-.02,B.rb+.02,B.rh-.025);
  if(lvl(up,'wgt')>=5)carb(-.02,B.deck+.01,B.tail-.03);
  // arcos (e arcos alargados do widebody)
- ctx.fillStyle='#0b0b0d';[B.wr,B.wf].forEach(w=>{ctx.beginPath();ctx.arc(X(w),YW(wr),wr*(wide?1.3:1.24)*s,0,7);ctx.fill()});
- // reflexos
- ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(X(0),Y(Math.max(B.tail,B.hood)-.005),s,s*.012);
- ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(X(0),Y(Math.max(B.tail,B.hood)-.06),s,s*.03);
+ [B.wr,B.wf].forEach(w=>{const ar=wr*(wide?1.3:1.2)*s;ctx.fillStyle=shade(col,-.45);ctx.beginPath();ctx.arc(X(w),YW(wr),ar+s*.008,0,7);ctx.fill();ctx.fillStyle='#0b0b0d';ctx.beginPath();ctx.arc(X(w),YW(wr),ar,0,7);ctx.fill()});
+ // volume: brilho no ombro, vinco lateral e parte de baixo mais escura
+ {const g=ctx.createLinearGradient(X(0),0,X(1),0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.25,'rgba(255,255,255,.28)');g.addColorStop(.7,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(X(0),Y(B.belt-.004));ctx.lineTo(X(1),Y(B.belt-.004));ctx.lineTo(X(1),Y(B.belt-.016));ctx.quadraticCurveTo(X(.5),Y(B.belt-.026),X(0),Y(B.belt-.014));ctx.fill();
+  const cl=B.lo?B.lo+.08:.13;ctx.fillStyle='rgba(0,0,0,.16)';ctx.beginPath();ctx.moveTo(X(-.02),Y(cl+.035));ctx.bezierCurveTo(X(.3),Y(cl+.01),X(.6),Y(cl-.012),X(1.02),Y(cl-.005));ctx.lineTo(X(1.02),Y(0));ctx.lineTo(X(-.02),Y(0));ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=Math.max(1,s*.003);ctx.beginPath();ctx.moveTo(X(-.02),Y(cl+.038));ctx.bezierCurveTo(X(.3),Y(cl+.013),X(.6),Y(cl-.009),X(1.02),Y(cl-.002));ctx.stroke();
+  const h=ctx.createRadialGradient(X(.72),Y(B.belt-.05),1,X(.72),Y(B.belt-.05),s*.25);h.addColorStop(0,'rgba(255,255,255,.18)');h.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=h;ctx.fillRect(X(0),Y(B.rh),s,s*B.rh)}
  // adesivos
  const dec=vis.decal|0;
  if(B.stripe&&!dec||dec===1){ctx.fillStyle='rgba(255,255,255,.88)';ctx.fillRect(X(.02),Y(.165),s*.96,s*.016);ctx.fillRect(X(.02),Y(.14),s*.96,s*.008)}
  if(dec===2){const g=ctx.createLinearGradient(X(.05),0,X(.95),0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.3,'rgba(17,17,17,.85)');g.addColorStop(1,'rgba(17,17,17,.9)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(X(.05),Y(.12));ctx.lineTo(X(.95),Y(.15));ctx.lineTo(X(.95),Y(.12));ctx.lineTo(X(.1),Y(.1));ctx.fill()}
  if(dec===4){for(let k=0;k<5;k++){const y0=.11+k*.022;const g=ctx.createLinearGradient(X(.95),0,X(.5),0);g.addColorStop(0,'#ffd23f');g.addColorStop(.5,'#ff7a00');g.addColorStop(1,'rgba(232,67,46,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(X(.97),Y(y0));ctx.quadraticCurveTo(X(.75),Y(y0+.03),X(.48+k*.04),Y(y0+.012));ctx.quadraticCurveTo(X(.7),Y(y0-.006),X(.97),Y(y0-.012));ctx.fill()}}
  if(o.num||dec===3){const n=o.num||c.i+7;ctx.fillStyle='rgba(255,255,255,.92)';ctx.beginPath();ctx.arc(X(.47),Y(.15),s*.045,0,7);ctx.fill();ctx.fillStyle='#111';ctx.font='900 '+Math.round(s*.05)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,X(.47),Y(.148));if(dec===3){ctx.fillStyle='#ffd23f';ctx.fillRect(X(.3),Y(.12),s*.09,s*.022);ctx.fillStyle='#111';ctx.fillRect(X(.58),Y(.12),s*.08,s*.022)}}
+ if(B.bed){ctx.fillStyle='#17191d';ctx.beginPath();ctx.moveTo(X(.01),Y(B.tail+.03));ctx.lineTo(X(B.deck+.012),Y(B.tail+.03));ctx.lineTo(X(B.deck+.012),Y(B.tail+.002));ctx.lineTo(X(.01),Y(B.tail-.002));ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=Math.max(1,s*.003);ctx.beginPath();ctx.moveTo(X(.035),Y(B.tail-.004));ctx.lineTo(X(.035),Y((B.lo||.05)+.03));ctx.stroke()}
+ // entrada de ar do para-choque
+ {const lo=B.lo||.05;ctx.fillStyle='#141619';ctx.beginPath();ctx.moveTo(X(.9),Y(lo+.012));ctx.quadraticCurveTo(X(.95),Y(lo+.03),X(1.01),Y(lo+.03));ctx.lineTo(X(1.01),Y(lo+.012));ctx.closePath();ctx.fill()}
  // saia lateral original
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(X(0),Y(.07),s,s*.03);
  ctx.restore();
  // widebody: alargadores
  if(wide){ctx.fillStyle=shade(col,-.12);[B.wr,B.wf].forEach(w=>{ctx.beginPath();ctx.arc(X(w),YW(wr),wr*1.42*s,Math.PI*1.02,Math.PI*1.98);ctx.arc(X(w),YW(wr),wr*1.28*s,Math.PI*1.98,Math.PI*1.02,true);ctx.fill();ctx.fillStyle='#ddd';for(let k=0;k<5;k++){const a=Math.PI*(1.1+k*.2);ctx.beginPath();ctx.arc(X(w)+Math.cos(a)*wr*1.36*s,YW(wr)+Math.sin(a)*wr*1.36*s,s*.0035,0,7);ctx.fill()}ctx.fillStyle=shade(col,-.12)})}
  // vidros
- const belt=Math.max(B.tail,B.hood)+.022;ctx.beginPath();ctx.moveTo(X(B.deck+.035),Y(belt));ctx.lineTo(X(B.ra+.018),Y(B.rh-.02));ctx.lineTo(X(B.rb-.004),Y(B.rh-.02));ctx.lineTo(X(B.wx-.035),Y(belt));ctx.closePath();
+ const belt=B.belt;ctx.beginPath();spl(ctx,glassPts(B),X,Y,true);ctx.closePath();
  const tint=vis.tint|0;const gg=ctx.createLinearGradient(0,Y(B.rh),0,Y(belt));gg.addColorStop(0,tint?['','#1c2333','#0d0f14'][tint]:'#2b3a55');gg.addColorStop(1,tint?'#050608':'#0c121e');ctx.fillStyle=gg;ctx.fill();
  ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=Math.max(1,s*.005);ctx.stroke();
  ctx.save();ctx.clip();ctx.fillStyle='rgba(190,220,255,'+(tint?.1:.22)+')';ctx.beginPath();ctx.moveTo(X(B.ra+.05),Y(B.rh));ctx.lineTo(X(B.ra+.1),Y(B.rh));ctx.lineTo(X(B.ra-.02),Y(belt));ctx.lineTo(X(B.ra-.07),Y(belt));ctx.fill();
+ // coluna do meio
+ {const mid=(B.ra+B.rb)/2+.02;ctx.fillStyle=shade(col,-.45);ctx.fillRect(X(mid),Y(B.rh),s*.016,(B.rh-belt+.01)*s)}
  // banco e piloto (silhueta)
  if(!tint||tint<2){ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.arc(X((B.ra+B.rb)/2+.04),Y(B.rh-.07),s*.022,0,7);ctx.fill();ctx.fillRect(X((B.ra+B.rb)/2+.02),Y(B.rh-.07),s*.05,s*.07)}
  // adesivo do nitro
- if(lvl(up,'nos')){ctx.fillStyle='#1d4ed8';ctx.fillRect(X(B.deck+.05),Y(belt+.03),s*.045,s*.017);ctx.fillStyle='#fff';ctx.font='900 '+Math.max(6,Math.round(s*.013))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('NOS',X(B.deck+.0725),Y(belt+.0215))}
+ 
  ctx.restore();
  // colunas, portas, maçaneta, tampa de combustível
- const mid=(B.ra+B.rb)/2+.02;ctx.fillStyle=shade(col,-.35);ctx.fillRect(X(mid),Y(B.rh-.02),s*.018,(B.rh-.02-belt)*s);
+ const mid=(B.ra+B.rb)/2+.02;
  ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=Math.max(1,s*.004);ctx.beginPath();ctx.moveTo(X(B.wx-.045),Y(belt));ctx.lineTo(X(B.wx-.05),Y(.08));
  if(B.doors===4){ctx.moveTo(X(mid+.009),Y(belt));ctx.lineTo(X(mid+.009),Y(.08))}
  ctx.moveTo(X(B.deck+.03),Y(belt));ctx.lineTo(X(B.deck+.01),Y(.09));
@@ -356,23 +398,22 @@ function drawCar(ctx,c,col,x,gy,s,o){o=o||{};const B=bodyOf(c),up=o.up||{},vis=o
  ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(X(B.wx-.12),Y(belt-.03),s*.035,s*.008);if(B.doors===4)ctx.fillRect(X(mid-.1),Y(belt-.03),s*.03,s*.008);
  ctx.strokeStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.arc(X(B.deck+.08),Y(belt-.04),s*.012,0,7);ctx.stroke();
  // retrovisor
- ctx.fillStyle=shade(col,-.15);ctx.beginPath();ctx.ellipse(X(B.wx-.055),Y(belt+.018),s*.02,s*.013,-.2,0,7);ctx.fill();ctx.fillStyle='#111';ctx.fillRect(X(B.wx-.05),Y(belt+.005),s*.006,s*.012);
- if(B.ant){ctx.strokeStyle='#222';ctx.lineWidth=Math.max(1,s*.003);ctx.beginPath();ctx.moveTo(X(B.ra+.02),Y(B.rh));ctx.lineTo(X(B.ra-.04),Y(B.rh+.06));ctx.stroke()}
+ ctx.fillStyle=shade(col,-.3);ctx.beginPath();ctx.moveTo(X(B.wx-.03),Y(belt+.004));ctx.quadraticCurveTo(X(B.wx-.07),Y(belt+.006),X(B.wx-.068),Y(belt+.026));ctx.lineTo(X(B.wx-.04),Y(belt+.026));ctx.closePath();ctx.fill();
+ if(B.ant){ctx.strokeStyle='#222';ctx.lineWidth=Math.max(1,s*.003);ctx.beginPath();ctx.moveTo(X(B.ra+.03),Y(B.rh-.004));ctx.lineTo(X(B.ra-.01),Y(B.rh+.03));ctx.stroke()}
  // grade, faróis, faróis de neblina
- ctx.fillStyle='#16181c';ctx.fillRect(X(.965),Y(B.nose-.04),s*.035,s*.02);
  if(B.popup){ctx.fillStyle=shade(col,-.2);ctx.fillRect(X(.86),Y(B.hood+.03),s*.06,s*.012)}
- ctx.fillStyle=lc;ctx.beginPath();ctx.ellipse(X(.975),Y(B.nose-.022),s*.022,s*.011,-.2,0,7);ctx.fill();
+ {const ny=B.nose;const g=ctx.createLinearGradient(X(.93),0,X(1),0);g.addColorStop(0,'#666');g.addColorStop(.35,lc);g.addColorStop(1,'#fff');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(X(.915),Y(ny+.012));ctx.quadraticCurveTo(X(.97),Y(ny+.004),X(.993),Y(ny-.014));ctx.lineTo(X(.99),Y(ny-.03));ctx.quadraticCurveTo(X(.95),Y(ny-.02),X(.925),Y(ny+.002));ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=Math.max(1,s*.002);ctx.stroke()}
  if((vis.light|0)===2){ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1,s*.004);ctx.beginPath();ctx.moveTo(X(.94),Y(B.nose-.008));ctx.lineTo(X(.99),Y(B.nose-.016));ctx.stroke()}
  ctx.fillStyle='rgba(255,170,0,.85)';ctx.fillRect(X(.955),Y(.09),s*.014,s*.008);
  // intercooler aparecendo no para-choque (turbo)
  const tb=lvl(up,'trb');if(tb>=2||(c.turbo&&tb>=1)){ctx.fillStyle='#9aa3ad';ctx.fillRect(X(.955),Y(.12),s*.045,s*(.022+tb*.004));ctx.strokeStyle='#5b636d';ctx.lineWidth=1;for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(X(.957+k*.007),Y(.12));ctx.lineTo(X(.957+k*.007),Y(.098-tb*.004));ctx.stroke()}}
- if(tb&&!c.turbo){ctx.fillStyle='#e5e7eb';ctx.font='900 '+Math.max(6,Math.round(s*.014))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.sc?'S/C':'TURBO',X(.06),Y(B.tail-.07))}
+ 
  // lanterna
- ctx.fillStyle=o.brake?'#ff2a2a':'#b3121f';ctx.fillRect(X(-.002),Y(B.tail-.035),s*.022,s*.03);ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(X(.002),Y(B.tail-.03),s*.012,s*.006);if(o.brake||o.night){ctx.fillStyle='rgba(255,40,40,.25)';ctx.beginPath();ctx.arc(X(0),Y(B.tail-.02),s*.05,0,7);ctx.fill()}
+ {const ty=B.tail;ctx.fillStyle=o.brake?'#ff2a2a':'#b3121f';ctx.beginPath();ctx.moveTo(X(-.004),Y(ty-.012));ctx.quadraticCurveTo(X(.03),Y(ty-.006),X(.075),Y(ty-.012));ctx.lineTo(X(.07),Y(ty-.03));ctx.quadraticCurveTo(X(.03),Y(ty-.036),X(-.002),Y(ty-.04));ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(X(.005),Y(ty-.018),s*.05,s*.004);if(o.brake||o.night){ctx.fillStyle='rgba(255,40,40,.25)';ctx.beginPath();ctx.arc(X(0),Y(ty-.025),s*.05,0,7);ctx.fill()}}
  // capô: entrada de ar (original ou do motor preparado) e saídas de calor
  if(B.scoop||lvl(up,'eng')>=3){ctx.fillStyle=lvl(up,'wgt')>=3?'#111':shade(col,-.4);ctx.beginPath();ctx.moveTo(X(B.wx+.05),Y(B.hood+.012));ctx.lineTo(X(B.wx+.09),Y(B.hood+.035+(lvl(up,'eng')>=4?.008:0)));ctx.lineTo(X(B.wx+.16),Y(B.hood+.03));ctx.lineTo(X(B.wx+.17),Y(B.hood));ctx.fill();ctx.fillStyle='#050505';ctx.fillRect(X(B.wx+.085),Y(B.hood+.03),s*.012,s*.012)}
  if(lvl(up,'eng')>=5){ctx.fillStyle='#050505';for(let k=0;k<3;k++)ctx.fillRect(X(B.wx+.19+k*.025),Y(B.hood+.002),s*.016,s*.006)}
- if(B.intake){ctx.fillStyle='#0b0b0d';ctx.beginPath();ctx.moveTo(X(.24),Y(.2));ctx.quadraticCurveTo(X(.3),Y(.13),X(.36),Y(.18));ctx.lineTo(X(.33),Y(.2));ctx.fill();if(B.intake>1){ctx.beginPath();ctx.moveTo(X(.2),Y(.17));ctx.lineTo(X(.34),Y(.12));ctx.lineTo(X(.34),Y(.14));ctx.fill()}}
+ if(B.intake){const g=ctx.createLinearGradient(X(.2),0,X(.36),0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.75)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(X(.19),Y(B.belt-.03));ctx.bezierCurveTo(X(.27),Y(B.belt-.028),X(.33),Y(B.belt-.04),X(.355),Y(B.belt-.075));ctx.quadraticCurveTo(X(.29),Y(B.belt-.06),X(.19),Y(B.belt-.03));ctx.fill();if(B.intake>1){ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.moveTo(X(.12),Y(.1));ctx.lineTo(X(.3),Y(.085));ctx.lineTo(X(.3),Y(.075));ctx.lineTo(X(.12),Y(.085));ctx.fill()}}
  // bodykit
  const kit=vis.kit|0;
  if(kit>=1){ctx.fillStyle='#111317';ctx.beginPath();ctx.moveTo(X(.9),Y(.05));ctx.lineTo(X(1.02),Y(.045));ctx.lineTo(X(1.02),Y(.035));ctx.lineTo(X(.9),Y(.038));ctx.fill();ctx.fillRect(X(B.wr+.08),Y(.06),(B.wf-B.wr-.16)*s,s*.018)}
@@ -392,7 +433,7 @@ function drawCar(ctx,c,col,x,gy,s,o){o=o||{};const B=bodyOf(c),up=o.up||{},vis=o
  [B.wr,B.wf].forEach((w,i)=>wheel(ctx,X(w),YW(wr),wr*s*(wide?1.04:1),W,up,c,vis,i));}
 function wheel(ctx,cx,cy,r,a,up,c,vis,front){vis=vis||{};const tir=lvl(up,'tir');ctx.fillStyle='#111';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
  ctx.strokeStyle=tir>=4?'#1a1a1c':'#2a2a2e';ctx.lineWidth=r*.12;ctx.beginPath();ctx.arc(cx,cy,r*.88,0,7);ctx.stroke();
- if(tir>=2&&tir<5){ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='800 '+Math.max(5,Math.round(r*.16))+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';const txt=tir>=4?'DRAG':'SPORT';for(let k=0;k<txt.length;k++){const t=-Math.PI/2-.55+k*.25;ctx.save();ctx.translate(cx+Math.cos(t)*r*.86,cy+Math.sin(t)*r*.86);ctx.rotate(t+Math.PI/2);ctx.fillText(txt[k],0,0);ctx.restore()}}
+ if(tir>=2&&tir<5){ctx.strokeStyle=tir>=4?'rgba(255,210,63,.55)':'rgba(255,255,255,.35)';ctx.lineWidth=Math.max(1,r*.035);ctx.beginPath();ctx.arc(cx,cy,r*.8,0,7);ctx.stroke()}
  const rs=vis.rim|0,rimC=RIMC[vis.rimc|0];const rr=r*(tir>=4?.6:.66)*(rs===4?1.04:1);
  ctx.fillStyle='#2c2f35';ctx.beginPath();ctx.arc(cx,cy,rr,0,7);ctx.fill();
  // disco e pinça de freio
@@ -553,7 +594,7 @@ const stopEng=()=>{engOn=false;revHold=false;if(gv){gv.set({g:0})}};
 /* ---------- concessionária ---------- */
 function shop(el){stopEng();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Concessionária</h3></div><p class="note" style="margin:0 0 12px">Cada carro tem o próprio motor e ronco. Toque em <b>Ouvir</b> para escutar antes de comprar.</p><div class="crl" id="crls"></div>`;
  $('crbk').onclick=()=>go('home');const ls=$('crls');
- CARS.forEach(c=>{const own=C.own.includes(c.id),cur=C.cur===c.id,P=spec(c,ups(c.id)),et=etOf0(c,own?ups(c.id):{});
+ CARS.slice().sort((a,b)=>a.p-b.p).forEach(c=>{const own=C.own.includes(c.id),cur=C.cur===c.id,P=spec(c,ups(c.id)),et=etOf0(c,own?ups(c.id):{});
   const d=document.createElement('div');d.className='crcard';d.innerHTML=`<div class="cv"></div><div class="crrow"><h4 class="sp">${esc(c.n)}</h4>${own?'':`<span class="chip"><i class="dot"></i>${c.p?fmt(c.p):'Grátis'}</span>`}</div><p>${esc(c.tag)}</p>
   <div class="crspec"><span>${esc(c.ds)}</span><span>${fmt(P.hp)} cv</span><span>${fmt(c.kg)} kg</span><span>${c.g.length} marchas</span><span>${c.awd?'tração 4x4':'tração traseira'}</span><span>804 m: ${sec(et)}</span></div>
   <div class="crrow"><button class="crbtn alt" data-hear>Ouvir</button><button class="crbtn alt" data-mot>Motor</button><span class="sp"></span>${cur?'<button class="crbtn crok" disabled>Em uso</button>':own?'<button class="crbtn" data-use>Usar</button>':`<button class="crbtn" data-buy ${S.coins<c.p?'disabled':''}>Comprar</button>`}</div>`;
@@ -585,7 +626,7 @@ async function hear(c,btn){await Snd.init();if(!Snd.ok){api.toast('Som indispon�
   hearT=requestAnimationFrame(tick)};hearT=requestAnimationFrame(tick)}
 
 /* ---------- nomes, características e desenhos de cada peça ---------- */
-const LAYN={I3:'3 cilindros em linha',I4:'4 cilindros em linha',R2:'Rotativo de 2 rotores',V8:'V8 com virabrequim cruzado',I6:'6 cilindros em linha',B4:'Boxer de 4 cilindros',B6:'Boxer de 6 cilindros',I5:'5 cilindros em linha',V10:'V10',V12:'V12',V8F:'V8 com virabrequim plano'};
+const LAYN={I3:'3 cilindros em linha',I4:'4 cilindros em linha',R2:'Rotativo de 2 rotores',V8:'V8 com virabrequim cruzado',I6:'6 cilindros em linha',B4:'Boxer de 4 cilindros',B6:'Boxer de 6 cilindros',I5:'5 cilindros em linha',V10:'V10',V12:'V12',V8F:'V8 com virabrequim plano',V6:'V6',W16:'W16 (quatro bancadas de 4)'};
 const PN={eng:['Original de fábrica','Remapeamento da injeção','Comando de válvulas bravo','Cabeçote preparado','Pistões e bielas forjados','Motor de competição'],
  exh:['Original com 2 abafadores','Ponteira esportiva','Abafador esportivo','Coletor dimensionado em inox','Escape inox completo 4 saídas','Titânio direto (sem abafador)'],
  trb:['Original','Turbina híbrida','Turbina maior','Intercooler grande','Turbo de rolamento','Turbo de corrida'],
@@ -924,7 +965,7 @@ function initC(s){if(!s.cars||typeof s.cars!=='object')s.cars={};const c=s.cars;
 function bind(){if(!document.getElementById('crcss')){const st=document.createElement('style');st.id='crcss';st.textContent=CSS;document.head.appendChild(st)}
  root.addEventListener('click',e=>{if(e.target.closest('[data-mute]'))setMute()});
  document.addEventListener('visibilitychange',()=>{if(!raf&&scr!=='home')return;if(document.hidden)Snd.suspend();else if(api&&root&&!root.closest('[hidden]'))Snd.resume()})}
-window.CarGame={_sim:{racer,stepR,shiftR,launchR},_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
+window.CarGame={_draw:(...a)=>drawCar(...a),_sim:{racer,stepR,shiftR,launchR},_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
  init(s){initC(s)},
  open(a){api=a;S=a.S;initC(S);C=S.cars;root=$('cars');if(!bound){bind();bound=true}scr='home';engOn=false;Snd.init().then(()=>{if(Snd.master)Snd.master.gain.value=mute()?0:.9});render();toTop()},
  close(){stopLoops();if(R)killRace();stopEng();R=null;Snd.killAll();gv=null;Snd.suspend()}};
