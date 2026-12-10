@@ -90,16 +90,22 @@ const hatch=(p,b,col,sw,R,cross)=>{ctx.save();clean(p);ctx.clip();ctx.strokeStyl
 const segPts=(a,b,step)=>{const n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/step));const p=[];for(let i=0;i<=n;i++)p.push([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);return p};
 
 /* ---------- geometria ---------- */
-const nb=e=>{if(e.pts){const P=e.type==='arrow'||e.type==='line'?[end(e,0),end(e,1)]:e.pts;let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;P.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});return{x:x0,y:y0,w:x1-x0,h:y1-y0}}
+const nb=e=>{if(e.pts){const P=e.type==='arrow'||e.type==='line'?path(e):e.pts;let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;P.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});return{x:x0,y:y0,w:x1-x0,h:y1-y0}}
  return{x:Math.min(e.x,e.x+e.w),y:Math.min(e.y,e.y+e.h),w:Math.abs(e.w),h:Math.abs(e.h)}};
 const bb=nb;
 const ctr=e=>{const b=nb(e);return[b.x+b.w/2,b.y+b.h/2]};
 const edge=(e,to,gap)=>{const b=nb(e),[cx,cy]=ctr(e),dx=to[0]-cx,dy=to[1]-cy;if(!dx&&!dy)return[cx,cy];const hw=b.w/2+gap,hh=b.h/2+gap;let t;
  if(e.type==='ellipse')t=1/Math.sqrt(dx*dx/(hw*hw)+dy*dy/(hh*hh));else if(e.type==='diamond')t=1/(Math.abs(dx)/hw+Math.abs(dy)/hh);else t=Math.min(hw/Math.abs(dx||1e-9),hh/Math.abs(dy||1e-9));
  t=Math.min(t,1);return[cx+dx*t,cy+dy*t]};
-const end=(e,i)=>{const bid=i?e.b1:e.b0,o=i?e.b0:e.b1,A=bid&&byId(bid);if(!A)return e.pts[i];const B=o&&byId(o);const other=B?ctr(B):e.pts[i?0:1];return edge(A,other,8)};
+const end=(e,i)=>{const bid=i?e.b1:e.b0,o=i?e.b0:e.b1,A=bid&&byId(bid);if(!A)return e.pts[i];const md=e.mids&&e.mids.length?e.mids[i?e.mids.length-1:0]:null;const B=o&&byId(o);const other=md||(B?ctr(B):e.pts[i?0:1]);return edge(A,other,8)};
+/* seta/linha com curvas: passa suave pelos pontos de dobra (Catmull-Rom) */
+const ctrlPts=e=>[end(e,0),...(e.mids||[]),end(e,1)];
+const spline=P=>{if(P.length<3)return P;const out=[];for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||P[i+1],n=Math.max(6,Math.round(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/10));
+  for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;out.push([0,1].map(j=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}out.push(P[P.length-1]);return out};
+const path=e=>spline(ctrlPts(e));
+const dense=(P,step)=>{const out=[P[0]];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=1;k<=n;k++)out.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return out};
 const dseg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)};
-const hit=(e,p,tol)=>{if(e.type==='arrow'||e.type==='line')return dseg(p,end(e,0),end(e,1))<tol;
+const hit=(e,p,tol)=>{if(e.type==='arrow'||e.type==='line'){const P=path(e);for(let i=1;i<P.length;i++)if(dseg(p,P[i-1],P[i])<tol)return true;return false}
  if(e.type==='draw'){for(let i=1;i<e.pts.length;i++)if(dseg(p,e.pts[i-1],e.pts[i])<tol+e.sw)return true;return e.pts.length===1&&Math.hypot(p[0]-e.pts[0][0],p[1]-e.pts[0][1])<tol}
  const b=nb(e);return p[0]>=b.x-tol&&p[0]<=b.x+b.w+tol&&p[1]>=b.y-tol&&p[1]<=b.y+b.h+tol};
 const visible=e=>{if(!filterH)return true;const r=e.ref?refOf(e):null;if(r)return r.t.habitId===filterH;if(e.auto){const a=byId(e.b0);return a?visible(a):true}return true};
@@ -114,9 +120,10 @@ const measureText=e=>{const lines=String(e.text||' ').split('\n');ctx.font=`${e.
 const drawEl=e=>{const R=prng(e.seed||1),sw=e.sw||1,col=ink(e.stroke||'#1e1e1e'),dashed=!!e.dash;ctx.save();ctx.globalAlpha=e.op??1;ctx.lineCap='round';ctx.lineJoin='round';
  if(e.type==='text'){ctx.fillStyle=col;ctx.font=`${e.fs}px ${FONT}`;ctx.textBaseline='top';String(e.text).split('\n').forEach((l,i)=>ctx.fillText(l,e.x+2,e.y+2+i*e.fs*1.25));ctx.restore();return}
  if(e.type==='draw'){ctx.strokeStyle=col;ctx.lineWidth=sw*1.7+.6;const p=e.pts;if(p.length===1){ctx.fillStyle=col;ctx.beginPath();ctx.arc(p[0][0],p[0][1],ctx.lineWidth/2,0,7);ctx.fill()}else{curve(p,false);ctx.stroke()}ctx.restore();return}
- if(e.type==='arrow'||e.type==='line'){const a=end(e,0),b=end(e,1),L=Math.hypot(b[0]-a[0],b[1]-a[1]),amp=Math.min(2.2,L/60)*(e.rough??1);ctx.strokeStyle=col;ctx.lineWidth=sw;if(dashed)ctx.setLineDash([sw*5,sw*5]);
-  const base=segPts(a,b,16);for(let k=0;k<(dashed?1:2);k++){curve(jitter(base,R,amp,false),false);ctx.stroke()}
-  if(e.type==='arrow'&&L>4){ctx.setLineDash([]);const an=Math.atan2(b[1]-a[1],b[0]-a[0]),hl=Math.min(L*.4,14+sw*3);[-1,1].forEach(s=>{const q=[b[0]-Math.cos(an+s*.45)*hl,b[1]-Math.sin(an+s*.45)*hl];for(let k=0;k<2;k++){curve(jitter(segPts(q,b,8),R,.8,false),false);ctx.stroke()}})}
+ if(e.type==='arrow'||e.type==='line'){const P=path(e),a=P[0],b=P[P.length-1];let L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const amp=Math.min(2.2,L/60)*(e.rough??1)*(P.length>2?.6:1);ctx.strokeStyle=col;ctx.lineWidth=sw;if(dashed)ctx.setLineDash([sw*5,sw*5]);
+  const base=P.length>2?dense(P,12):segPts(a,b,16);for(let k=0;k<(dashed?1:2);k++){curve(jitter(base,R,amp,false),false);ctx.stroke()}
+  let pv=a;for(let i=P.length-2;i>=0;i--){if(Math.hypot(b[0]-P[i][0],b[1]-P[i][1])>=12){pv=P[i];break}}
+  if(e.type==='arrow'&&L>4){ctx.setLineDash([]);const an=Math.atan2(b[1]-pv[1],b[0]-pv[0]),hl=Math.min(L*.4,14+sw*3);[-1,1].forEach(s=>{const q=[b[0]-Math.cos(an+s*.45)*hl,b[1]-Math.sin(an+s*.45)*hl];for(let k=0;k<2;k++){curve(jitter(segPts(q,b,8),R,.8,false),false);ctx.stroke()}})}
   ctx.restore();return}
  const b=nb(e),base=outline(e),amp=Math.min(2.4,Math.min(b.w,b.h)/30+.6)*(e.rough??1);
  if(e.bg&&e.bg!=='transparent'){if(e.fill==='solid'){ctx.fillStyle=e.bg;clean(base);ctx.fill()}else hatch(base,b,e.bg,sw,R,e.fill==='cross')}
@@ -127,7 +134,11 @@ const drawEl=e=>{const R=prng(e.seed||1),sw=e.sw||1,col=ink(e.stroke||'#1e1e1e')
  if(r&&!r.s&&r.h&&window.Habits?.isDone?.(r.h)){const cx=b.x+b.w-6,cy=b.y+6;ctx.fillStyle='#f2b51d';ctx.beginPath();ctx.arc(cx,cy,15,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font=`bold 17px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('★',cx,cy+1)}
  ctx.restore()};
 const HS=10;
-const handles=e=>{if(e.type==='arrow'||e.type==='line')return[end(e,0),end(e,1)].map((p,i)=>({k:'p'+i,x:p[0],y:p[1]}));const b=nb(e),pad=6/V().z;
+const handles=e=>{if(e.type==='arrow'||e.type==='line'){const C=ctrlPts(e),H=e.auto?[]:[{k:'p0',x:C[0][0],y:C[0][1]},{k:'p1',x:C[C.length-1][0],y:C[C.length-1][1]}];
+  (e.mids||[]).forEach((m,i)=>H.push({k:'m'+i,x:m[0],y:m[1]}));
+  for(let i=0;i<C.length-1;i++){const a=C[i],b=C[i+1],p0=C[i-1]||a,p3=C[i+2]||b,best=[0,1].map(j=>.5*(2*a[j]+(-p0[j]+b[j])*.5+(2*p0[j]-5*a[j]+4*b[j]-p3[j])*.25+(-p0[j]+3*a[j]-3*b[j]+p3[j])*.125));
+   if(Math.hypot(b[0]-a[0],b[1]-a[1])*V().z>36)H.push({k:'v'+i,x:best[0],y:best[1],v:1})}
+  return H}const b=nb(e),pad=6/V().z;
  return[['nw',b.x-pad,b.y-pad],['ne',b.x+b.w+pad,b.y-pad],['sw',b.x-pad,b.y+b.h+pad],['se',b.x+b.w+pad,b.y+b.h+pad]].map(([k,x,y])=>({k,x,y}))};
 const frame=()=>{raf=0;if(!dirty||!ctx)return;dirty=false;const dk=isDark();
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=dk?'#121212':'#ffffff';ctx.fillRect(0,0,W,H);
@@ -139,7 +150,7 @@ const frame=()=>{raf=0;if(!dirty||!ctx)return;dirty=false;const dk=isDark();
  if(op&&op.hot){const e=byId(op.hot);if(e){const b=nb(e);ctx.strokeStyle=SEL;ctx.lineWidth=3/z;ctx.globalAlpha=.5;ctx.strokeRect(b.x-6/z,b.y-6/z,b.w+12/z,b.h+12/z);ctx.globalAlpha=1}}
  const S1=[...sel].map(byId).filter(e=>e&&!(editing&&editing.id===e.id));
  S1.forEach(e=>{const b=nb(e),p=6/z;ctx.strokeStyle=SEL;ctx.lineWidth=1/z;if(!(e.type==='arrow'||e.type==='line')){ctx.setLineDash([4/z,3/z]);ctx.strokeRect(b.x-p,b.y-p,b.w+2*p,b.h+2*p);ctx.setLineDash([])}});
- if(S1.length===1&&!editing){handles(S1[0]).forEach(h=>{ctx.fillStyle='#fff';ctx.strokeStyle=SEL;ctx.lineWidth=1.5/z;const s=HS/z;ctx.beginPath();if(h.k[0]==='p')ctx.arc(h.x,h.y,s*.6,0,7);else ctx.rect(h.x-s/2,h.y-s/2,s,s);ctx.fill();ctx.stroke()})}
+ if(S1.length===1&&!editing){handles(S1[0]).forEach(h=>{ctx.fillStyle=h.v?'rgba(105,101,219,.35)':h.k[0]==='m'?SEL:'#fff';ctx.strokeStyle=SEL;ctx.lineWidth=1.5/z;const s=HS/z;ctx.beginPath();if('pmv'.includes(h.k[0]))ctx.arc(h.x,h.y,s*(h.v?.5:.6),0,7);else ctx.rect(h.x-s/2,h.y-s/2,s,s);ctx.fill();ctx.stroke()})}
  $('mzv').textContent=Math.round(z*100)+'%';
  $('mempty').hidden=M.els.some(visible)||!!editing||tool!=='sel'};
 
@@ -196,7 +207,7 @@ const props=()=>{const p=$('mprops'),L=[...sel].map(byId).filter(Boolean);const 
 const act=(x,L,r)=>{
  if(x==='sty'){styleOpen=!styleOpen;return props()}
  if(x==='del')return remove(L);
- if(x==='dup'){snap();const map={},nw=L.map(e=>{const c=JSON.parse(JSON.stringify(e));delete c.ref;delete c.auto;c.id=uid();map[e.id]=c.id;c.seed=rnd32();if(r&&e.ref)c.text=labelOf(e);if(c.pts)c.pts=c.pts.map(([a,b])=>[a+20,b+20]);else{c.x+=20;c.y+=20}return c});
+ if(x==='dup'){snap();const map={},nw=L.map(e=>{const c=JSON.parse(JSON.stringify(e));delete c.ref;delete c.auto;c.id=uid();map[e.id]=c.id;c.seed=rnd32();if(r&&e.ref)c.text=labelOf(e);if(c.pts)c.pts=c.pts.map(([a,b])=>[a+20,b+20]);if(c.mids)c.mids=c.mids.map(([a,b])=>[a+20,b+20]);else{c.x+=20;c.y+=20}return c});
   nw.forEach(c=>{if(c.b0)c.b0=map[c.b0]||undefined;if(c.b1)c.b1=map[c.b1]||undefined;if(c.type==='arrow'){if(!c.b0)delete c.b0;if(!c.b1)delete c.b1}});M.els.push(...nw);sel=new Set(nw.map(c=>c.id));save();return ui()}
  if(x==='front'||x==='back'){snap();const ids=new Set(L.map(e=>e.id)),a=M.els.filter(e=>ids.has(e.id)),b=M.els.filter(e=>!ids.has(e.id));M.els=x==='front'?[...b,...a]:[...a,...b];save();return ui()}
  if(!r)return;
@@ -228,10 +239,13 @@ const down=e=>{e.preventDefault();if(editing)commitEdit();cv.setPointerCapture?.
  if(ptrs.size>2)return;const s=pos(e),w=toW(...s),z=V().z;
  if(e.button===1||tool==='hand'){op={kind:'pan',s,v:{...V()}};cv.style.cursor='grabbing';return}
  if(tool==='sel'){const one=sel.size===1&&byId([...sel][0]);
-  if(one&&!one.auto){const h=handles(one).find(h=>Math.hypot(h.x-w[0],h.y-w[1])<(HS+8)/z);if(h){snap();op={kind:h.k[0]==='p'?'pt':'rs',k:h.k,el:one,orig:JSON.parse(JSON.stringify(one)),snapped:1};return}}
+  if(one){const H=handles(one).sort((a,b)=>(a.v?1:0)-(b.v?1:0)),h=H.find(h=>Math.hypot(h.x-w[0],h.y-w[1])<(HS+10)/z);if(h&&(!one.auto||h.k[0]!=='p')){snap();
+   if(h.k[0]==='v'){const i=+h.k.slice(1);one.mids=one.mids||[];one.mids.splice(i,0,[h.x,h.y]);op={kind:'mid',i,el:one,snapped:1,created:1};return mark()}
+   if(h.k[0]==='m'){const i=+h.k.slice(1),n=Date.now();if(lastTap.m===one.id+h.k&&n-lastTap.mt<350){one.mids.splice(i,1);if(!one.mids.length)delete one.mids;lastTap.m='';save();return ui()}lastTap.m=one.id+h.k;lastTap.mt=n;op={kind:'mid',i,el:one,snapped:1};return}
+   op={kind:h.k[0]==='p'?'pt':'rs',k:h.k,el:one,orig:JSON.parse(JSON.stringify(one)),snapped:1};return}}
   const t=topAt(w,8/z);
   if(t){if(e.shiftKey){sel.has(t.id)?sel.delete(t.id):sel.add(t.id)}else if(!sel.has(t.id))sel=new Set([t.id]);
-   op={kind:'move',s,w,last:w,moved:false,tap:t};ui();return}
+   op={kind:'move',s,w,last:w,moved:false,tap:t};if((t.type==='arrow'||t.type==='line')&&sel.size===1)hint('Arraste a bolinha do meio para fazer curva. Dois toques na bolinha tiram a curva.');ui();return}
   if(!e.shiftKey)sel.clear();
   op=e.pointerType==='mouse'?{kind:'marq',a:w,b:w}:{kind:'pan',s,v:{...V()},tapEmpty:true};ui();return}
  if(tool==='eraser'){op={kind:'erase',hit:new Set()};eraseAt(w);return}
@@ -247,13 +261,14 @@ const move=e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,pos(e));
  if(!op)return;const s=pos(e),w=toW(...s);
  if(op.kind==='pan'){if(Math.hypot(s[0]-op.s[0],s[1]-op.s[1])>4)op.moved=true;M.v.x=op.v.x+s[0]-op.s[0];M.v.y=op.v.y+s[1]-op.s[1];M.v.set=1;return mark()}
  if(op.kind==='move'){const dx=w[0]-op.last[0],dy=w[1]-op.last[1];if(!op.moved&&Math.hypot((w[0]-op.w[0])*V().z,(w[1]-op.w[1])*V().z)<5)return;
-  if(!op.moved){snap();op.moved=true}op.last=w;[...sel].map(byId).filter(Boolean).forEach(el=>{if(el.pts){if(el.type==='draw'||((!el.b0||!sel.has(el.b0))||(!el.b1||!sel.has(el.b1))))el.pts=el.pts.map(([x,y])=>[x+dx,y+dy])}else{el.x+=dx;el.y+=dy}});return mark()}
+  if(!op.moved){snap();op.moved=true}op.last=w;[...sel].map(byId).filter(Boolean).forEach(el=>{if(el.pts){if(el.type==='draw'||((!el.b0||!sel.has(el.b0))||(!el.b1||!sel.has(el.b1))))el.pts=el.pts.map(([x,y])=>[x+dx,y+dy]);if(el.mids)el.mids=el.mids.map(([x,y])=>[x+dx,y+dy])}else{el.x+=dx;el.y+=dy}});return mark()}
  if(op.kind==='marq'){op.b=w;const x0=Math.min(op.a[0],w[0]),y0=Math.min(op.a[1],w[1]),x1=Math.max(op.a[0],w[0]),y1=Math.max(op.a[1],w[1]);sel=new Set(M.els.filter(el=>{if(!visible(el))return false;const b=nb(el);return b.x>=x0&&b.y>=y0&&b.x+b.w<=x1&&b.y+b.h<=y1}).map(el=>el.id));return mark()}
  if(op.kind==='erase')return eraseAt(w);
  if(op.kind==='draw'){const p=op.el.pts,l=p[p.length-1];if(Math.hypot(w[0]-l[0],w[1]-l[1])*V().z>2)p.push(w);return mark()}
  if(op.kind==='line'){let t=w;if(e.shiftKey){const a=op.el.pts[0],an=Math.round(Math.atan2(w[1]-a[1],w[0]-a[0])/(Math.PI/12))*(Math.PI/12),L=Math.hypot(w[0]-a[0],w[1]-a[1]);t=[a[0]+Math.cos(an)*L,a[1]+Math.sin(an)*L]}op.el.pts[1]=t;
   if(op.el.type==='arrow'){const sh=shapeAt(w,op.el.b0);op.hot=sh?sh.id:null}return mark()}
  if(op.kind==='shape'){const el=op.el;let dx=w[0]-op.a[0],dy=w[1]-op.a[1];if(e.shiftKey){const m=Math.max(Math.abs(dx),Math.abs(dy));dx=Math.sign(dx||1)*m;dy=Math.sign(dy||1)*m}el.w=dx;el.h=dy;return mark()}
+ if(op.kind==='mid'){op.el.mids[op.i]=w;op.moved=true;return mark()}
  if(op.kind==='pt'){const el=op.el,i=+op.k[1];if(i===0&&el.b0){el.pts[1]=end(el,1);delete el.b0}if(i===1&&el.b1){el.pts[0]=end(el,0);delete el.b1}if(el.auto)delete el.auto;el.pts[i]=w;
   if(el.type==='arrow'){const sh=shapeAt(w,i?el.b0:el.b1);op.hot=sh?sh.id:null}return mark()}
  if(op.kind==='rs'){const el=op.el,o=op.orig,b=nb(o),k=op.k;let x0=b.x,y0=b.y,x1=b.x+b.w,y1=b.y+b.h;if(k.includes('w'))x0=Math.min(w[0],x1-10);else x1=Math.max(w[0],x0+10);if(k.includes('n'))y0=Math.min(w[1],y1-10);else y1=Math.max(w[1],y0+10);
@@ -272,7 +287,8 @@ const up=e=>{const had=ptrs.has(e.pointerId);ptrs.delete(e.pointerId);if(pinch){
  if(o.kind==='shape'){const el=o.el;if(Math.abs(el.w)*V().z<6&&Math.abs(el.h)*V().z<6){el.w=el.type==='diamond'?140:160;el.h=el.type==='ellipse'?90:el.type==='diamond'?110:80;el.x-=el.w/2;el.y-=el.h/2}
   const b=nb(el);el.x=b.x;el.y=b.y;el.w=b.w;el.h=b.h;save();sel=new Set([el.id]);setTool('sel');return ui()}
  if(o.kind==='pt'){const el=o.el,i=+o.k[1];if(el.type==='arrow'){const sh=shapeAt(w,i?el.b0:el.b1);if(sh){if(i)el.b1=sh.id;else el.b0=sh.id}}save();return ui()}
- if(o.kind==='rs'){save();return ui()}};
+ if(o.kind==='rs'){save();return ui()}
+ if(o.kind==='mid'){if(o.moved)save();else{if(o.created){o.el.mids.splice(o.i,1);if(!o.el.mids.length)delete o.el.mids}hist.pop()}return ui()}};
 const cancel=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(op&&op.fresh){M.els=M.els.filter(x=>x!==op.el);if(op.snapped)hist.pop()}op=null;mark()};
 const tapCheck=(s,w,t)=>{const n=Date.now();if(n-lastTap.t<350&&Math.hypot(s[0]-lastTap.x,s[1]-lastTap.y)<24){lastTap.t=0;return dbl(w)}lastTap={t:n,x:s[0],y:s[1]}};
 const eraseAt=w=>{const t=topAt(w,10/V().z,e=>!e.auto);if(t&&!op.hit.has(t.id)){op.hit.add(t.id);t.op=.25;mark()}};
@@ -307,7 +323,7 @@ const key=e=>{if(!$('v-mapa').classList.contains('on')||editing)return;const tg=
  if(k==='delete'||k==='backspace'){if(sel.size){e.preventDefault();remove([...sel].map(byId).filter(Boolean))}return}
  if(k==='escape'){sel.clear();setTool('sel');return}
  if(k==='enter'&&sel.size===1){const t=byId([...sel][0]);if(t){e.preventDefault();dbl(ctr(t))}return}
- if(e.key.startsWith('Arrow')&&sel.size){e.preventDefault();snap();const d=e.shiftKey?20:2,dx=k==='arrowleft'?-d:k==='arrowright'?d:0,dy=k==='arrowup'?-d:k==='arrowdown'?d:0;[...sel].map(byId).forEach(el=>{if(el.pts)el.pts=el.pts.map(([x,y])=>[x+dx,y+dy]);else{el.x+=dx;el.y+=dy}});save();return mark()}
+ if(e.key.startsWith('Arrow')&&sel.size){e.preventDefault();snap();const d=e.shiftKey?20:2,dx=k==='arrowleft'?-d:k==='arrowright'?d:0,dy=k==='arrowup'?-d:k==='arrowdown'?d:0;[...sel].map(byId).forEach(el=>{if(el.mids)el.mids=el.mids.map(([x,y])=>[x+dx,y+dy]);if(el.pts)el.pts=el.pts.map(([x,y])=>[x+dx,y+dy]);else{el.x+=dx;el.y+=dy}});save();return mark()}
  if(KEYS[k]){setTool(KEYS[k])}};
 
 /* ---------- menus ---------- */
@@ -331,7 +347,7 @@ const menu=()=>{api.modal(`<h3>Mapa</h3><div class="mmenu">
  <button id="mm-grid">${M.grid?'Esconder':'Mostrar'} grade</button>
  <button id="mm-png">Salvar imagem (PNG)</button>
  <button id="mm-clr">Apagar desenhos livres</button></div>
- <p class="meta">Atalhos: V selecionar, H mover, R caixa, D losango, O elipse, A seta, L linha, P lápis, T texto, E borracha. Dois toques edita o texto. Dois dedos dão zoom.</p><div class="row"><button id="mm-x" class="pri">Fechar</button></div>`);
+ <p class="meta">Atalhos: V selecionar, H mover, R caixa, D losango, O elipse, A seta, L linha, P lápis, T texto, E borracha. Dois toques edita o texto. Na seta selecionada, arraste a bolinha do meio para fazer curva. Dois dedos dão zoom.</p><div class="row"><button id="mm-x" class="pri">Fechar</button></div>`);
  $('mm-x').onclick=api.close;$('mm-fit').onclick=()=>{api.close();fit()};$('mm-grid').onclick=()=>{M.grid=!M.grid;save();api.close();mark()};
  $('mm-org').onclick=()=>{snap();let x=0;hTasks().forEach(t=>{const mw=org(t,x,0);x+=mw+130});save();api.close();fit()};
  $('mm-png').onclick=()=>{api.close();png()};
