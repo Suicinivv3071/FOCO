@@ -51,11 +51,13 @@ public class MainActivity extends Activity {
         Notifier.createChannel(this);
 
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.WHITE);
+        root.setBackgroundColor(Color.TRANSPARENT);
         web = new WebView(this);
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
 
+        if ((getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES) web.setBackgroundColor(Color.BLACK);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -225,7 +227,7 @@ public class MainActivity extends Activity {
 
     /** Funções que o site chama quando está dentro do app (window.FocoAndroid). */
     class Bridge {
-        @JavascriptInterface public String version() { return "3"; }
+        @JavascriptInterface public String version() { return "4"; }
 
         @JavascriptInterface public String permission() { return permissionState(); }
 

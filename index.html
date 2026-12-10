@@ -21,7 +21,7 @@
    COLOUR tomato red #e8432e field, white/near-black ground, sky blue for ideas, gold for coins
    TYPE Nunito 900 display + Nunito text
    LAYOUT one-screen app: header with coins, scrolling view, bottom tab bar; same on phone and laptop (max 560px column) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#221714,#f6ece8);--mute:light-dark(#7a6a64,#b3a39d);--line:light-dark(#efe3de,#33261f);--card:light-dark(#fbf6f4,#211915);--tom:#e8432e;--tomd:#c8321f;--sky:light-dark(#e8f0ff,#172036);--blue:light-dark(#2f63c9,#8fb0ff);--gold:#f2b51d;--leaf:#3f9a4a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#221714,#f6ece8);--mute:light-dark(#7a6a64,#b3a39d);--line:light-dark(#efe3de,#2a2421);--card:light-dark(#fbf6f4,#141110);--tom:#e8432e;--tomd:#c8321f;--sky:light-dark(#e8f0ff,#172036);--blue:light-dark(#2f63c9,#8fb0ff);--gold:#f2b51d;--leaf:#3f9a4a}
 :root{--tomd:color-mix(in srgb,var(--tom) 78%,#000)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -603,6 +603,8 @@ nav{background:var(--ftr,var(--bg));border-top-color:transparent}
 nav button{color:color-mix(in srgb,var(--ftrink,var(--ink)) 68%,transparent);position:relative}
 nav button.on{color:var(--ftrink,var(--tom))}
 nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:currentColor}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 </style>
 </head>
 <body>
@@ -749,14 +751,14 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
  window.addEventListener('load',function(){setTimeout(function(){if(!window.__focoOk)show('o app não terminou de abrir')},2500)});
 })();
 </script>
-<script src="growers.js?v=21"></script>
-<script src="farm.js?v=21"></script>
-<script src="fish.js?v=21"></script>
-<script src="quiz.js?v=21"></script>
-<script src="feed.js?v=21"></script>
-<script src="habits.js?v=21"></script>
-<script src="evolution.js?v=21"></script>
-<script src="map.js?v=21"></script>
+<script src="growers.js?v=22"></script>
+<script src="farm.js?v=22"></script>
+<script src="fish.js?v=22"></script>
+<script src="quiz.js?v=22"></script>
+<script src="feed.js?v=22"></script>
+<script src="habits.js?v=22"></script>
+<script src="evolution.js?v=22"></script>
+<script src="map.js?v=22"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -774,7 +776,8 @@ const sample=()=>{const n=Date.now();return{
 const SAMPLE_IDS=['a','b','c','i1','i2','i3'];
 let S;
 const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.timer.phase==='longa')S.timer.phase='curta';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;if(!S.user&&!(S.sessions||[]).length&&S.tasks.every(t=>SAMPLE_IDS.includes(t.id))&&S.ideas.every(i=>SAMPLE_IDS.includes(i.id))){S.tasks=[];S.ideas=[];S.timer.taskId=''}S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});initFarm();applyTheme()};
-const applyTheme=()=>{const A=S.theme,B=S.theme2,r=document.documentElement.style,m=(S.mixv??60)/100;
+const applyMode=()=>{const md=(S.prefs&&S.prefs.mode)||'auto',de=document.documentElement;if(md==='auto')delete de.dataset.theme;else de.dataset.theme=md};
+const applyTheme=()=>{applyMode();const A=S.theme,B=S.theme2,r=document.documentElement.style,m=(S.mixv??60)/100;
  if(B){const acc=mix(A,B,m/2);r.setProperty('--tom',acc);r.setProperty('--fieldbg',`linear-gradient(160deg,${A} 0%,${mix(A,B,m*.5)} 45%,${mix(A,B,m)} 100%)`)}else{r.setProperty('--tom',A);r.removeProperty('--fieldbg')}
  /* barra de cima e de baixo acompanham o tema (e as barras do Android no APK) */
  const bot=B?mix(A,B,m):A,lum=h=>{const c=hx(h);return(.299*c[0]+.587*c[1]+.114*c[2])/255},ink=h=>lum(h)>.62?'#221714':'#ffffff';
@@ -1099,6 +1102,7 @@ const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim().replace(/\s+/g,'')))));
 const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permission:'indisponível';
  modal(`<h3>Ajustes</h3><div class="set">
+ <div class="srow"><span>Aparência<small>Claro deixa o fundo branco, escuro deixa preto</small></span><select id="p-mode"><option value="auto" ${(p.mode||'auto')==='auto'?'selected':''}>Igual ao celular</option><option value="light" ${p.mode==='light'?'selected':''}>Claro</option><option value="dark" ${p.mode==='dark'?'selected':''}>Escuro</option></select></div>
  <label class="srow"><span>Sons<small>Alarme ao fim do foco e da pausa</small></span><input type="checkbox" class="sw2" id="p-sound" ${p.sound?'checked':''}></label>
  <div class="srow"><span>Som do alarme</span><span style="display:flex;gap:6px;align-items:center"><select id="p-alarm">${Object.entries(ALARMS).map(([k,a])=>`<option value="${k}" ${p.alarm===k?'selected':''}>${a.n}</option>`).join('')}</select> <button class="chip" id="p-test">Ouvir</button></span></div>
  <label class="srow"><span>Volume</span><input type="range" id="p-vol" min="10" max="100" value="${p.vol}" style="accent-color:var(--tom)"></label>
@@ -1121,7 +1125,7 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  <div id="p-area"></div>
  <div class="row"><button id="mc" class="pri">Pronto</button></div>`);
  const sv=()=>{save()};
- $('p-sound').onchange=e=>{p.sound=e.target.checked;sv()};$('p-alarm').onchange=e=>{p.alarm=e.target.value;sv();tone(p.alarm)};$('p-test').onclick=()=>tone(p.alarm);
+ $('p-sound').onchange=e=>{p.sound=e.target.checked;sv()};$('p-mode').onchange=e=>{p.mode=e.target.value;sv();applyTheme();try{renderAll()}catch(x){}};$('p-alarm').onchange=e=>{p.alarm=e.target.value;sv();tone(p.alarm)};$('p-test').onclick=()=>tone(p.alarm);
  $('p-vol').onchange=e=>{p.vol=+e.target.value;sv();tone(p.alarm)};$('p-vib').onchange=e=>{p.vib=e.target.checked;sv();if(p.vib)navigator.vibrate?.(150)};$('p-wake').onchange=e=>{p.wake=e.target.checked;sv();if(!p.wake&&!p.lock)wake(false)};$('p-lock').onchange=e=>{p.lock=e.target.checked;sv();if(p.lock){if(T().running){wake(true);lockOn()}toast(T().running?'Modo trava ligado.':'Modo trava ligado: vale quando você começar o foco.')}else{lockOff();if(!p.wake)wake(false);toast('Modo trava desligado.')}};
  $('p-notif').onchange=async e=>{if(!e.target.checked){p.notif=false;return sv()}
   if(!('Notification' in window)){e.target.checked=false;return toast('Este navegador não tem notificações. No iPhone, instale o app primeiro.')}
