@@ -594,6 +594,15 @@ body.onmap main{overflow:hidden}
 .mhi i{display:none}
 .mhi .mln{background:var(--tom);color:#fff;border-color:transparent;font-weight:800}
 .mmenu{display:grid;gap:6px}.mmenu button{text-align:left;padding:12px;border-radius:12px;background:var(--card);font-weight:800}
+
+/* cabeçalho e abas na cor do tema */
+header{background:var(--hdr,var(--bg));color:var(--hdrink,var(--ink))}
+header h1{color:inherit}
+header .chip{background:color-mix(in srgb,var(--hdrink,#fff) 16%,transparent);border-color:transparent;color:var(--hdrink,var(--ink))}
+nav{background:var(--ftr,var(--bg));border-top-color:transparent}
+nav button{color:color-mix(in srgb,var(--ftrink,var(--ink)) 68%,transparent);position:relative}
+nav button.on{color:var(--ftrink,var(--tom))}
+nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:currentColor}
 </style>
 </head>
 <body>
@@ -740,14 +749,14 @@ body.onmap main{overflow:hidden}
  window.addEventListener('load',function(){setTimeout(function(){if(!window.__focoOk)show('o app não terminou de abrir')},2500)});
 })();
 </script>
-<script src="growers.js?v=20"></script>
-<script src="farm.js?v=20"></script>
-<script src="fish.js?v=20"></script>
-<script src="quiz.js?v=20"></script>
-<script src="feed.js?v=20"></script>
-<script src="habits.js?v=20"></script>
-<script src="evolution.js?v=20"></script>
-<script src="map.js?v=20"></script>
+<script src="growers.js?v=21"></script>
+<script src="farm.js?v=21"></script>
+<script src="fish.js?v=21"></script>
+<script src="quiz.js?v=21"></script>
+<script src="feed.js?v=21"></script>
+<script src="habits.js?v=21"></script>
+<script src="evolution.js?v=21"></script>
+<script src="map.js?v=21"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -767,7 +776,11 @@ let S;
 const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.timer.phase==='longa')S.timer.phase='curta';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;if(!S.user&&!(S.sessions||[]).length&&S.tasks.every(t=>SAMPLE_IDS.includes(t.id))&&S.ideas.every(i=>SAMPLE_IDS.includes(i.id))){S.tasks=[];S.ideas=[];S.timer.taskId=''}S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});initFarm();applyTheme()};
 const applyTheme=()=>{const A=S.theme,B=S.theme2,r=document.documentElement.style,m=(S.mixv??60)/100;
  if(B){const acc=mix(A,B,m/2);r.setProperty('--tom',acc);r.setProperty('--fieldbg',`linear-gradient(160deg,${A} 0%,${mix(A,B,m*.5)} 45%,${mix(A,B,m)} 100%)`)}else{r.setProperty('--tom',A);r.removeProperty('--fieldbg')}
- document.querySelector('meta[name=theme-color]').content=A};
+ /* barra de cima e de baixo acompanham o tema (e as barras do Android no APK) */
+ const bot=B?mix(A,B,m):A,lum=h=>{const c=hx(h);return(.299*c[0]+.587*c[1]+.114*c[2])/255},ink=h=>lum(h)>.62?'#221714':'#ffffff';
+ r.setProperty('--hdr',A);r.setProperty('--hdrink',ink(A));r.setProperty('--ftr',bot);r.setProperty('--ftrink',ink(bot));
+ document.querySelector('meta[name=theme-color]').content=A;
+ try{if(window.FocoAndroid&&typeof FocoAndroid.bars==='function')FocoAndroid.bars(A,bot,lum(A)>.62,lum(bot)>.62)}catch(e){}};
 /* dentro do APK Android: o app nativo dá notificações, alarme do fim do foco, tela ligada e fixar a tela */
 const AND=window.FocoAndroid||null;if(AND){try{const N=function(t,o){AND.notify(String(t),String((o&&o.body)||''))};Object.defineProperty(N,'permission',{get:()=>AND.permission()});N.requestPermission=()=>new Promise(r=>{window.__focoPermCb=x=>{window.__focoPermCb=null;r(x)};AND.requestPermission()});Object.defineProperty(window,'Notification',{value:N,configurable:true,writable:true})}catch(e){}}
 const natSync=()=>{if(!AND)return;try{const t=S.timer;if(!t)return;const f=t.phase==='foco',dt=f?'Foco concluído!':'Pausa acabou',db=f?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.',al=!!(S.prefs&&S.prefs.notif);

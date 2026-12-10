@@ -140,6 +140,31 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void setBars(String top, String bottom, boolean topLight, boolean bottomLight) {
+        try {
+            getWindow().setStatusBarColor(Color.parseColor(top));
+            getWindow().setNavigationBarColor(Color.parseColor(bottom));
+            root.setBackgroundColor(Color.parseColor(bottom));
+        } catch (Exception e) { return; }
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c == null) return;
+            int both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            int v = (topLight ? WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS : 0)
+                | (bottomLight ? WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS : 0);
+            c.setSystemBarsAppearance(v, both);
+        } else if (Build.VERSION.SDK_INT >= 23) {
+            View d = getWindow().getDecorView();
+            int f = d.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (topLight) f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= 26) {
+                f &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                if (bottomLight) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            d.setSystemUiVisibility(f);
+        }
+    }
+
     @Override
     public void onBackPressed() {
         if (fsView != null) { web.evaluateJavascript("document.exitFullscreen&&document.exitFullscreen()", null); return; }
@@ -200,7 +225,7 @@ public class MainActivity extends Activity {
 
     /** Funções que o site chama quando está dentro do app (window.FocoAndroid). */
     class Bridge {
-        @JavascriptInterface public String version() { return "2"; }
+        @JavascriptInterface public String version() { return "3"; }
 
         @JavascriptInterface public String permission() { return permissionState(); }
 
@@ -225,6 +250,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface public void cancel() { Notifier.cancel(MainActivity.this); }
+
+        /** Cor das barras do Android (de cima e de baixo) igual ao tema do app. */
+        @JavascriptInterface public void bars(String top, String bottom, boolean topLight, boolean bottomLight) {
+            runOnUiThread(() -> setBars(top, bottom, topLight, bottomLight));
+        }
 
         /** Estado do relógio (JSON) para o cronômetro na barra de notificação. */
         @JavascriptInterface public void timer(String json) { Ticker.fromWeb(MainActivity.this, json); }
