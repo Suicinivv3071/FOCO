@@ -137,11 +137,11 @@ const frame=()=>{raf=0;if(!dirty||!ctx)return;dirty=false;const dk=isDark();
  M.els.forEach(e=>{if(editing&&editing.id===e.id&&e.type==='text')return;if(!visible(e))return;const b=nb(e);if(b.x>vx1+50||b.y>vy1+50||b.x+b.w<vx0-50||b.y+b.h<vy0-50)return;drawEl(e)});
  if(op&&op.kind==='marq'){const x=Math.min(op.a[0],op.b[0]),y=Math.min(op.a[1],op.b[1]);ctx.fillStyle='rgba(105,101,219,.08)';ctx.strokeStyle=SEL;ctx.lineWidth=1/z;ctx.fillRect(x,y,Math.abs(op.a[0]-op.b[0]),Math.abs(op.a[1]-op.b[1]));ctx.strokeRect(x,y,Math.abs(op.a[0]-op.b[0]),Math.abs(op.a[1]-op.b[1]))}
  if(op&&op.hot){const e=byId(op.hot);if(e){const b=nb(e);ctx.strokeStyle=SEL;ctx.lineWidth=3/z;ctx.globalAlpha=.5;ctx.strokeRect(b.x-6/z,b.y-6/z,b.w+12/z,b.h+12/z);ctx.globalAlpha=1}}
- const S1=[...sel].map(byId).filter(Boolean);
+ const S1=[...sel].map(byId).filter(e=>e&&!(editing&&editing.id===e.id));
  S1.forEach(e=>{const b=nb(e),p=6/z;ctx.strokeStyle=SEL;ctx.lineWidth=1/z;if(!(e.type==='arrow'||e.type==='line')){ctx.setLineDash([4/z,3/z]);ctx.strokeRect(b.x-p,b.y-p,b.w+2*p,b.h+2*p);ctx.setLineDash([])}});
  if(S1.length===1&&!editing){handles(S1[0]).forEach(h=>{ctx.fillStyle='#fff';ctx.strokeStyle=SEL;ctx.lineWidth=1.5/z;const s=HS/z;ctx.beginPath();if(h.k[0]==='p')ctx.arc(h.x,h.y,s*.6,0,7);else ctx.rect(h.x-s/2,h.y-s/2,s,s);ctx.fill();ctx.stroke()})}
  $('mzv').textContent=Math.round(z*100)+'%';
- $('mempty').hidden=M.els.some(visible)};
+ $('mempty').hidden=M.els.some(visible)||!!editing||tool!=='sel'};
 
 /* ---------- interface ---------- */
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -284,10 +284,10 @@ const fit=(L)=>{L=(L||M.els).filter(visible);if(!L.length||!W){M.v.x=W/2;M.v.y=H
 /* ---------- edição de texto ---------- */
 const dbl=w=>{const t=topAt(w,8/V().z);if(t&&t.ref){const r=refOf(t);if(r){sel=new Set([t.id]);ui();return r.s?window.Habits.editSteps(api,r.t,()=>{reorg(r.t);ui()},r.s.id):window.Habits.editSteps(api,r.t,()=>{reorg(r.t);ui()})}}
  if(t&&(t.type==='text'||['rect','diamond','ellipse'].includes(t.type)))return startEdit(t);if(!t)newText(w)};
-const newText=w=>{snap();const st=M.style,el={id:uid(),type:'text',x:w[0],y:w[1]-(st.fs||20)*.6,text:'',fs:st.fs||20,stroke:st.stroke,seed:rnd32(),fresh:1};measureText(el);M.els.push(el);sel=new Set([el.id]);startEdit(el)};
+const newText=w=>{snap();const st=M.style,fs0=Math.max(st.fs||20,Math.round(18/V().z)),el={id:uid(),type:'text',x:w[0],y:w[1]-fs0*.6,text:'',fs:fs0,stroke:st.stroke,seed:rnd32(),fresh:1};measureText(el);M.els.push(el);sel=new Set([el.id]);startEdit(el)};
 const startEdit=el=>{editing=el;const ta=document.createElement('textarea');ta.className='medit';ta.value=el.text||'';const z=V().z,fs=(el.fs||20)*z;
  Object.assign(ta.style,{fontSize:fs+'px',lineHeight:1.25,fontFamily:FONT,color:ink(el.stroke||'#1e1e1e')});
- const place=()=>{if(el.type==='text'){const[sx,sy]=toS(el.x,el.y);Object.assign(ta.style,{left:sx+'px',top:sy+'px',width:Math.max(60,(el.w+30)*z)+'px',height:Math.max(fs*1.4,el.h*z+fs)+'px',textAlign:'left'})}
+ const place=()=>{if(el.type==='text'){const[sx,sy]=toS(el.x,el.y);Object.assign(ta.style,{left:sx+'px',top:sy+'px',width:Math.max(80,(el.w+24)*z)+'px',height:Math.max(fs*1.35,el.h*z+4)+'px',textAlign:'left'})}
   else{const b=nb(el),[sx,sy]=toS(b.x,b.y);Object.assign(ta.style,{left:sx+'px',top:(sy+b.h*z/2-fs*.9)+'px',width:b.w*z+'px',height:Math.max(fs*2.4,b.h*z/2)+'px',textAlign:'center'})}};
  place();$('mwrap').appendChild(ta);if(!el.fresh)snap();ta.focus();ta.select();
  ta.oninput=()=>{if(el.type==='text'){el.text=ta.value;measureText(el);place()}else{el.text=ta.value;mark()}};

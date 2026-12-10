@@ -568,7 +568,7 @@ body.onmap main{overflow:hidden}
 .mref .mfoc{background:var(--tom);color:#fff}
 .mempty{position:absolute;inset:auto 16px 50% 16px;transform:translateY(50%);margin:auto;max-width:340px;display:grid;gap:8px;text-align:center;justify-items:center;padding:20px;border-radius:16px;font-family:Kalam,Nunito,cursive;color:light-dark(#555,#bbb)}
 .mempty b{font-size:22px;color:light-dark(#1b1b1f,#eee)}
-.mempty .pri{font-family:Nunito,system-ui;margin-top:6px}
+.mempty{pointer-events:none}.mempty .pri{pointer-events:auto;font-family:Nunito,system-ui;margin-top:6px}
 .mhint{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:light-dark(#1b1b1f,#e3e3e8);color:light-dark(#fff,#111);font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .mhint.on{opacity:.9}
 .medit{position:absolute;border:0;outline:1px dashed #6965db;background:transparent;resize:none;overflow:hidden;padding:0;margin:0;z-index:3;white-space:pre-wrap}
@@ -708,14 +708,14 @@ body.onmap main{overflow:hidden}
 <div class="lock" id="lock"><div><h3>Tempo de jogo acabou</h3><p>Foque mais um bloco para ganhar mais minutos.</p><button id="lgo">Ir focar</button></div></div>
 <div class="toast" id="to"><span id="tt"></span><button id="tu">Desfazer</button></div>
 
-<script src="growers.js?v=10"></script>
-<script src="farm.js?v=10"></script>
-<script src="fish.js?v=10"></script>
-<script src="quiz.js?v=10"></script>
-<script src="feed.js?v=10"></script>
-<script src="habits.js?v=10"></script>
-<script src="evolution.js?v=10"></script>
-<script src="map.js?v=10"></script>
+<script src="growers.js?v=11"></script>
+<script src="farm.js?v=11"></script>
+<script src="fish.js?v=11"></script>
+<script src="quiz.js?v=11"></script>
+<script src="feed.js?v=11"></script>
+<script src="habits.js?v=11"></script>
+<script src="evolution.js?v=11"></script>
+<script src="map.js?v=11"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
