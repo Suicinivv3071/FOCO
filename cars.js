@@ -69,7 +69,52 @@ const CARS=[
  snd:{cyl:8,rev:2,amp:[1,.95,1,.95,1,.95,1,.95],dl:[0,.25,0,.25,0,.25,0,.25],p1:1.2,p2:.55,muf:1900,rasp:.33,dist:2.3,bass:.5,lope:.15,pop:.35,vol:.95}},
 {id:'tit',n:'Titã W16',b:'super',c:'#1e3a8a',hp:1300,kg:1950,red:7000,idle:900,g:[3.6,2.3,1.65,1.3,1.05,.86,.72],fd:3.5,cda:.62,mu:1.45,awd:1,turbo:1,shift:.14,p:15000,
  ds:'W16 8.0 com quatro turbos, 4x4',tag:'O rei da reta. Dezesseis cilindros, quatro turbos e um ronco grave que parece avião.',
- snd:{cyl:16,rev:2,amp:[1,.92,1,.93,1,.92,1,.93,1,.92,1,.93,1,.92,1,.93],dl:[0,.15,0,.15,0,.15,0,.15,0,.15,0,.15,0,.15,0,.15],p1:1.9,p2:1.1,muf:900,rasp:.2,dist:1.8,bass:.9,lope:.1,pop:.25,vol:.9,wh:1.3,bov:1.4}}
+ snd:{cyl:16,rev:2,amp:[1,.92,1,.93,1,.92,1,.93,1,.92,1,.93,1,.92,1,.93],dl:[0,.15,0,.15,0,.15,0,.15,0,.15,0,.15,0,.15,0,.15],p1:1.9,p2:1.1,muf:900,rasp:.2,dist:1.8,bass:.9,lope:.1,pop:.25,vol:.9,wh:1.3,bov:1.4}},
+{id:'fai',n:'Faísca GTI',b:'hatch',c:'#b91c1c',hp:200,kg:1340,red:6500,idle:800,g:[3.36,2.09,1.47,1.1,0.87,0.73],fd:3.65,cda:0.64,mu:1.0,awd:0,turbo:1,shift:0.3,p:550,
+ ds:'4 cilindros 2.0 turbo',tag:'Hatch alemão esperto: turbo cheio desde baixo e câmbio que troca num piscar.',
+ snd:{cyl:4,rev:2,amp:[1,.94,.98,.92],dl:[0,.08,.04,.1],p1:1.35,p2:.75,muf:950,rasp:.24,dist:1.6,bass:.55,lope:.12,pop:.25,vol:.95,wh:.85,bov:.9}},
+{id:'ser',n:'Sereno 3.0',b:'sedan',c:'#e5e7eb',hp:215,kg:1480,red:6500,idle:750,g:[3.6,2.06,1.4,1.0,0.72],fd:3.9,cda:0.62,mu:1.0,awd:0,turbo:0,shift:0.38,p:300,
+ ds:'6 em linha 3.0 aspirado',tag:'Sedã japonês de luxo com seis em linha liso e um ronco limpo.',
+ snd:{cyl:6,rev:2,amp:[1,.98,.99,.97,.99,.98],dl:[0,.04,.08,.03,.06,.02],p1:1.5,p2:.9,muf:1050,rasp:.18,dist:1.5,bass:.55,lope:.08,pop:.1,vol:.95}},
+{id:'pen',n:'Penumbra GT',b:'coupe',c:'#f59e0b',hp:263,kg:1550,red:6500,idle:750,g:[3.58,2.02,1.35,0.98,0.81,0.67],fd:3.8,cda:0.66,mu:1.0,awd:0,turbo:0,shift:0.4,p:400,
+ ds:'V6 3.8 aspirado',tag:'Cupê japonês de linhas redondas e um V6 grandão e encorpado.',
+ snd:{cyl:6,rev:2,amp:[1,.88,.97,.87,.99,.86],dl:[0,.25,0,.25,0,.25],p1:1.6,p2:1.0,muf:820,rasp:.24,dist:1.8,bass:.75,lope:.35,pop:.15,vol:1}},
+{id:'cic',n:'Ciclone R8',b:'coupe',c:'#ea580c',hp:238,kg:1310,red:9000,idle:1000,g:[3.76,2.27,1.65,1.19,1.0,0.84],fd:4.44,cda:0.6,mu:1.05,awd:0,turbo:0,shift:0.34,p:600,
+ ds:'Motor rotativo 1.3 de 2 rotores',tag:'Rotativo moderno de quatro portas: gira até 9.000 com aquele zumbido único.',
+ snd:{cyl:2,rev:1,amp:[1,.92],dl:[0,.05],p1:1.0,p2:.42,muf:1650,rasp:.48,dist:2.3,bass:.4,lope:.7,pop:.3,vol:.9,sharp:1}},
+{id:'pot',n:'Potro GT',b:'muscle',c:'#16a34a',hp:300,kg:1580,red:6250,idle:700,g:[3.66,2.43,1.69,1.32,1.0,0.65],fd:3.55,cda:0.7,mu:1.05,awd:0,turbo:0,shift:0.42,p:700,
+ ds:'V8 4.6 aspirado',tag:'Muscle car moderno: V8 de 4,6 litros com o batidão clássico.',
+ snd:{cyl:8,rev:2,amp:[1,.76,1,.96,.78,.75,.79,1],dl:[0,.38,0,0,.38,.38,.38,0],p1:2.1,p2:1.3,muf:680,rasp:.22,dist:2.1,bass:1,lope:.6,pop:.2,vol:1}},
+{id:'sam',n:'Samurai Turbo',b:'coupe',c:'#dc2626',hp:330,kg:1570,red:6800,idle:750,g:[3.83,2.36,1.69,1.31,1.0,0.79],fd:3.27,cda:0.62,mu:1.08,awd:0,turbo:1,shift:0.34,p:1600,
+ ds:'6 em linha 3.0 biturbo',tag:'Lenda japonesa dos anos 90: seis em linha biturbo que aguenta qualquer preparação.',
+ snd:{cyl:6,rev:2,amp:[1,.97,.99,.96,.98,.97],dl:[0,.05,.1,.04,.08,.03],p1:1.7,p2:1.0,muf:950,rasp:.22,dist:1.7,bass:.7,lope:.1,pop:.2,vol:.95,wh:1.1,bov:1.2}},
+{id:'est',n:'Estrela 500',b:'coupe',c:'#111827',hp:306,kg:1600,red:6000,idle:650,g:[3.59,2.19,1.41,1.0,0.83],fd:3.3,cda:0.6,mu:1.05,awd:0,turbo:0,shift:0.45,p:800,
+ ds:'V8 5.0 aspirado',tag:'Cupê alemão elegante. V8 macio por fora e bravo quando acelera.',
+ snd:{cyl:8,rev:2,amp:[1,.84,1,.97,.86,.83,.86,1],dl:[0,.3,0,0,.3,.3,.3,0],p1:1.9,p2:1.2,muf:640,rasp:.16,dist:1.6,bass:.85,lope:.35,pop:.12,vol:.95}},
+{id:'ven',n:'Ventania VIII',b:'rally',c:'#e2e8f0',hp:280,kg:1410,red:7000,idle:850,g:[2.79,1.95,1.41,1.03,0.77],fd:4.53,cda:0.66,mu:1.05,awd:1,turbo:1,shift:0.34,p:2200,
+ ds:'4 cilindros 2.0 turbo, 4x4',tag:'Sedã de rali japonês com turbo enorme e tração 4x4. Estoura no alívio.',
+ snd:{cyl:4,rev:2,amp:[1,.93,.99,.91],dl:[0,.1,.05,.12],p1:1.45,p2:.85,muf:900,rasp:.32,dist:2,bass:.65,lope:.2,pop:.4,vol:1,wh:1.2,bov:1.3}},
+{id:'jac',n:'Jacaré S',b:'gt',c:'#facc15',hp:295,kg:1340,red:7300,idle:850,g:[3.82,2.2,1.52,1.22,1.02,0.84],fd:3.88,cda:0.6,mu:1.15,awd:0,turbo:0,shift:0.3,p:1200,
+ ds:'6 cilindros boxer 3.4 aspirado',tag:'Motor central e boxer de seis: equilíbrio perfeito e um uivo metálico.',
+ snd:{cyl:6,rev:2,amp:[1,.9,.98,.89,.97,.9],dl:[0,.42,.1,.48,.14,.38],p1:1.25,p2:.68,muf:1350,rasp:.28,dist:1.9,bass:.5,lope:.22,pop:.18,vol:.95}},
+{id:'fra',n:'Fragata 6.0',b:'fgt',c:'#2563eb',hp:400,kg:1470,red:6500,idle:700,g:[2.66,1.78,1.3,1.0,0.74,0.5],fd:3.42,cda:0.6,mu:1.15,awd:0,turbo:0,shift:0.36,p:1900,
+ ds:'V8 6.0 aspirado',tag:'Esportivo americano de capô comprido: V8 de 6 litros com batida grossa.',
+ snd:{cyl:8,rev:2,amp:[1,.78,1,.96,.8,.77,.8,1],dl:[0,.36,0,0,.36,.36,.36,0],p1:2.0,p2:1.2,muf:700,rasp:.22,dist:2.1,bass:1,lope:.55,pop:.22,vol:1}},
+{id:'spt',n:'Serpente 8.3',b:'fgt',c:'#dc2626',hp:510,kg:1550,red:6000,idle:700,g:[2.66,1.78,1.3,1.0,0.74,0.5],fd:3.07,cda:0.7,mu:1.15,awd:0,turbo:0,shift:0.38,p:2600,
+ ds:'V10 8.3 aspirado',tag:'Roadster bruto: um V10 de caminhão, torto e rouco, com escape na lateral.',
+ snd:{cyl:10,rev:2,amp:[1,.8,.97,.84,1,.78,.95,.86,.99,.8],dl:[0,.5,.1,.55,0,.45,.15,.5,.05,.6],p1:2.4,p2:1.4,muf:560,rasp:.24,dist:2,bass:1.1,lope:.45,pop:.25,vol:1}},
+{id:'bra',n:'Bravura V10',b:'super',c:'#f97316',hp:500,kg:1430,red:8000,idle:950,g:[3.0,2.05,1.5,1.2,1.0,0.86],fd:4.1,cda:0.62,mu:1.18,awd:1,turbo:0,shift:0.25,p:3900,
+ ds:'V10 5.0 aspirado (ignição irregular), 4x4',tag:'Supercarro italiano com V10 de ignição irregular: grita rouco e diferente.',
+ snd:{cyl:10,rev:2,amp:[1,.86,1,.88,.97,.85,1,.9,.98,.86],dl:[0,.7,0,.7,0,.7,0,.7,0,.7],p1:1.3,p2:.65,muf:1500,rasp:.32,dist:2.3,bass:.6,lope:.35,pop:.4,vol:.95}},
+{id:'lor',n:'Lorde V12',b:'fgt',c:'#065f46',hp:450,kg:1760,red:6800,idle:750,g:[4.06,2.4,1.58,1.19,1.0,0.87],fd:3.5,cda:0.62,mu:1.15,awd:0,turbo:0,shift:0.32,p:2100,
+ ds:'V12 5.9 aspirado',tag:'Grã-turismo inglês: doze cilindros educados que viram uma sinfonia lá em cima.',
+ snd:{cyl:12,rev:2,amp:[1,.97,1,.96,.99,.97,1,.96,.99,.97,1,.96],dl:[0,.18,0,.18,0,.18,0,.18,0,.18,0,.18],p1:1.3,p2:.65,muf:1500,rasp:.2,dist:1.7,bass:.6,lope:.1,pop:.2,vol:.9}},
+{id:'rel',n:'Relâmpago Prata',b:'fgt',c:'#9ca3af',hp:626,kg:1770,red:6500,idle:700,g:[3.59,2.19,1.41,1.0,0.83],fd:3.3,cda:0.62,mu:1.2,awd:0,turbo:0,shift:0.28,p:4500,
+ ds:'V8 5.4 com compressor',tag:'Flecha prateada de capô enorme: V8 com compressor que chia e trovoa.',
+ snd:{cyl:8,rev:2,amp:[1,.82,1,.96,.84,.8,.84,1],dl:[0,.32,0,0,.32,.32,.32,0],p1:2.0,p2:1.15,muf:700,rasp:.2,dist:1.9,bass:.95,lope:.35,pop:.3,vol:1}},
+{id:'bav',n:'Bávaro GTR',b:'coupe',c:'#cfd6de',hp:660,kg:1150,red:9000,idle:1100,g:[2.9,2.0,1.55,1.27,1.07,0.92],fd:3.9,cda:0.65,mu:1.35,awd:0,turbo:0,shift:0.12,p:7000,
+ ds:'V8 4.0 de corrida, aspirado',tag:'A maravilhosa: cupê alemão de pista com V8 de corrida que grita até 9.000. Aerofólio grande e alargadores.',
+ snd:{cyl:8,rev:2,amp:[1,.86,1,.95,.88,.85,.88,1],dl:[0,.25,0,0,.25,.25,.25,0],p1:1.3,p2:.6,muf:1800,rasp:.42,dist:2.6,bass:.65,lope:.3,pop:.55,vol:.95,sharp:1}}
 ];
 const CBY={};CARS.slice().sort((a,b)=>a.p-b.p).forEach((c,i)=>{c.i=i;CBY[c.id]=c});
 
@@ -179,7 +224,7 @@ const etOf=(c,L)=>{const k=c.id+L;if(etCache[k])return etCache[k];const up={};PA
 /* rivais: alvo de tempo por fase, do Fagulha original ao Furacão preparado */
 let STAGES=null;
 /* tabela calculada com a simulação (tempo-alvo de cada fase, do Fagulha original ao Furacão preparado) */
-const STG='fag0:0.830 fag0:0.958 fag0:1.074 fag1:0.721 ves0:0.981 ves0:1.065 gat0:0.599 ves1:0.760 rot0:0.816 rot0:0.907 bri0:0.815 tuc0:1.206 brv0:0.876 tor0:0.799 ral0:0.873 lob0:1.226 fal0:0.975 cin0:0.886 rai0:0.793 tro0:1.024 ral2:1.055 fal1:0.930 fal2:0.771 cor1:0.837 fur1:0.740 tro3:0.751 fen2:0.893 fen3:0.702 fen5:0.458 tit2:0.754'.split(' ');
+const STG='fag0:0.830 fag0:0.958 fag0:1.074 fag1:0.721 ser0:0.728 ves0:1.065 gat0:0.599 ves1:0.760 rot0:0.816 cic0:0.970 bri0:0.815 tuc0:1.206 pot2:0.572 tor0:0.799 sam0:1.051 lob0:1.226 fal0:0.975 ven2:0.800 rai0:0.793 spt2:0.720 ral2:1.055 lor3:0.837 fal2:0.771 cor1:0.837 bra3:0.843 tro3:0.751 fen2:0.893 rel5:0.892 fen5:0.458 bav5:0.563'.split(' ');
 function buildStages(){if(STAGES)return STAGES;STAGES=[];
  for(let s=1;s<=NST;s++){const k=STG[s-1].split(':')[0],m=+STG[s-1].split(':')[1],sk=clamp(.55+s*.015,.55,.97);
   STAGES.push({s,n:RIV[s-1],c:CBY[k.slice(0,3)],L:+k[3],m,sk,v:VENUES[Math.floor((s-1)/5)%VENUES.length],prize:Math.round((30+s*14)*(boss(s)?2.5:1)/5)*5})}
@@ -302,7 +347,22 @@ const EXT={
  lob:{lay:'V8',li:'6.2',fm:[[75,.62],[380,.3]],mech:.45,ih:.2,gb:'Automático de 6 marchas',tire:['285/35 R20',20],sc:1},
  rai:{lay:'I6',li:'2.6',fm:[[200,.28],[1600,.3]],mech:.35,ih:.2,cam:.72,gb:'Manual de 6 marchas',tire:['275/35 R18',18]},
  cor:{lay:'V8F',li:'4.5',fm:[[240,.25],[2300,.38]],mech:.3,ih:.45,cam:.65,gb:'Dupla embreagem de 7 marchas',tire:['305/30 R20',20]},
- tit:{lay:'W16',li:'8.0',fm:[[150,.4],[900,.3]],mech:.3,ih:.2,gb:'Dupla embreagem de 7 marchas',tire:['355/25 R21',21]}};
+ tit:{lay:'W16',li:'8.0',fm:[[150,.4],[900,.3]],mech:.3,ih:.2,gb:'Dupla embreagem de 7 marchas',tire:['355/25 R21',21]},
+ fai:{lay:'I4',li:'2.0',fm:[[170,.32],[1300,.2]],mech:.4,ih:.1,gb:'Dupla embreagem de 6 marchas',tire:['225/40 R18',18]},
+ ser:{lay:'I6',li:'3.0',fm:[[180,.28],[1250,.22]],mech:.35,ih:.2,gb:'Manual de 5 marchas',tire:['215/45 R17',17]},
+ pen:{lay:'V6',li:'3.8',fm:[[130,.45],[700,.24]],mech:.4,ih:.15,gb:'Manual de 6 marchas',tire:['235/45 R18',18]},
+ cic:{lay:'R2',li:'1.3',fm:[[340,.2],[2800,.3]],mech:.2,ih:.25,gb:'Manual de 6 marchas',tire:['225/45 R18',18]},
+ pot:{lay:'V8',li:'4.6',fm:[[90,.58],[450,.28]],mech:.5,ih:.1,gb:'Manual de 5 marchas',tire:['245/45 R18',18]},
+ sam:{lay:'I6',li:'3.0',fm:[[160,.34],[1100,.26]],mech:.3,ih:.15,gb:'Manual de 6 marchas',tire:['255/40 R17',17]},
+ est:{lay:'V8',li:'5.0',fm:[[95,.5],[500,.24]],mech:.4,ih:.1,gb:'Automático de 5 marchas',tire:['235/40 R18',18]},
+ ven:{lay:'I4',li:'2.0',fm:[[150,.4],[900,.24]],mech:.45,ih:.05,gb:'Manual de 5 marchas',tire:['235/45 R17',17]},
+ jac:{lay:'B6',li:'3.4',fm:[[240,.26],[2100,.3]],mech:.35,ih:.35,gb:'Manual de 6 marchas',tire:['265/35 R19',19]},
+ fra:{lay:'V8',li:'6.0',fm:[[85,.58],[440,.28]],mech:.45,ih:.15,gb:'Manual de 6 marchas',tire:['285/35 R19',19]},
+ spt:{lay:'V10',li:'8.3',fm:[[80,.6],[400,.3]],mech:.5,ih:.1,gb:'Manual de 6 marchas',tire:['345/30 R19',19]},
+ bra:{lay:'V10',li:'5.0',fm:[[230,.24],[2300,.34]],mech:.3,ih:.3,gb:'Automatizado de 6 marchas',tire:['295/30 R19',19]},
+ lor:{lay:'V12',li:'5.9',fm:[[200,.3],[2000,.34]],mech:.3,ih:.35,gb:'Automático de 6 marchas',tire:['275/35 R19',19]},
+ rel:{lay:'V8',li:'5.4',fm:[[95,.52],[520,.28]],mech:.4,ih:.2,gb:'Automático de 5 marchas',tire:['295/35 R19',19],sc:1},
+ bav:{lay:'V8',li:'4.0',fm:[[220,.28],[2400,.4]],mech:.35,ih:.5,cam:.6,gb:'Sequencial de 6 marchas',tire:['285/30 R18',18]}};
 CARS.forEach(c=>Object.assign(c,EXT[c.id]));
 const sndCfg=(c,up)=>{const t=lvl(up,'trb'),sc=!c.turbo&&c.sc&&t;return Object.assign({},c.snd,{red:c.red,fm:c.fm,mech:c.mech,ih:c.ih,cam:c.cam||0,wh:sc?0:c.snd.wh?c.snd.wh*(1+t*.1):(t?.7+t*.08:0),bov:sc?0:c.snd.bov||(t?1:0),sc:sc?.8+t*.1:0})};
 
@@ -316,10 +376,11 @@ const BODY={
  gt:{gs:.2,L:4.5,tail:0.195,deck:.1,ra:.38,rb:.58,rh:.29,wx:.77,hood:0.165,nose:.135,wr:.175,wf:.83,rad:.088,crown:.025,wing:2},
  pickup:{bed:1,lo:.065,gs:.49,L:5.2,tail:.27,deck:.42,ra:.5,rb:.68,rh:.36,wx:.76,hood:.26,nose:.23,wr:.17,wf:.83,rad:.095,crown:.008,doors:4},
  wagon:{L:4.9,tail:.25,deck:.03,ra:.1,rb:.6,rh:.32,wx:.76,hood:.22,nose:.165,wr:.16,wf:.83,rad:.084,crown:.006,doors:4},
+ fgt:{gs:.25,L:4.5,tail:.2,deck:.16,ra:.3,rb:.5,rh:.285,wx:.6,hood:.195,nose:.14,wr:.17,wf:.83,rad:.088,crown:.02},
  super:{gs:.27,L:4.6,tail:0.2,deck:.14,ra:.34,rb:.52,rh:.245,wx:.72,hood:0.125,nose:.105,wr:.18,wf:.82,rad:.09,crown:.03,wing:1,intake:1}};
 /* detalhes próprios de cada modelo */
 const BO={fag:{rh:.37,ra:.16,rb:.53,ant:1},ves:{rh:.35,wx:.68},rot:{rh:.29,hood:0.175,nose:.14,ra:.38,rb:.58,popup:1},bri:{},brv:{},tor:{wx:.77,hood:0.19,ra:.39,rb:.6},ral:{},fal:{},cin:{rh:.33,flare:1},
- tro:{rh:.255,deck:.16,ra:.36,rb:.52,wx:.71,nose:.1,wing:0,angular:1},fen:{rh:.265,wx:.7,hood:0.125,nose:.1,wing:0,ra:.38,rb:.55},cor:{rh:.255,ra:.4,rb:.56,wing:0},tit:{rh:.265,nose:.11,wing:1},fur:{rh:.25,nose:.095,hood:0.12,ra:.37,rb:.52,wing:4,intake:2}};
+ tro:{rh:.255,deck:.16,ra:.36,rb:.52,wx:.71,nose:.1,wing:0,angular:1},fen:{rh:.265,wx:.7,hood:0.125,nose:.1,wing:0,ra:.38,rb:.55},cor:{rh:.255,ra:.4,rb:.56,wing:0},tit:{rh:.265,nose:.11,wing:1},spt:{rh:.255,ra:.32,rb:.48},rel:{nose:.13,hood:.19,intake:1},bav:{wing:3,flare:1,rh:.29},bra:{rh:.265},ven:{wing:2},sam:{wing:2,rh:.29},fur:{rh:.25,nose:.095,hood:0.12,ra:.37,rb:.52,wing:4,intake:2}};
 const bodyOf=c=>{const B=Object.assign({},BODY[c.b],BO[c.id]||{});if(B.belt==null)B.belt=Math.max(B.tail,B.hood)+.008;return B};
 const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=k<0?0:255,t=Math.abs(k);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return 'rgb('+r+','+g+','+b+')'};
 /* curva suave que passa por todos os pontos (Catmull-Rom); pontos com 3º valor 1 viram quina */
