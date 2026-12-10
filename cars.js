@@ -151,7 +151,7 @@ const boss=s=>s%5===0;
 const RW=.31,EFF=.86,GR=9.81;
 const tq=(x,tb)=>{const g=tb?clamp(.72+1.05*x-.85*x*x,.3,1.2):clamp(.55+1.2*x-.95*x*x,.3,1.2);return x>1?g*Math.max(0,1-(x-1)*8):g};
 const lvl=(up,k)=>(up&&up[k])|0;
-function spec(c,up){
+function spec(c,up,raw){
  const L=k=>lvl(up,k),tb=c.turbo||L('trb')>0;
  const hp=c.hp*(1+.05*L('eng'))*(1+.02*L('exh'))*(1+L('trb')*(c.turbo?.05:.06));
  const P={c,hp,tb:tb?1:0,kg:c.kg*(1-.025*L('wgt'))+75,red:c.red,idle:c.idle,g:c.g,fd:c.fd,cda:c.cda,
@@ -161,7 +161,15 @@ function spec(c,up){
  // torque máximo a partir da potência
  let best=0;for(let x=.2;x<=1.0001;x+=.01){const w=x*c.red*Math.PI/30;best=Math.max(best,tq(x,P.tb)*w)}
  P.T=hp*735.5/best;P.revUp=3800+Math.min(4200,hp*9);P.revDn=3400;
+ if(!raw)P.fd=c.fd*gearK(c);
  return P}
+/* relação final ajustada por carro: com tudo no máximo, a última marcha chega no fim do giro bem na linha de chegada
+   (assim nenhuma marcha acaba cedo demais e o carro não fica preso no corte no fim da reta) */
+/* tabela pronta (calculada com a função abaixo, limitada a 1 para não encurtar marchas); carro novo sem entrada é calculado na hora */
+const GK={fag:0.892,ves:0.864,rot:0.939,bri:0.867,brv:1.000,tor:0.847,ral:0.815,fal:0.793,cin:0.910,tro:0.634,fen:0.797,fur:0.734,gat:0.943,tuc:0.810,lob:0.924,rai:0.792,cor:0.718,tit:0.652,fai:0.983,ser:0.939,pen:0.971,cic:0.899,pot:1.000,sam:0.928,est:0.797,ven:0.731,jac:0.780,fra:1.000,spt:1.000,bra:0.668,lor:0.725,rel:0.697,bav:0.646};
+function gearK(c){if(GK[c.id])return GK[c.id];const up={};PARTS.forEach(p=>up[p.k]=5);const P=spec(c,up,true);let k=1;
+ let lo=.35,hi=1.8;for(let it=0;it<16;it++){k=(lo+hi)/2;P.fd=c.fd*k;const r=simRun(P,{lr:P.red*.6,sr:.95});const vr=P.red*Math.PI/30*RW/(P.g[P.g.length-1]*P.fd);if(r.top/vr>.95)hi=k;else lo=k}k=lo;
+ return GK[c.id]=Math.min(1,k)}
 function racer(P){return{P,st:'pre',pos:0,v:0,gi:0,rpm:P.idle,slip:0,sh:0,cut:0,cutT:0,boost:0,nt:0,nl:P.nc,t:0,ft:0,top:0,spin:0,load:0,lift:0,fin:0,rt:0,bov:0,pops:0,msg:''}}
 const wheelRpm=(r,gi)=>r.v/RW*r.P.g[gi]*r.P.fd*30/Math.PI;
 function stepR(r,dt,thr){
@@ -224,7 +232,7 @@ const etOf=(c,L)=>{const k=c.id+L;if(etCache[k])return etCache[k];const up={};PA
 /* rivais: alvo de tempo por fase, do Fagulha original ao Furacão preparado */
 let STAGES=null;
 /* tabela calculada com a simulação (tempo-alvo de cada fase, do Fagulha original ao Furacão preparado) */
-const STG='fag0:0.830 fag0:0.958 fag0:1.074 fag1:0.721 ser0:0.728 ves0:1.065 gat0:0.599 ves1:0.760 rot0:0.816 cic0:0.970 bri0:0.815 tuc0:1.206 pot2:0.572 tor0:0.799 sam0:1.051 lob0:1.226 fal0:0.975 ven2:0.800 rai0:0.793 spt2:0.720 ral2:1.055 lor3:0.837 fal2:0.771 cor1:0.837 bra3:0.843 tro3:0.751 fen2:0.893 rel5:0.892 fen5:0.458 bav5:0.563'.split(' ');
+const STG='fag0:0.854 fag0:0.985 fag0:1.106 fag1:0.760 ser0:0.739 ves0:1.112 gat0:0.610 ves1:0.809 rot0:0.833 cic0:0.991 bri0:0.816 tuc0:1.179 pot2:0.572 tor0:0.803 sam0:1.036 lob0:1.207 fal0:0.967 ven2:0.850 rai0:0.805 spt2:0.720 ral2:1.038 lor3:0.834 fal2:0.769 cor1:0.825 bra3:0.774 tro3:0.687 fen2:0.897 rel5:0.687 fen5:0.470 bav5:0.530'.split(' ');
 function buildStages(){if(STAGES)return STAGES;STAGES=[];
  for(let s=1;s<=NST;s++){const k=STG[s-1].split(':')[0],m=+STG[s-1].split(':')[1],sk=clamp(.55+s*.015,.55,.97);
   STAGES.push({s,n:RIV[s-1],c:CBY[k.slice(0,3)],L:+k[3],m,sk,v:VENUES[Math.floor((s-1)/5)%VENUES.length],prize:Math.round((30+s*14)*(boss(s)?2.5:1)/5)*5})}
