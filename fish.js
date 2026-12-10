@@ -276,7 +276,7 @@ const frame=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;const now=perform
  cx.restore();logic(dt,t);raf=requestAnimationFrame(frame)};
 /* ---- lógica de pesca ---- */
 const cast=(x,y)=>{const hz=HZ();y=Math.max(hz+24,Math.min(LH*.78,y));const[tx,ty]=rodTip();castA={x1:x,y1:y,ts:performance.now(),wu:340,d:820};st='cast';say('Lançando...');hud()};
-const land=(x,y)=>{bob={x,y};bobS={y:-3,v:140};shA=Math.random()*6.28;nextNib=0;shake=1.5;splash(x,y,12);st='wait';waitStart=performance.now();biteAt=waitStart+(2200+Math.random()*5000)*(1-Math.min(.5,rod().luck*.12));say('Espere a boia afundar... a sombra está chegando.');hud()};
+const land=(x,y)=>{bob={x,y};bobS={y:-3,v:140};shA=Math.random()*6.28;nextNib=0;shake=1.5;splash(x,y,12);st='wait';waitStart=performance.now();biteAt=waitStart+(2200+Math.random()*5000)*(1-Math.min(.5,rod().luck*.12));say('Espere a boia afundar...');hud()};
 const reset=m=>{st='idle';bob=null;reel=null;castA=null;$('reel').classList.remove('on');if(m)say(m);hud()};
 const hook=()=>{cur=pick();const w=+(cur.a+Math.pow(Math.random(),1.6)*(cur.b-cur.a)).toFixed(cur.b<1?2:1);cur={...cur,w,s:Math.random()<.015+rod().luck*.003};
  if(w>rod().max){splash(bob.x,bob.y,18);reset('Fisgou algo de '+w+' kg... a linha arrebentou! Sua vara aguenta só '+rod().max+' kg. Evolua sua vara ou troque por uma mais forte (botão Vara).');navigator.vibrate?.(200);return}
