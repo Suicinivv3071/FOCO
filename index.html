@@ -373,6 +373,34 @@ body.ingfs{overscroll-behavior:none}
 .abtn:active{transform:translateY(3px);box-shadow:0 2px 0 #a32a1a}
 .wat{background:rgba(255,255,255,.75)!important;color:#20311a;border:0!important}
 .fhud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#eef2ff;font-size:13px;font-weight:800;pointer-events:none}
+#frod{display:flex;align-items:center;gap:6px;background:rgba(11,20,48,.55);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px 10px 2px 6px}
+#frod svg{flex:none}
+.bseg{margin:8px 0}.bseg button{font-size:13px;padding:6px}
+.bask{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:8px 0}
+.fbk{position:relative;display:grid;justify-items:center;text-align:center;gap:2px;padding:8px 6px;border-radius:14px;border:2px solid var(--tc);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%);font-size:12px;line-height:1.2}
+.fbk b{font-size:13px}.fbk .bkt{color:var(--tc);font-weight:900;filter:brightness(.8)}
+.bkim{width:96px;height:76px;display:grid;place-items:center}.bkim img,.dx img{max-width:100%;height:auto}
+.fbk .chip{margin-top:4px;font-size:12px;padding:5px 8px}
+.fbk em,.dx em{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#ffd23f,#fff6b0,#ffd23f);color:#111;font-style:normal;font-weight:900;font-size:10px;padding:1px 6px;border-radius:99px;white-space:nowrap}
+.fbk.shn,.fcatch.shn .fbig{animation:shn 1.6s ease-in-out infinite alternate}
+@keyframes shn{to{box-shadow:0 0 14px #ffd23f;filter:drop-shadow(0 0 14px #ffd23f)}}
+.fbk.t5,.fbk.t6,.dx.t5:not(.unk),.dx.t6:not(.unk){box-shadow:0 0 12px color-mix(in srgb,var(--tc) 60%,transparent)}
+.bsell{display:grid;gap:8px;margin:8px 0}
+.wide.fgh{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.stamp.shs{background:linear-gradient(90deg,#ffd23f,#fff6b0,#ffd23f);transform:rotate(3deg)}
+.rhero{display:grid;justify-items:center;gap:4px;padding:12px;border-radius:18px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ra) 25%,var(--card)),var(--card));border:1px solid var(--line);margin:6px 0 10px}
+.rhero svg{max-width:100%;height:auto}.rhero b{font-size:18px}
+.rlv{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:800;color:var(--mute)}.rlv i{width:10px;height:10px;border-radius:3px;background:var(--line)}.rlv i.on{background:var(--ra)}
+.rst{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:8px;padding:5px 0;font-size:13px}
+.rst i{position:relative;height:9px;border-radius:99px;background:var(--line);overflow:hidden}.rst u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--tom)}.rst u.nx{background:#5cd67c;opacity:.45}
+.rst small{color:#3aa65a;font-weight:900}
+.rlist{display:grid;gap:6px}
+.rrow{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;border:1px solid var(--line)}
+.rrow svg{width:110px;height:auto}.rrow div{display:grid;font-size:13px}.rrow div span{color:var(--mute);font-size:12px}
+.rrow.cur{border:2px solid var(--tom)}.rrow em{font-style:normal;font-weight:900;font-size:12px;color:var(--tom)}.rrow.rlk{opacity:.55}
+.odds{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}.odds span{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--tc)}.odds b{color:var(--tc);filter:brightness(.8)}
+.dtabs{display:flex;gap:5px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.dtabs button{flex:none;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;border:2px solid var(--tc,var(--line))}.dtabs button.on{background:var(--tc,var(--ink));color:#111}.dtabs button[data-dt="-1"].on{color:var(--bg)}
+.dx .stars{color:var(--tc);font-size:10px;letter-spacing:1px;filter:brightness(.85)}
 .fmsg{position:absolute;top:54px;left:12px;right:12px;text-align:center;color:#fff6b0;font-weight:800;font-size:15px;margin:0;pointer-events:none;text-wrap:balance}
 .lk .cast{background:#ffd23f;color:#0b1430;border:0;font-size:17px;padding:10px 22px;touch-action:none;user-select:none;-webkit-user-select:none}
 .lk .cast.hot{background:#e5321f;color:#fff;animation:nudge .3s infinite}
@@ -712,10 +740,9 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
         <div class="lake" id="lk"><canvas id="cv"></canvas>
           <div class="fhud"><span id="frod"></span><span><span id="fbag"></span> · coleção <span id="fdex"></span></span></div>
           <p class="fmsg" id="fmsg"></p>
-          <div class="breath" id="br">Inspira</div>
           <div class="fcatch" id="fcatch"></div>
           <div class="reel" id="reel"><div class="track"><div class="zone" id="rzone"></div><div class="rf" id="rfish"></div></div><div class="pbar"><i id="rprog"></i></div></div>
-          <div class="lk"><button id="fbtn" class="cast">Lançar</button><button id="fshop">Peixaria</button><button id="lsnd">Som</button><button id="lbr">Respirar</button></div></div>
+          <div class="lk"><button id="fbtn" class="cast">Lançar</button><button id="fbask">Cesto</button><button id="fvara">Vara</button><button id="fcol">Coleção</button></div></div>
       </div>
       <div id="quiz" hidden>
         <div class="gbar"><button id="qx" class="gback">Voltar</button><button class="fsb" data-fs aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="fs0" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs1" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fs1">Sair</span></button><span class="left" id="ql"></span><span class="chip"><i class="dot"></i><span id="qc">0</span></span></div>
@@ -766,9 +793,9 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
 </script>
 <script src="growers.js?v=23"></script>
 <script src="farm.js?v=23"></script>
-<script src="fish.js?v=23"></script>
+<script src="fish.js?v=25"></script>
 <script src="quiz.js?v=24"></script>
-<script src="feed.js?v=23"></script>
+<script src="feed.js?v=25"></script>
 <script src="habits.js?v=23"></script>
 <script src="evolution.js?v=23"></script>
 <script src="map.js?v=23"></script>
