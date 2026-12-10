@@ -740,14 +740,14 @@ body.onmap main{overflow:hidden}
  window.addEventListener('load',function(){setTimeout(function(){if(!window.__focoOk)show('o app não terminou de abrir')},2500)});
 })();
 </script>
-<script src="growers.js?v=19"></script>
-<script src="farm.js?v=19"></script>
-<script src="fish.js?v=19"></script>
-<script src="quiz.js?v=19"></script>
-<script src="feed.js?v=19"></script>
-<script src="habits.js?v=19"></script>
-<script src="evolution.js?v=19"></script>
-<script src="map.js?v=19"></script>
+<script src="growers.js?v=20"></script>
+<script src="farm.js?v=20"></script>
+<script src="fish.js?v=20"></script>
+<script src="quiz.js?v=20"></script>
+<script src="feed.js?v=20"></script>
+<script src="habits.js?v=20"></script>
+<script src="evolution.js?v=20"></script>
+<script src="map.js?v=20"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -770,7 +770,10 @@ const applyTheme=()=>{const A=S.theme,B=S.theme2,r=document.documentElement.styl
  document.querySelector('meta[name=theme-color]').content=A};
 /* dentro do APK Android: o app nativo dá notificações, alarme do fim do foco, tela ligada e fixar a tela */
 const AND=window.FocoAndroid||null;if(AND){try{const N=function(t,o){AND.notify(String(t),String((o&&o.body)||''))};Object.defineProperty(N,'permission',{get:()=>AND.permission()});N.requestPermission=()=>new Promise(r=>{window.__focoPermCb=x=>{window.__focoPermCb=null;r(x)};AND.requestPermission()});Object.defineProperty(window,'Notification',{value:N,configurable:true,writable:true})}catch(e){}}
-const natSync=()=>{if(!AND)return;try{const t=S.timer;if(t&&t.running&&S.prefs&&S.prefs.notif){const f=t.phase==='foco';AND.schedule(t.endAt,f?'Foco concluído!':'Pausa acabou',f?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.')}else AND.cancel()}catch(e){}};
+const natSync=()=>{if(!AND)return;try{const t=S.timer;if(!t)return;const f=t.phase==='foco',dt=f?'Foco concluído!':'Pausa acabou',db=f?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.',al=!!(S.prefs&&S.prefs.notif);
+ if(typeof AND.timer==='function'){const task=t.taskId&&S.tasks.find(x=>x.id===t.taskId);if(t.running&&AND.permission()==='default')AND.requestPermission();
+  AND.timer(JSON.stringify({running:!!t.running,paused:!t.running&&t.rem>0&&t.rem<t.total,endAt:t.endAt||0,rem:t.running?0:Math.round(t.rem||0),foco:f,task:task?task.t:'',alarm:al,doneTitle:dt,doneBody:db}));return}
+ if(t.running&&al)AND.schedule(t.endAt,dt,db);else AND.cancel()}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}natSync()};
 window.claude?.hot?.snapshot?.(()=>S);
 
@@ -925,6 +928,11 @@ const endScreen=(task,min,earn,next,early)=>{const ov=$('endov');
  if($('e-ok'))$('e-ok').onclick=()=>after(early?'Tarefa concluída e movida para Feitas!':'')};
 const start=()=>{const t=T();if(t.rem<=0)t.rem=t.total;t.endAt=Date.now()+t.rem;t.running=true;wake(true);save();drawTimer();lockOn()};
 const pause=()=>{const t=T();t.rem=t.endAt-Date.now();t.running=false;wake(false);save();drawTimer();lockOff()};
+/* botões Pausar/Continuar da notificação do APK (ts = quando foi apertado) */
+window.__focoCmd=(c,ts)=>{try{const t=T();if(ts<=(t.cmdTs||0))return;t.cmdTs=ts;
+ if(c==='pause'&&t.running&&t.endAt>ts){t.rem=t.endAt-ts;t.running=false;wake(false);lockOff()}
+ else if(c==='resume'&&!t.running&&t.rem>0&&t.rem<t.total&&t.taskId){t.endAt=ts+t.rem;t.running=true;wake(true)}
+ save();drawTimer();lockUI()}catch(e){}};
 /* ---------- modo trava: durante o foco fica em tela cheia, tela ligada, e cada saída do app custa 2 min de lazer ---------- */
 const LKPEN=2;let lkFs=false,lkAway=0;
 const fsApi=()=>{const d=document.documentElement;return d.requestFullscreen||d.webkitRequestFullscreen};

@@ -41,11 +41,13 @@ public class MainActivity extends Activity {
     private View fsView;
     private WebChromeClient.CustomViewCallback fsCallback;
     private boolean offlineShown = false;
+    static volatile MainActivity current;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        current = this;
         Notifier.createChannel(this);
 
         root = new FrameLayout(this);
@@ -72,6 +74,9 @@ public class MainActivity extends Activity {
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
                 return true;
             }
+
+            @Override
+            public void onPageFinished(WebView v, String url) { flushCommands(); }
 
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
@@ -149,7 +154,21 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        flushCommands();
         if (fsView != null) hideBars(true);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (current == this) current = null;
+        super.onDestroy();
+    }
+
+    /** Aplica no site o que foi apertado na notificação (Pausar/Continuar). */
+    void flushCommands() {
+        final String js = Ticker.queueScript(this);
+        if (js == null || web == null) return;
+        web.evaluateJavascript(js, r -> { if ("true".equals(r)) Ticker.clearQueue(this, js); });
     }
 
     @Override
@@ -159,6 +178,7 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
         if (code == REQ_NOTIF) {
+            Ticker.apply(this, Ticker.state(this));
             final String r = permissionState();
             web.evaluateJavascript("window.__focoPermCb&&window.__focoPermCb('" + r + "')", null);
         }
@@ -180,7 +200,7 @@ public class MainActivity extends Activity {
 
     /** Funções que o site chama quando está dentro do app (window.FocoAndroid). */
     class Bridge {
-        @JavascriptInterface public String version() { return "1"; }
+        @JavascriptInterface public String version() { return "2"; }
 
         @JavascriptInterface public String permission() { return permissionState(); }
 
@@ -205,6 +225,9 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface public void cancel() { Notifier.cancel(MainActivity.this); }
+
+        /** Estado do relógio (JSON) para o cronômetro na barra de notificação. */
+        @JavascriptInterface public void timer(String json) { Ticker.fromWeb(MainActivity.this, json); }
 
         @JavascriptInterface public void keepOn(boolean on) {
             runOnUiThread(() -> {

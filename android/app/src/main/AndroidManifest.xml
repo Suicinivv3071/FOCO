@@ -28,5 +28,6 @@
       </intent-filter>
     </activity>
     <receiver android:name=".AlarmReceiver" android:exported="false" />
+    <receiver android:name=".ActionReceiver" android:exported="false" />
   </application>
 </manifest>
