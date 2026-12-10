@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
                 fsCallback = callback;
                 view.setBackgroundColor(Color.BLACK);
                 root.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-                setImmersive(true);
+                hideBars(true);
             }
 
             @Override
@@ -100,7 +100,7 @@ public class MainActivity extends Activity {
                 fsView = null;
                 if (fsCallback != null) fsCallback.onCustomViewHidden();
                 fsCallback = null;
-                setImmersive(false);
+                hideBars(false);
             }
         });
 
@@ -116,7 +116,7 @@ public class MainActivity extends Activity {
         "<button style='background:#e8432e;color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:17px' " +
         "onclick='FocoAndroid.retry()'>Tentar de novo</button></body></html>";
 
-    private void setImmersive(boolean on) {
+    private void hideBars(boolean on) {
         if (Build.VERSION.SDK_INT >= 30) {
             WindowInsetsController c = getWindow().getInsetsController();
             if (c == null) return;
@@ -149,7 +149,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
-        if (fsView != null) setImmersive(true);
+        if (fsView != null) hideBars(true);
     }
 
     @Override
