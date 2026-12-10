@@ -254,7 +254,7 @@ function DSP(){
  class SVF{constructor(){this.l=0;this.b=0;this.h=0}run(x,f,q){const h=x-this.l-q*this.b;this.h=h;this.b+=f*h;this.l+=f*this.b;return this}}
  const fq=(hz,sr)=>Math.min(1.2,2*Math.sin(Math.PI*Math.min(hz,sr*.2)/sr));
  class Eng{
-  constructor(sr){this.sr=sr;this.c=null;this.ph=0;this.rpm=800;this.tr=0;this.ld=0;this.tl=0;this.cut=0;this.sq=0;this.nos=0;this.bst=0;this.tb=0;this.bov=0;this.st=0;this.g=0;this.tg=0;this.exh=0;this.whp=0;this.scp=0;this.stp=0;this.clk=0;this.clp=0;this.brap=0;this.tick=0;this.room=0;this.lt=0;this.ovT=0;this.pl=0;this.nb=0;this.np=0;this.nh=0;this.nS=new SVF();this.nS2=new SVF();
+  constructor(sr){this.sr=sr;this.c=null;this.ph=0;this.rpm=800;this.tr=0;this.ld=0;this.tl=0;this.cut=0;this.sq=0;this.nos=0;this.bst=0;this.tb=0;this.bov=0;this.st=0;this.g=0;this.tg=0;this.exh=0;this.whp=0;this.scp=0;this.stp=0;this.clk=0;this.clp=0;this.brap=0;this.tick=0;this.room=0;this.tlt=0;this.lt=0;this.ovT=0;this.pl=0;this.nb=0;this.np=0;this.nh=0;this.nS=new SVF();this.nS2=new SVF();
    this.s=1234567;this.d1=new Float32Array(8192);this.d2=new Float32Array(8192);this.i1=0;this.i2=0;this.f1=0;this.f2=0;this.m1=0;this.m2=0;this.m3=0;this.hpx=0;this.hpy=0;this.bs=0;
    this.inS=new SVF();this.ihS=new SVF();this.fmA=new SVF();this.fmB=new SVF();this.scS=new SVF();this.scS2=new SVF();this.bvS=new SVF();this.nsS=new SVF();this.tkS=new SVF();this.wob=0;this.cyl=[];this.kR=0}
   rnd(){let x=this.s;x^=x<<13;x^=x>>>17;x^=x<<5;this.s=x>>>0;return this.s/2147483648-1}
@@ -286,7 +286,9 @@ function DSP(){
       a*=(1+.22*this.nos)*(cam?1.12:1);
       y.w=y.dl;y.pa=a;y.pp=pop;this.tick=1}
      if(y.w>=0){if(y.w===0){y.t=0;y.a2=y.pa;y.pop=y.pp;y.D=Math.max(.0012*sr,Math.min(.016*sr,iv*sr*(c.sharp?1.1:1.6)))*(y.pop?2.4:1)}y.w--}
-     if(y.t>=0){const u=y.t/y.D;if(u>=1){y.t=-1}else{const e=u<.1?u/.1:Math.exp(-(u-.1)*(c.sharp?6:4.2));x+=y.a2*(e*(y.pop?.65:1)+(rasp*(y.pop?2.4:1)*(cam?1.3:1))*this.rnd()*e*(1-u));y.t++}}}
+     if(y.t>=0){const u=y.t/y.D;if(u>=1){y.t=-1}else{const e=u<.1?u/.1:Math.exp(-(u-.1)*(c.sharp?6:4.2));const sg=u>.32?-.24*Math.sin(Math.PI*(u-.32)/.68):0;x+=y.a2*(e*(y.pop?.65:1)+sg+(rasp*(c.wh?.8:1)*(y.pop?2.4:1)*(cam?1.3:1))*this.rnd()*e*(1-u));y.t++}}}
+    // carga muda o timbre: acelerando abre o som (mais agudos), aliviando fica abafado
+    {const ct=fq(700+5200*this.ld*(.35+hi),sr)*.5;this.tlt+=(x-this.tlt)*ct;x=this.tlt+(x-this.tlt)*(.3+.7*Math.min(1,this.ld*1.2))}
     // admissão: chiado + uivo que acompanha o giro
     const inN=this.inS.run(this.rnd(),fq(300+rpm*.12,sr),.7).b;x+=inN*ld*.05*hi;
     const ih=c.ih?this.ihS.run(x,fq(f*c.cyl*c.rev*.5*2,sr),.18).b*c.ih*ld*hi*(cam?1.6:1):0;
