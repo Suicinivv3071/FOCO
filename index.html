@@ -797,8 +797,8 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
 })();
 </script>
 <script src="growers.js?v=27"></script>
-<script src="farm.js?v=23"></script>
-<script src="fish.js?v=27"></script>
+<script src="farm.js?v=31"></script>
+<script src="fish.js?v=31"></script>
 <script src="quiz.js?v=24"></script>
 <script src="cars.js?v=30"></script>
 <script src="feed.js?v=25"></script>
@@ -821,7 +821,13 @@ const sample=()=>{const n=Date.now();return{
  sessions:[],timer:{mode:'pomo',phase:'foco',running:false,endAt:0,rem:25*M,total:25*M,cycle:0,taskId:'',free:40}}};
 const SAMPLE_IDS=['a','b','c','i1','i2','i3'];
 let S;
-const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.timer.phase==='longa')S.timer.phase='curta';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;if(!S.user&&!(S.sessions||[]).length&&S.tasks.every(t=>SAMPLE_IDS.includes(t.id))&&S.ideas.every(i=>SAMPLE_IDS.includes(i.id))){S.tasks=[];S.ideas=[];S.timer.taskId=''}S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});initFarm();applyTheme()};
+const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.timer.phase==='longa')S.timer.phase='curta';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;if(!S.user&&!(S.sessions||[]).length&&S.tasks.every(t=>SAMPLE_IDS.includes(t.id))&&S.ideas.every(i=>SAMPLE_IDS.includes(i.id))){S.tasks=[];S.ideas=[];S.timer.taskId=''}S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});wireCoins();initFarm();applyTheme()};
+/* Moedas infinitas no modo admin: o saldo real fica guardado; no admin tudo que se gasta é de graça e o que se ganha soma no saldo real. */
+const ADMC=999999999;
+const wireCoins=()=>{const ds=Object.getOwnPropertyDescriptor(S,'coins');if(ds&&ds.get)return;let real=Math.max(0,Math.floor(+S.coins||0));delete S.coins;const o=S;
+ Object.defineProperty(o,'coins',{configurable:true,enumerable:true,get:()=>o.admin?ADMC:real,set:v=>{v=+v||0;if(o.admin){if(v>ADMC)real+=Math.round(v-ADMC)}else real=Math.max(0,Math.round(v))}});
+ Object.defineProperty(o,'toJSON',{configurable:true,enumerable:false,value(){const c=Object.assign({},this);c.coins=real;return c}})};
+const cTxt=()=>S.admin?'∞':S.coins;
 const applyMode=()=>{const md=(S.prefs&&S.prefs.mode)||'auto',de=document.documentElement;if(md==='auto')delete de.dataset.theme;else de.dataset.theme=md};
 const applyTheme=()=>{applyMode();const A=S.theme,B=S.theme2,r=document.documentElement.style,m=(S.mixv??60)/100;
  if(B){const acc=mix(A,B,m/2);r.setProperty('--tom',acc);r.setProperty('--fieldbg',`linear-gradient(160deg,${A} 0%,${mix(A,B,m*.5)} 45%,${mix(A,B,m)} 100%)`)}else{r.setProperty('--tom',A);r.removeProperty('--fieldbg')}
@@ -1077,7 +1083,7 @@ const renderFoco=()=>{const ts=todaySess();$('s1').textContent=ts.reduce((a,s)=>
  const open=S.tasks.filter(x=>!x.done);if(T().taskId&&!open.some(x=>x.id===T().taskId))T().taskId='';
  $('tsel').innerHTML='<option value="">Escolha a tarefa</option>'+open.map(x=>`<option value="${esc(x.id)}"${x.id===T().taskId?' selected':''}>${esc(x.t)}</option>`).join('');
  renderSteps();$('c-c').value=CY();$('c-f').value=S.cfg.f;$('c-s').value=S.cfg.s;
- $('cn').textContent=S.coins;$('gm').textContent=gmTxt();drawTimer()};
+ $('cn').textContent=cTxt();$('gm').textContent=gmTxt();drawTimer()};
 let filt='p';
 const renderTasks=()=>{const sks=S.skills||[];$('tskw').hidden=true;const cv=$('tsk').value;$('tsk').innerHTML='<option value="">Nenhuma</option>'+sks.map(k=>`<option value="${esc(k.id)}">${esc(k.n)}</option>`).join('');$('tsk').value=sks.some(k=>k.id===cv)?cv:'';
  const skn=()=>'';const l=S.tasks.filter(x=>filt==='p'?!x.done:x.done).sort((a,b)=>filt==='p'?a.at-b.at:b.doneAt-a.doneAt);
@@ -1169,7 +1175,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T().runni
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(names[v])go(v)});
 
 /* ================= JOGOS ================= */
-const API={get S(){return S},save,toast,modal,close,esc,go:v=>go(v),focusTask:id=>focusTask(id),refreshTasks:()=>{renew();renderTasks();renderFoco()},coins:()=>{$('cn').textContent=S.coins;$('fc').textContent=S.coins;$('lc').textContent=S.coins;$('qc').textContent=S.coins;$('crc').textContent=S.coins}};
+const API={get S(){return S},save,toast,modal,close,esc,go:v=>go(v),focusTask:id=>focusTask(id),refreshTasks:()=>{renew();renderTasks();renderFoco()},coins:()=>{$('cn').textContent=cTxt();$('fc').textContent=cTxt();$('lc').textContent=cTxt();$('qc').textContent=cTxt();$('crc').textContent=cTxt()}};
 const initFarm=()=>{window.Habits.init(S);window.Evo.init(S);window.FarmGame.init(S);window.FishGame.init(S);window.QuizGame.init(S);window.CarGame.init(S);window.Feed.init(S);window.Mapa.init(S);if(S.gameMs==null){S.gameMs=((S.gameMin||0)+10)*M;delete S.gameMin;S.coins+=20}};
 /* ---------- tempo de jogo ---------- */
 let playing=null,lastTick=0;
@@ -1220,7 +1226,7 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  <h4>Travar o celular de verdade</h4>
  <div class="inst lkg"><p class="meta" style="margin:0 0 6px">Um app no navegador não consegue impedir sozinho que você abra outros apps. Use junto com o Modo trava o recurso do próprio celular:</p>${(()=>{const an='<b>Android: Fixar app</b><ol><li>Configurações › Segurança (ou pesquise "fixar" na busca das Configurações) › Fixar app / Fixação de tela: ligue.</li><li>Abra o Foco e comece o foco.</li><li>Abra os apps recentes, toque no ícone do Foco no topo do cartão e escolha "Fixar".</li><li>Para soltar: segure Voltar + Recentes juntos (ou deslize para cima e segure).</li></ol>',io='<b>iPhone: Acesso Guiado</b><ol><li>Ajustes › Acessibilidade › Acesso Guiado: ligue e crie um código.</li><li>Abra o Foco e comece o foco.</li><li>Clique 3 vezes no botão lateral e toque em Iniciar.</li><li>Para sair: clique 3 vezes de novo e digite o código.</li></ol>';return isIOS?io+an:an+io})()}</div>
  <h4>Modo admin</h4>
- <div class="inst" id="admw">${S.admin?'<b>Ativo:</b> jogos sem limite de tempo. <button class="chip" id="admx">Sair do modo admin</button>':'<div style="display:flex;gap:8px"><input id="admp" type="password" inputmode="numeric" autocomplete="off" placeholder="Senha" aria-label="Senha do modo admin" style="flex:1;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="chip" id="admg">Ativar</button></div>'}</div>
+ <div class="inst" id="admw">${S.admin?'<b>Ativo:</b> jogos sem limite de tempo e moedas infinitas. <button class="chip" id="admx">Sair do modo admin</button>':'<div style="display:flex;gap:8px"><input id="admp" type="password" inputmode="numeric" autocomplete="off" placeholder="Senha" aria-label="Senha do modo admin" style="flex:1;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="chip" id="admg">Ativar</button></div>'}</div>
  ${S.admin?'<h4>Usuários</h4><div class="inst">Veja quem está usando o app. Só aparece no modo admin. <button class="chip" id="p-users">Ver usuários</button></div>':''}
  <h4>Seu nome</h4><div class="inst">${esc(S.user?.name||'')} <button class="chip" id="p-name">Trocar</button></div>
  <h4>Instalar no celular</h4>
@@ -1245,9 +1251,9 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  $('p-rest').onclick=()=>{$('p-area').innerHTML='<textarea class="bk" id="bkr" placeholder="Cole aqui o backup"></textarea><button class="pri wide" id="bkg" style="margin-top:8px">Restaurar (substitui os dados deste aparelho)</button>';
   $('bkg').onclick=()=>{let d;try{d=dec($('bkr').value)}catch(x){return toast('Esse texto não parece um backup válido.')}if(!d||!Array.isArray(d.tasks))return toast('Esse texto não parece um backup válido.');const old=S;S=d;load(S);renderAll();applyTheme();close();toast('Dados restaurados!',()=>{S=old;renderAll();applyTheme()})}};
  if($('p-clean'))$('p-clean').onclick=()=>{const keep=S.tasks.filter(t=>!SAMPLE_IDS.includes(t.id)),ki=S.ideas.filter(i=>!SAMPLE_IDS.includes(i.id)),ot=S.tasks,oi=S.ideas;S.tasks=keep;S.ideas=ki;if(SAMPLE_IDS.includes(T().taskId))T().taskId='';renderAll();close();toast('Exemplos apagados',()=>{S.tasks=ot;S.ideas=oi;renderAll()})};
- const admOff=()=>{S.admin=false;save();renderGames();if(playing&&S.gameMs<=0){closeGame();$('lock').classList.add('on')}else if(playing)setLeft();close();toast('Modo admin desligado. Tempo de lazer normal.')};
+ const admOff=()=>{S.admin=false;save();renderGames();if(playing&&S.gameMs<=0){closeGame();$('lock').classList.add('on')}else if(playing)setLeft();close();API.coins();$('cn').textContent=cTxt();toast('Modo admin desligado. Tempo de lazer e moedas normais.')};
  if($('admx'))$('admx').onclick=admOff;
- if($('admg')){const tryA=async()=>{const h=await sha($('admp').value.trim());if(h!==ADM){$('admp').value='';return toast('Senha incorreta')}S.admin=true;save();renderGames();if(playing)setLeft();close();toast('Modo admin ativo: jogos sem limite.')};$('admg').onclick=tryA;$('admp').onkeydown=e=>{if(e.key==='Enter')tryA()}}
+ if($('admg')){const tryA=async()=>{const h=await sha($('admp').value.trim());if(h!==ADM){$('admp').value='';return toast('Senha incorreta')}S.admin=true;save();renderGames();if(playing)setLeft();close();API.coins();$('cn').textContent=cTxt();toast('Modo admin ativo: jogos sem limite e moedas infinitas.')};$('admg').onclick=tryA;$('admp').onkeydown=e=>{if(e.key==='Enter')tryA()}}
  if($('p-users'))$('p-users').onclick=openUsers;
  $('p-name').onclick=()=>askName(true);
  $('mc').onclick=close};

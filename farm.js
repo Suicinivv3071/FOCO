@@ -71,7 +71,7 @@ const market=()=>{const items=Object.entries(F.barn).filter(([,n])=>n>0),tot=ite
  <h4>Animais</h4>${Object.entries(ANIM).map(([k,a])=>{const n=F.animals.filter(x=>x.k===k).length,home=a.home==='pasto'&&!F.exp.pasto;return `<div class="mrow"><span>${a.n} (${n}/${a.max})<small class="meta"> · dá ${PROD[a.p].n.toLowerCase()}</small></span>${L<a.lv?`<b>Nível ${a.lv}</b>`:home?'<b>Precisa do Pasto</b>':n>=a.max?'<b>Cheio</b>':`<button class="chip" data-b="${k}">${a.cost} moedas</button>`}</div>`}).join('')}
  <h4>Terrenos</h4>${Object.entries(EXP).map(([k,e])=>`<div class="mrow"><span>${e.n}<small class="meta"> · ${e.d}</small></span>${F.exp[k]?'<b>Seu</b>':L<e.lv?`<b>Nível ${e.lv}</b>`:`<button class="chip" data-x="${k}">${e.cost} moedas</button>`}</div>`).join('')}
  <h4>Ferramentas</h4><div class="mrow"><span>Regador maior (${CANS[F.can+1]||CANS[2]} de água)</span>${F.can<2?`<button class="chip" id="mcan">${CAN_COST[F.can+1]} moedas</button>`:'<b>Máximo</b>'}</div>
- <p class="meta">Você tem ${S.coins} moedas.</p><div class="row"><button id="mx">Fechar</button></div>`);
+ <p class="meta">Você tem ${S.admin?'∞':S.coins} moedas.</p><div class="row"><button id="mx">Fechar</button></div>`);
  $('mx').onclick=api.close;
  if($('mv'))$('mv').onclick=()=>{for(const k in F.barn)F.barn[k]=0;S.coins+=tot;done();api.toast('Vendeu tudo por '+tot+' moedas');market()};
  if($('mcan'))$('mcan').onclick=()=>{const c=CAN_COST[F.can+1];if(S.coins<c)return api.toast('Faltam '+(c-S.coins)+' moedas');S.coins-=c;F.can++;F.water=CANS[F.can];done();market()};
