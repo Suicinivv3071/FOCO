@@ -186,6 +186,16 @@ body.adm header h1::after{content:"admin";font-size:11px;font-weight:900;backgro
 .left{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--tom);color:#fff;padding:7px 14px;border-radius:99px;display:flex;align-items:center;gap:6px}
 .left::before{content:'';width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-sizing:border-box;background:conic-gradient(#fff 0 25%,transparent 0)}
 .left.low{background:#c62828;animation:pop 1s ease-in-out infinite alternate}
+.fsb{display:flex;align-items:center;gap:6px;white-space:nowrap}.fsb svg{width:18px;height:18px}.fsb .fs1{display:none}.fsb path.fs1{display:none}.gfs .fsb path.fs1{display:inline}
+.gfs{position:fixed;inset:0;z-index:7;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
+.gfs .gbar{padding-top:max(10px,env(safe-area-inset-top))}
+.gfs .gbar .gback{display:none}
+.gfs .fsb{background:var(--tom);color:#fff;border-color:transparent}.gfs .fsb .fs0{display:none}.gfs .fsb .fs1{display:inline}
+#lake.gfs{background:#0b1430}#lake.gfs .gbar{background:#0b1430;color:#fff}#lake.gfs .gbar .chip{color:var(--ink)}
+#lake.gfs .lake{height:calc(100svh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+body.ingfs{overscroll-behavior:none}
+.lkb{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;background:var(--ink);color:var(--bg);font-weight:900;padding:10px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:nowrap}.lkb[hidden]{display:none}
+.lkg ol{margin:4px 0 8px;padding-left:20px}.lkg b{display:block;margin-top:4px}
 .lock{position:fixed;inset:0;z-index:8;background:rgba(20,10,8,.72);display:none;place-items:center;padding:16px;color:#fff;text-align:center}
 .lock.on{display:grid}
 .lock h3{font-size:28px;margin:0 0 8px;font-weight:900}
@@ -457,9 +467,12 @@ nav button{font-size:11px!important;white-space:nowrap;overflow:hidden;text-over
 .rays{position:absolute;left:50%;top:110px;width:420px;height:420px;margin:-210px 0 0 -210px;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--tc) 55%,transparent) 0 10deg,transparent 10deg 30deg);border-radius:50%;mask:radial-gradient(circle,#000 20%,transparent 68%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);animation:spin 14s linear infinite;opacity:.7;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .fbig{position:relative;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:fpop .6s cubic-bezier(.2,1.6,.4,1) both}
-.fbig .swim{animation:swim 2.4s ease-in-out infinite}
 @keyframes fpop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
-@keyframes swim{50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes swim{0%,100%{transform:translateY(0) rotate(0) skewY(0)}25%{transform:translateY(-7px) rotate(-3deg) skewY(1.2deg)}50%{transform:translateY(-2px) rotate(1deg) skewY(-.8deg)}75%{transform:translateY(5px) rotate(2.5deg) skewY(1deg)}}
+.fbig .swim{transform-origin:60% 50%;animation:swim 3.2s cubic-bezier(.45,.05,.55,.95) infinite}
+.fbub{position:absolute;inset:0;overflow:hidden;pointer-events:none}.fbub i{position:absolute;left:var(--x);bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(220,240,255,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),transparent 45%);animation:bub var(--w) ease-in infinite;animation-delay:var(--d)}
+@keyframes bub{0%{transform:translate(0,0);opacity:0}10%{opacity:1}50%{transform:translate(12px,-45vh)}100%{transform:translate(-8px,-95vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fbub{display:none}}
 .fcatch h3{position:relative;margin:0;font-size:30px;font-weight:900;line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 0 rgba(0,0,0,.3)}
 .fcatch p{position:relative;margin:0;font-size:17px}
 .fcatch .tier{position:relative;font-size:14px;padding:3px 14px}
@@ -668,7 +681,7 @@ body.onmap main{overflow:hidden}
         <p class="note">O tempo de jogo só desconta enquanto um jogo está aberto. A fazenda cresce em tempo real, então plante antes de focar e colha depois.</p>
       </div>
       <div id="farm" hidden>
-        <div class="gbar"><button id="fx">Voltar</button><span class="left" id="fl"></span><span class="chip"><i class="dot"></i><span id="fc">0</span></span></div>
+        <div class="gbar"><button id="fx" class="gback">Voltar</button><button class="fsb" data-fs aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="fs0" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs1" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fs1">Sair</span></button><span class="left" id="fl"></span><span class="chip"><i class="dot"></i><span id="fc">0</span></span></div>
         <div class="fz">
           <div class="lv"><span id="flv">Nível 1</span><span class="xp"><i id="fxp"></i></span><span class="chip wat"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z" fill="#2f63c9"/></svg><span id="fwat">5/5</span></span></div>
           <div class="fbtns"><button class="chip" id="ford">Pedidos</button><button class="chip" id="fbarn">Celeiro</button></div>
@@ -679,7 +692,7 @@ body.onmap main{overflow:hidden}
         </div>
       </div>
       <div id="lake" hidden>
-        <div class="gbar"><button id="lx">Voltar</button><span class="left" id="ll"></span><span class="chip"><i class="dot"></i><span id="lc">0</span></span></div>
+        <div class="gbar"><button id="lx" class="gback">Voltar</button><button class="fsb" data-fs aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="fs0" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs1" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fs1">Sair</span></button><span class="left" id="ll"></span><span class="chip"><i class="dot"></i><span id="lc">0</span></span></div>
         <div class="lake" id="lk"><canvas id="cv"></canvas>
           <div class="fhud"><span id="frod"></span><span><span id="fbag"></span> · coleção <span id="fdex"></span></span></div>
           <p class="fmsg" id="fmsg"></p>
@@ -689,7 +702,7 @@ body.onmap main{overflow:hidden}
           <div class="lk"><button id="fbtn" class="cast">Lançar</button><button id="fshop">Peixaria</button><button id="lsnd">Som</button><button id="lbr">Respirar</button></div></div>
       </div>
       <div id="quiz" hidden>
-        <div class="gbar"><button id="qx">Voltar</button><span class="left" id="ql"></span><span class="chip"><i class="dot"></i><span id="qc">0</span></span></div>
+        <div class="gbar"><button id="qx" class="gback">Voltar</button><button class="fsb" data-fs aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="fs0" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs1" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fs1">Sair</span></button><span class="left" id="ql"></span><span class="chip"><i class="dot"></i><span id="qc">0</span></span></div>
         <div class="qz" id="qz"></div>
       </div>
     </section>
@@ -708,12 +721,13 @@ body.onmap main{overflow:hidden}
 
 <div class="endov" id="endov" role="dialog" aria-modal="true" aria-label="Tempo acabou"></div>
 <div class="mask" id="mk"><div class="box" id="mb"></div></div>
+<button class="lkb" id="lkb" hidden>🔒 Voltar à tela cheia</button>
 <div class="lock" id="lock"><div><h3>Tempo de jogo acabou</h3><p>Foque mais um bloco para ganhar mais minutos.</p><button id="lgo">Ir focar</button></div></div>
 <div class="toast" id="to"><span id="tt"></span><button id="tu">Desfazer</button></div>
 
-<script src="growers.js?v=15"></script>
-<script src="farm.js?v=15"></script>
-<script src="fish.js?v=15"></script>
+<script src="growers.js?v=17"></script>
+<script src="farm.js?v=17"></script>
+<script src="fish.js?v=17"></script>
 <script src="quiz.js?v=15"></script>
 <script src="feed.js?v=15"></script>
 <script src="habits.js?v=15"></script>
@@ -761,7 +775,7 @@ const P=()=>S.prefs;
 const tone=(k,vol)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const a=ALARMS[k]||ALARMS.sinos,v=(vol??P().vol)/100*.35;a.f.forEach((f,i)=>{if(!f)return;const t0=ac.currentTime+i*a.d,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type=a.t;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+a.l);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+a.l+.05)})}catch(e){}};
 const notify=(title,body)=>{try{if(!P().notif||!('Notification' in window)||Notification.permission!=='granted')return;const o={body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'foco',renotify:true,vibrate:[200,100,200]};
  if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,o));else new Notification(title,o)}catch(e){}};
-let wl=null;const wake=on=>{try{if(on&&P().wake&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>wl=null)}).catch(()=>{});if(!on&&wl){wl.release();wl=null}}catch(e){}};
+let wl=null;const wake=on=>{try{if(on&&(P().wake||P().lock)&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>wl=null)}).catch(()=>{});if(!on&&wl){wl.release();wl=null}}catch(e){}};
 const chime=()=>{if(P().sound)tone(P().alarm);if(P().vib)navigator.vibrate?.([300,120,300,120,300])};
 
 /* ---------- timer ---------- */
@@ -778,7 +792,72 @@ const cl=x=>Math.max(0,Math.min(1,x));
 const GR=()=>window.GROWERS[S.plant]||window.GROWERS.tomate;
 const scene=(g,p,wilt)=>`<defs><clipPath id="cp"><circle cx="100" cy="100" r="84"/></clipPath><filter id="wl"><feColorMatrix type="saturate" values=".12"/></filter></defs><g clip-path="url(#cp)"><circle cx="100" cy="100" r="84" fill="rgba(255,255,255,.16)"/><circle cx="148" cy="52" r="${9+p*5}" fill="#ffe27a" opacity="${.3+p*.6}"/>`+
  (wilt?`<g filter="url(#wl)" opacity=".75" transform="rotate(4 100 158)">${g.d(p)}</g><g fill="#8a94a6"><ellipse cx="86" cy="46" rx="22" ry="11"/><ellipse cx="108" cy="42" rx="18" ry="12"/></g><path d="M80 60l-3 8M92 62l-3 8M104 60l-3 8M116 58l-3 8" stroke="#8fb0ff" stroke-width="2"/>`:g.d(p))+'</g>';
-const drawPlant=(p,wilt)=>{$('pl').innerHTML=scene(GR(),p,wilt)};
+/* ---------- cena viva do relógio: cresce suave, vento, luz, partículas ---------- */
+const FLEX={tomate:1,girassol:1.1,rosa:.9,cerejeira:.55,macieira:.5,cacto:.15,bonsai:.3,cogumelos:.2,jardim:1};
+const NIGHTG={constelacao:1};
+const NS='http://www.w3.org/2000/svg';
+const LV={on:false,dp:-1,lastP:-1,lastDraw:0,k:'',wilt:false,parts:[],bounce:0,bAt:0,mile:0,el:{},born:0,flash:0};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const lvWind=s=>.5*Math.sin(s*.7)+.28*Math.sin(s*1.9+1.3)+.12*Math.sin(s*4.3+.4)+Math.pow(Math.max(0,Math.sin(s*.23)),6)*.9;
+const lvBuild=()=>{const el=$('pl');const night=(()=>{const h=new Date().getHours();return h>=19||h<6})();LV.night=night;
+ el.innerHTML=`<defs><clipPath id="cp"><circle cx="100" cy="100" r="84"/></clipPath><filter id="wl"><feColorMatrix type="saturate" values=".12"/></filter>
+ <radialGradient id="lsg"><stop offset="0" stop-color="${night?'#f4efd6':'#fff6c8'}" stop-opacity=".9"/><stop offset=".35" stop-color="${night?'#f4efd6':'#ffe27a'}" stop-opacity=".45"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lmg"><stop offset="0" stop-color="#fff8c0"/><stop offset=".4" stop-color="#fff8c0" stop-opacity=".5"/><stop offset="1" stop-color="#fff8c0" stop-opacity="0"/></radialGradient></defs>
+ <g clip-path="url(#cp)"><circle cx="100" cy="100" r="84" fill="rgba(255,255,255,.16)"/>
+ <g id="lsky">${night?Array.from({length:14},(_,i)=>`<circle class="lst" cx="${30+((i*53)%140)}" cy="${24+((i*37)%60)}" r="${.6+(i%3)*.3}" fill="#fff"/>`).join(''):''}
+  <g id="lsun"><circle r="30" fill="url(#lsg)"/><g id="lray" opacity="${night?0:.5}">${Array.from({length:10},(_,i)=>`<path d="M0 -15L2.4 -30L-2.4 -30Z" fill="#fff6c8" transform="rotate(${i*36})"/>`).join('')}</g><circle id="lsc" r="10" fill="${night?'#f4efd6':'#ffe27a'}"/>${night?'<circle cx="4" cy="-3" r="9" fill="rgba(0,0,0,.0)"/><circle cx="-3" cy="2" r="1.6" fill="rgba(0,0,0,.12)"/><circle cx="3" cy="-3" r="1.1" fill="rgba(0,0,0,.12)"/>':''}</g>
+  <g id="lcl" fill="#fff" opacity="${night?.25:.6}">${[0,1,2].map(i=>`<g><ellipse cx="0" cy="0" rx="${12+i*3}" ry="${5+i}"/><ellipse cx="${8+i*2}" cy="-3" rx="${9+i*2}" ry="${6+i}"/><ellipse cx="${-9-i}" cy="1" rx="${7+i}" ry="${4+i}"/></g>`).join('')}</g>
+  <path id="lbird" d="" stroke="rgba(40,40,60,.55)" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+ <g id="lwind"><g id="lpg"></g></g><g id="lfx"></g><circle id="lflash" cx="100" cy="100" r="84" fill="#fff" opacity="0" pointer-events="none"/></g>`;
+ LV.el={sun:el.querySelector('#lsun'),ray:el.querySelector('#lray'),sc:el.querySelector('#lsc'),cl:[...el.querySelectorAll('#lcl>g')],bird:el.querySelector('#lbird'),wind:el.querySelector('#lwind'),pg:el.querySelector('#lpg'),fx:el.querySelector('#lfx'),flash:el.querySelector('#lflash'),st:[...el.querySelectorAll('.lst')]};
+ LV.parts.forEach(q=>q.n.remove());LV.parts=[];LV.k='';LV.lastP=-1;LV.on=true};
+/* partículas: pólen/vaga-lume subindo, brilhos de conquista, gotas de chuva, folhas */
+const lvPart=(type,x,y,o={})=>{if(LV.parts.length>60)return;let n;
+ if(type==='spark'){n=document.createElementNS(NS,'path');n.setAttribute('d','M0 -5l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z');n.setAttribute('fill',o.c||'#fff6b0')}
+ else if(type==='rain'){n=document.createElementNS(NS,'path');n.setAttribute('d','M0 0l-1.5 6');n.setAttribute('stroke','#8fb0ff');n.setAttribute('stroke-width','1.6');n.setAttribute('stroke-linecap','round')}
+ else if(type==='leaf'){n=document.createElementNS(NS,'path');n.setAttribute('d','M0 0q3-4 7 0q-4 4-7 0z');n.setAttribute('fill',o.c||'#6bbf4f')}
+ else if(type==='ring'){n=document.createElementNS(NS,'circle');n.setAttribute('r','4');n.setAttribute('fill','none');n.setAttribute('stroke',o.c||'#fff');n.setAttribute('stroke-width','2')}
+ else{n=document.createElementNS(NS,'circle');n.setAttribute('r',(o.r||1.4).toFixed(2));n.setAttribute('fill',o.c||(LV.night||NIGHTG[S.plant]?'#fff3a0':'#fffbe0'))}
+ LV.el.fx.appendChild(n);LV.parts.push(Object.assign({type,n,x,y,vx:0,vy:0,age:0,life:2,ph:Math.random()*6,rot:Math.random()*360},o))};
+const lvBurst=(big)=>{const n=big?26:10;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=(big?40:22)*(.4+Math.random());lvPart('spark',100+Math.cos(a)*6,big?95:105+Math.sin(a)*6,{vx:Math.cos(a)*s,vy:Math.sin(a)*s-10,life:big?1.6:1.1,c:i%3?'#fff6b0':'#ffffff',sz:.5+Math.random()*.8})}
+ lvPart('ring',100,big?100:112,{life:big?1.2:.9,c:'#fff'});if(big)lvPart('ring',100,100,{life:1.6,c:'#ffe27a',delay:.2});LV.bounce=big?.06:.035;LV.bAt=performance.now();if(big)LV.flash=.55};
+const lvTarget=()=>{const t=T();return wilted?wilted:t.phase==='foco'?cl(1-remaining()/t.total):1};
+const lvFrame=now=>{requestAnimationFrame(lvFrame);if(!S||!S.timer||!window.GROWERS)return;const el=$('pl');if(!el||document.hidden||!el.getClientRects().length)return;
+ if(!LV.on||!el.querySelector('#lpg'))lvBuild();
+ const dt=Math.min(.05,(now-(LV.last||now))/1000);LV.last=now;const s=now/1000,rm=RM.matches,g=GR(),t=T(),run=t.running&&t.phase==='foco'&&!wilted;
+ /* progresso suave: sobe deslizando, volta na hora se reiniciou */
+ const tp=lvTarget();if(LV.dp<0||tp<LV.dp-.02||rm)LV.dp=tp;else LV.dp+=(tp-LV.dp)*(1-Math.exp(-dt*2.2));if(Math.abs(tp-LV.dp)<.0004)LV.dp=tp;const p=LV.dp;
+ /* marcos: a cada 1/8 um brilho; no fim, explosão */
+ const m=Math.floor(p*8+1e-6);if(!wilted&&LV.k===S.plant){if(p>=.999&&LV.mile<8&&LV.lastP>=0&&LV.lastP<.999)lvBurst(true);else if(m>LV.mile&&m<8&&run)lvBurst(false)}LV.mile=wilted?0:m;
+ const w=rm?0:lvWind(s),live=!!g.live;
+ if(LV.k!==S.plant||LV.wilt!==!!wilted||(live&&now-LV.lastDraw>33)||Math.abs(p-LV.lastP)>.0006&&now-LV.lastDraw>80||(p!==LV.lastP&&now-LV.lastDraw>400)){
+  const svg=live?g.live(p,rm?0:s,run):g.d(p);
+  LV.el.pg.innerHTML=wilted?`<g filter="url(#wl)" opacity=".75" transform="rotate(4 100 158)">${svg}</g><g fill="#8a94a6" id="lrc"><ellipse cx="86" cy="46" rx="22" ry="11"/><ellipse cx="108" cy="42" rx="18" ry="12"/><ellipse cx="70" cy="50" rx="12" ry="8"/></g>`:svg;
+  LV.k=S.plant;LV.wilt=!!wilted;LV.lastP=p;LV.lastDraw=now;LV.sw=[...LV.el.pg.querySelectorAll('.sway')]}
+ /* sol/lua: cresce e brilha com o progresso, raios girando devagar */
+ const sr=9+p*5;LV.el.sun.setAttribute('transform',`translate(148 52) scale(${(1+.05*Math.sin(s*1.3)).toFixed(3)})`);LV.el.sun.setAttribute('opacity',(.35+p*.6).toFixed(2));LV.el.sc.setAttribute('r',sr.toFixed(2));LV.el.ray.setAttribute('transform',`rotate(${(s*8%360).toFixed(1)}) scale(${(.8+p*.35+.06*Math.sin(s*2)).toFixed(3)})`);
+ LV.el.st.forEach((c,i)=>c.setAttribute('opacity',(.3+.7*Math.abs(Math.sin(s*.9+i*1.7))).toFixed(2)));
+ LV.el.cl.forEach((c,i)=>{const sp=3+i*1.6,x=((s*sp*(1+w*.25)+i*90)%270)-35;c.setAttribute('transform',`translate(${x.toFixed(1)} ${22+i*14+Math.sin(s*.3+i)*2})`)});
+ /* passarinho cruzando de vez em quando */
+ const bc=(s%19)/19;if(!LV.night&&bc<.32&&!NIGHTG[S.plant]){const k=bc/.32,x=-10+k*230,y=70-Math.sin(k*3.14)*18+Math.sin(s*3)*2,f=Math.sin(s*14)*3.2;LV.el.bird.setAttribute('d',`M${x-5} ${y-f}Q${x-2.5} ${y-1} ${x} ${y}Q${x+2.5} ${y-1} ${x+5} ${y-f}`)}else LV.el.bird.setAttribute('d','');
+ /* vento + respiração + quique dos marcos */
+ const fx=FLEX[S.plant]||0,ba=(now-LV.bAt)/1000,bo=LV.bounce*Math.exp(-ba*4.5)*Math.sin(ba*17),br=run?.008*Math.sin(s*1.6):0;
+ const sk=wilted?0:-(w*2.6*fx+Math.sin(s*2.1)*.35*fx);
+ if(LV.sw&&LV.sw.length){LV.sw.forEach(n=>{n.style.animation='none';n.style.transformOrigin='0 0';n.setAttribute('transform',`translate(100 127) skewX(${sk.toFixed(2)}) scale(${(1-bo*.5).toFixed(4)} ${(1+bo+br).toFixed(4)}) translate(-100 -127)`)});LV.el.wind.setAttribute('transform','')}
+ else LV.el.wind.setAttribute('transform',`translate(100 158) skewX(${sk.toFixed(2)}) scale(${(1-bo*.5).toFixed(4)} ${(1+bo+br*(fx?1:.3)).toFixed(4)}) translate(-100 -158)`);
+ if(LV.flash>.01){LV.flash*=Math.pow(.05,dt);LV.el.flash.setAttribute('opacity',LV.flash.toFixed(3))}else if(LV.flash){LV.flash=0;LV.el.flash.setAttribute('opacity','0')}
+ /* emissão */
+ if(!rm){if(wilted){if(Math.random()<dt*28)lvPart('rain',62+Math.random()*64,56,{vy:130,vx:-15,life:1})}
+  else{const rate=run?2.2+p*2.5:.6;if(Math.random()<dt*rate)lvPart('mote',60+Math.random()*80,150-Math.random()*20,{vy:-(8+Math.random()*10),life:3+Math.random()*2,r:.8+Math.random()*1.2});
+   if(fx>=.5&&p>.4&&w>.75&&Math.random()<dt*.8)lvPart('leaf',90+Math.random()*30,80+Math.random()*30,{vx:20,vy:6,life:3.5,c:S.plant==='cerejeira'?'#ffb3cf':S.plant==='macieira'?'#6bbf4f':'#7fcf5a'})}}
+ for(let i=LV.parts.length-1;i>=0;i--){const q=LV.parts[i];if(q.delay>0){q.delay-=dt;q.n.setAttribute('opacity','0');continue}q.age+=dt;const k=q.age/q.life;if(k>=1){q.n.remove();LV.parts.splice(i,1);continue}
+  if(q.type==='spark'){q.vx*=Math.pow(.15,dt);q.vy=q.vy*Math.pow(.15,dt)+14*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.n.setAttribute('transform',`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${(q.rot+q.age*120).toFixed(0)}) scale(${((q.sz||1)*Math.sin(Math.min(1,k*1.3)*3.14)).toFixed(3)})`);q.n.setAttribute('opacity',(1-k*k).toFixed(2))}
+  else if(q.type==='ring'){q.n.setAttribute('cx',q.x);q.n.setAttribute('cy',q.y);q.n.setAttribute('r',(4+60*(1-Math.pow(1-k,3))).toFixed(1));q.n.setAttribute('opacity',(.7*(1-k)).toFixed(2));q.n.setAttribute('stroke-width',(2.5*(1-k)+.3).toFixed(2))}
+  else if(q.type==='rain'){q.x+=q.vx*dt;q.y+=q.vy*dt;q.n.setAttribute('transform',`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);q.n.setAttribute('opacity',q.y>150?0:.8)}
+  else if(q.type==='leaf'){q.vx+=(w*30-q.vx)*dt;q.vy=10+Math.sin(q.age*3+q.ph)*14;q.x+=q.vx*dt;q.y+=q.vy*dt;q.rot+=dt*(90+Math.sin(q.age*2)*120);q.n.setAttribute('transform',`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${q.rot.toFixed(0)})`);q.n.setAttribute('opacity',(Math.min(1,(1-k)*3)).toFixed(2));if(q.y>156)q.age=q.life}
+  else{q.x+=(Math.sin(q.age*1.7+q.ph)*6+w*7)*dt;q.y+=q.vy*dt;q.n.setAttribute('cx',q.x.toFixed(1));q.n.setAttribute('cy',q.y.toFixed(1));const tw=LV.night||NIGHTG[S.plant]?.5+.5*Math.sin(q.age*5+q.ph):1;q.n.setAttribute('opacity',(Math.sin(k*3.14)*.85*tw).toFixed(2))}}};
+requestAnimationFrame(lvFrame);
+const drawPlant=()=>{};
 const icon=k=>`<svg viewBox="16 16 168 168" aria-hidden="true">${scene(window.GROWERS[k],1,false).replace('id="cp"','id="cp'+k+'"').replace('url(#cp)','url(#cp'+k+')')}</svg>`;
 const PH={0:['Aperte Começar e veja ganhar forma.'],1:['Começou! Só os próximos 5 minutos importam.','Celular longe, foco perto.'],2:['Já está tomando forma. Você está no ritmo.','Cada minuto aqui é uma peça no lugar.'],3:['Metade do caminho. Está crescendo com você.','Não para agora, está ficando bonito.'],4:['Quase pronto! Segura mais um pouco.','Falta pouco para concluir.'],5:['Reta final. Termina com tudo!','Últimos detalhes. Você consegue!']};
 const msgFor=(t,p)=>{if(t.phase!=='foco')return 'Descanso. Levanta, bebe água, respira.';
@@ -797,15 +876,15 @@ const drawTimer=()=>{const t=T(),r=remaining();$('clk').textContent=fmt(r);$('ar
  document.title=t.running?fmt(r)+' · Foco':'Foco'};
 /* conta o tempo real de foco (inclusive quando termina antes) */
 const credit=ms=>{const t=T(),min=Math.max(1,Math.round(ms/M)),plan=Math.round(t.total/M),task=S.tasks.find(x=>x.id===t.taskId);
- const s={at:Date.now(),min,taskId:t.taskId||null,title:task?task.t:'Sem tarefa'};if(min<plan)s.plan=plan;S.sessions.push(s);
+ const s={at:Date.now(),min,taskId:t.taskId||null,title:task?task.t:'Sem tarefa'};if(min<plan)s.plan=plan;if(T().outs){s.outs=T().outs;T().outs=0}S.sessions.push(s);
  if(task)task.pomos=(task.pomos||0)+1;const earn=Math.floor(min/3);S.gameMs+=earn*M;S.coins+=min;S.combo=(S.combo||0)+1;return{task,min,earn,plan}};
 const elapsed=()=>T().phase==='foco'?Math.max(0,T().total-remaining()):0;
 const CY=()=>Math.max(1,Math.round(S.cfg.c||4));
 const cycDone=t=>{t.owed=false;if(t.cycle%CY()===0)setTimeout(()=>toast('Você completou os '+CY()+' ciclos! Mandou bem.'),1200)};
-const toPause=()=>{const t=T();t.running=false;wake(false);t.cycle++;cycDone(t);setPhase('curta');return 'curta'};
+const toPause=()=>{const t=T();t.running=false;wake(false);lockOff();t.cycle++;cycDone(t);setPhase('curta');return 'curta'};
 const earlyDone=()=>{const t=T(),el=elapsed();if(el<30e3||!t.taskId)return false;t.running=false;const{task,min,earn,plan}=credit(el);
  if(task&&!task.done){task.done=true;task.doneAt=Date.now();doneHook(task)}filt='d';const next=toPause();chime();endScreen(task,min,earn,next,plan);renderAll();return true};
-const finish=()=>{const t=T();t.running=false;wake(false);chime();const wasF=t.phase==='foco';notify(wasF?'Foco concluído!':'Pausa acabou',wasF?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.');
+const finish=()=>{const t=T();t.running=false;wake(false);lockOff();chime();const wasF=t.phase==='foco';notify(wasF?'Foco concluído!':'Pausa acabou',wasF?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.');
  if(t.phase==='foco'){const{task,min,earn}=credit(t.total);
   let next=null;t.cycle++;cycDone(t);next='curta';
   if(next)setPhase(next);else{t.rem=t.total;save();drawTimer()}
@@ -826,9 +905,21 @@ const endScreen=(task,min,earn,next,early)=>{const ov=$('endov');
  if($('e-yes'))$('e-yes').onclick=()=>{task.done=true;task.doneAt=Date.now();doneHook(task);if(T().taskId===task.id)T().taskId='';filt='d';save();after('Tarefa concluída e movida para Feitas!')};
  if($('e-no'))$('e-no').onclick=()=>after('Tudo bem. A tarefa continua vinculada para o próximo bloco.');
  if($('e-ok'))$('e-ok').onclick=()=>after(early?'Tarefa concluída e movida para Feitas!':'')};
-const start=()=>{const t=T();if(t.rem<=0)t.rem=t.total;t.endAt=Date.now()+t.rem;t.running=true;wake(true);save();drawTimer()};
-const pause=()=>{const t=T();t.rem=t.endAt-Date.now();t.running=false;wake(false);save();drawTimer()};
-setInterval(()=>{if(T().running){if(remaining()<=0)finish();else drawTimer()}},250);
+const start=()=>{const t=T();if(t.rem<=0)t.rem=t.total;t.endAt=Date.now()+t.rem;t.running=true;wake(true);save();drawTimer();lockOn()};
+const pause=()=>{const t=T();t.rem=t.endAt-Date.now();t.running=false;wake(false);save();drawTimer();lockOff()};
+/* ---------- modo trava: durante o foco fica em tela cheia, tela ligada, e cada saída do app custa 2 min de lazer ---------- */
+const LKPEN=2;let lkFs=false,lkAway=0;
+const fsApi=()=>{const d=document.documentElement;return d.requestFullscreen||d.webkitRequestFullscreen};
+const locking=()=>!!(P()&&P().lock&&T().running&&T().phase==='foco');
+const lockUI=()=>{const b=$('lkb');if(b){const sh=locking()&&!fsReal()&&!!fsApi()&&!document.querySelector('.mask.on,.endov.on');if(b.hidden===sh)b.hidden=!sh}};
+const lockOn=()=>{if(!locking())return;const rq=fsApi();if(rq&&!fsReal()){try{const r=rq.call(document.documentElement,{navigationUI:'hide'});lkFs=true;if(r&&r.catch)r.catch(()=>{lkFs=false})}catch(e){lkFs=false}}lockUI()};
+const lockOff=()=>{if(lkFs&&fsReal()&&!fsEl){const x=document.exitFullscreen||document.webkitExitFullscreen;try{const r=x.call(document);if(r&&r.catch)r.catch(()=>{})}catch(e){}}lkFs=false;lockUI()};
+document.addEventListener('visibilitychange',()=>{if(!locking()){lkAway=0;return}if(document.hidden){lkAway=Date.now();return}if(!lkAway)return;const away=Date.now()-lkAway;lkAway=0;if(away<3000)return;
+ const t=T();t.outs=(t.outs||0)+1;const pen=S.admin?0:Math.min(S.gameMs,LKPEN*M);S.gameMs-=pen;save();renderGames();const sec=Math.round(away/1000),ft=sec<60?sec+' s':Math.round(sec/60)+' min';
+ modal(`<h3>Você saiu do app</h3><p>Ficou ${ft} fora durante o foco. Essa foi a saída nº ${t.outs} nesta sessão${pen?` e custou ${Math.round(pen/M)} min do seu tempo de lazer`:''}.</p><p class="meta">O relógio continuou contando. Para o celular nem deixar sair, fixe a tela: veja o passo a passo em Ajustes, no Modo trava.</p><div class="row"><button id="mc" class="pri">Voltar a focar</button></div>`);$('mc').onclick=()=>{close();lockOn()}});
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fsReal())lkFs=false;lockUI()}));
+$('lkb').onclick=lockOn;
+setInterval(()=>{if(T().running){if(remaining()<=0)finish();else drawTimer()}lockUI()},250);
 
 /* ---------- render ---------- */
 const todaySess=()=>S.sessions.filter(s=>{const d=new Date(s.at);return today()===d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')});
@@ -941,7 +1032,18 @@ const GNAMES={farm:'Fazenda',lake:'Lago noturno',quiz:'Mente Afiada'},GMOD={farm
 const setLeft=()=>{const t=leftTxt(),low=!S.admin&&S.gameMs<2*M;['fl','ll','ql'].forEach(i=>{$(i).textContent=t;$(i).classList.toggle('low',low)})};
 const openGame=k=>{if(S.gameMs<=0&&!S.admin){$('lock').classList.add('on');return}playing=k;lastTick=Date.now();$('hub').hidden=true;$('farm').hidden=k!=='farm';$('lake').hidden=k!=='lake';$('quiz').hidden=k!=='quiz';$('ttl').textContent=GNAMES[k];
  setLeft();API.coins();GMOD[k]().open(API)};
-const closeGame=()=>{if(!playing)return;window.FarmGame.close();window.FishGame.close();window.QuizGame.close();playing=null;close();$('hub').hidden=false;$('farm').hidden=true;$('lake').hidden=true;$('quiz').hidden=true;$('ttl').textContent='Jogos';save();renderGames()};
+/* tela cheia dos jogos: usa a Fullscreen API e, se o navegador não deixar, cobre o app inteiro com o jogo */
+let fsEl=null,fsHist=false;
+const fsReal=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsSync=()=>{document.querySelectorAll('.fsb').forEach(b=>b.setAttribute('aria-label',fsEl?'Sair da tela cheia':'Tela cheia'));document.body.classList.toggle('ingfs',!!fsEl);setTimeout(()=>window.dispatchEvent(new Event('resize')),80)};
+const enterFs=()=>{if(!playing||fsEl)return;fsEl=$(playing);fsEl.classList.add('gfs');fsEl.scrollTop=0;const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;let p=null;try{p=rq&&rq.call(d,{navigationUI:'hide'})}catch(e){}
+ const fb=()=>{if(fsEl&&!fsReal()&&!fsHist){history.pushState({gfs:1},'',location.href);fsHist=true}};if(p&&p.then)p.catch(fb);else if(!rq)fb();fsSync()};
+const exitFs=(fromPop)=>{if(!fsEl)return;fsEl.classList.remove('gfs');fsEl=null;if(fsReal()){const x=document.exitFullscreen||document.webkitExitFullscreen;try{const r=x.call(document);if(r&&r.catch)r.catch(()=>{})}catch(e){}}if(fsHist){fsHist=false;if(!fromPop)history.back()}fsSync()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-fs]'))fsEl?exitFs():enterFs()});
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fsReal()&&fsEl&&!fsHist)exitFs()}));
+addEventListener('popstate',()=>{if(fsHist){fsHist=false;exitFs(true)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fsEl&&!fsReal())exitFs()});
+const closeGame=()=>{if(!playing)return;exitFs();window.FarmGame.close();window.FishGame.close();window.QuizGame.close();playing=null;close();$('hub').hidden=false;$('farm').hidden=true;$('lake').hidden=true;$('quiz').hidden=true;$('ttl').textContent='Jogos';save();renderGames()};
 const renderGames=()=>{$("wallm").textContent=S.admin?'Sem limite':Math.floor(S.gameMs/M)+' min '+String(Math.floor(S.gameMs%M/1000)).padStart(2,'0')+'s';$('gm').textContent=gmTxt();document.body.classList.toggle('adm',!!S.admin)};
 setInterval(()=>{if(!playing)return;const n=Date.now();if(document.hidden){lastTick=n;return}if(!S.admin)S.gameMs=Math.max(0,S.gameMs-(n-lastTick));lastTick=n;setLeft();$('gm').textContent=gmTxt();
  if(S.gameMs<=0&&!S.admin){closeGame();$('lock').classList.add('on')}save()},1000);
@@ -964,7 +1066,10 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  <label class="srow"><span>Vibrar<small>No fim de cada fase (Android)</small></span><input type="checkbox" class="sw2" id="p-vib" ${p.vib?'checked':''}></label>
  <label class="srow"><span>Notificações<small>${perm==='granted'?'Permitidas neste aparelho':perm==='denied'?'Bloqueadas: libere nas configurações do navegador':'Avisa quando o foco acabar, mesmo com o app em segundo plano'}</small></span><input type="checkbox" class="sw2" id="p-notif" ${p.notif&&perm==='granted'?'checked':''}></label>
  <label class="srow"><span>Tela sempre ligada no foco<small>Evita a tela apagar durante a sessão</small></span><input type="checkbox" class="sw2" id="p-wake" ${p.wake?'checked':''}></label>
+ <label class="srow"><span>Modo trava<small>Enquanto o foco roda: tela cheia, tela sempre ligada e cada saída do app tira ${LKPEN} min do seu lazer</small></span><input type="checkbox" class="sw2" id="p-lock" ${p.lock?'checked':''}></label>
  </div>
+ <h4>Travar o celular de verdade</h4>
+ <div class="inst lkg"><p class="meta" style="margin:0 0 6px">Um app no navegador não consegue impedir sozinho que você abra outros apps. Use junto com o Modo trava o recurso do próprio celular:</p>${(()=>{const an='<b>Android: Fixar app</b><ol><li>Configurações › Segurança (ou pesquise "fixar" na busca das Configurações) › Fixar app / Fixação de tela: ligue.</li><li>Abra o Foco e comece o foco.</li><li>Abra os apps recentes, toque no ícone do Foco no topo do cartão e escolha "Fixar".</li><li>Para soltar: segure Voltar + Recentes juntos (ou deslize para cima e segure).</li></ol>',io='<b>iPhone: Acesso Guiado</b><ol><li>Ajustes › Acessibilidade › Acesso Guiado: ligue e crie um código.</li><li>Abra o Foco e comece o foco.</li><li>Clique 3 vezes no botão lateral e toque em Iniciar.</li><li>Para sair: clique 3 vezes de novo e digite o código.</li></ol>';return isIOS?io+an:an+io})()}</div>
  <h4>Modo admin</h4>
  <div class="inst" id="admw">${S.admin?'<b>Ativo:</b> jogos sem limite de tempo. <button class="chip" id="admx">Sair do modo admin</button>':'<div style="display:flex;gap:8px"><input id="admp" type="password" inputmode="numeric" autocomplete="off" placeholder="Senha" aria-label="Senha do modo admin" style="flex:1;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="chip" id="admg">Ativar</button></div>'}</div>
  ${S.admin?'<h4>Usuários</h4><div class="inst">Veja quem está usando o app. Só aparece no modo admin. <button class="chip" id="p-users">Ver usuários</button></div>':''}
@@ -978,7 +1083,7 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  <div class="row"><button id="mc" class="pri">Pronto</button></div>`);
  const sv=()=>{save()};
  $('p-sound').onchange=e=>{p.sound=e.target.checked;sv()};$('p-alarm').onchange=e=>{p.alarm=e.target.value;sv();tone(p.alarm)};$('p-test').onclick=()=>tone(p.alarm);
- $('p-vol').onchange=e=>{p.vol=+e.target.value;sv();tone(p.alarm)};$('p-vib').onchange=e=>{p.vib=e.target.checked;sv();if(p.vib)navigator.vibrate?.(150)};$('p-wake').onchange=e=>{p.wake=e.target.checked;sv();if(!p.wake)wake(false)};
+ $('p-vol').onchange=e=>{p.vol=+e.target.value;sv();tone(p.alarm)};$('p-vib').onchange=e=>{p.vib=e.target.checked;sv();if(p.vib)navigator.vibrate?.(150)};$('p-wake').onchange=e=>{p.wake=e.target.checked;sv();if(!p.wake&&!p.lock)wake(false)};$('p-lock').onchange=e=>{p.lock=e.target.checked;sv();if(p.lock){if(T().running){wake(true);lockOn()}toast(T().running?'Modo trava ligado.':'Modo trava ligado: vale quando você começar o foco.')}else{lockOff();if(!p.wake)wake(false);toast('Modo trava desligado.')}};
  $('p-notif').onchange=async e=>{if(!e.target.checked){p.notif=false;return sv()}
   if(!('Notification' in window)){e.target.checked=false;return toast('Este navegador não tem notificações. No iPhone, instale o app primeiro.')}
   let r=Notification.permission;try{if(r==='default')r=await Notification.requestPermission()}catch(x){r='denied'}

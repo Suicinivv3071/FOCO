@@ -152,5 +152,52 @@ G.cafe={n:'Café passando',d:p=>{let g='<rect x="0" y="156" width="200" height="
 G.jardim={n:'Jardim de flores',d:p=>{let g=grass;const cols=['#e8432e','#ffd23f','#ff6fa8','#7b5cc9','#ef7426','#fff','#2f63c9','#d9407a','#f6c21b','#ff8fab'];
  for(let i=0;i<10;i++){const th=i*.09,k=c((p-th)/.14);if(k<=0)continue;const x=44+i*12.5,h=(18+(i*13)%22)*k,y=156-h;g+=`<path d="M${x} 156V${y}" stroke="#3f9a4a" stroke-width="2.5"/>`;if(k>.6){const s=(k-.6)/.4*5;for(let a=0;a<5;a++)g+=`<circle cx="${x+Math.cos(a*1.257)*s}" cy="${y+Math.sin(a*1.257)*s}" r="${s*.7}" fill="${cols[i]}"/>`;g+=`<circle cx="${x}" cy="${y}" r="${s*.5}" fill="#ffd23f"/>`}}
  return g+end(p,'<path d="M70 70q-6-8 0-10q6 2 0 10zM70 70q6-8 10-2q-4 6-10 2z" fill="#f39a2b"/>'+sparkle([[60,60],[150,50]]))}};
+/* Estúdio: rapaz no PC fazendo música de fone, amigo do lado na guitarra. Animado no tempo (t em segundos). */
+const studio=(p,t=0,run=false)=>{const B=1.5,bt=t*B,beat=bt%1,kick=Math.pow(1-beat,3),bob=Math.pow(Math.abs(Math.sin(Math.PI*bt)),.7),hue=(t*12)%360,mv=run||t===0?1:.35;
+ const lanes=['#ff6fa8','#ffd23f','#7cf0a8','#4fa3ff','#b57cff','#ff8a4f'],nL=1+Math.floor(c(p/.86)*5.999),ph=72+((t*.22)%1)*62;
+ let g=`<rect x="0" y="0" width="200" height="200" fill="#241d46"/><rect x="0" y="150" width="200" height="60" fill="#33285e"/><ellipse cx="104" cy="166" rx="70" ry="9" fill="#46377a"/>`;
+ g+=`<rect x="30" y="44" width="16" height="34" rx="2" fill="#352c66"/><rect x="154" y="44" width="16" height="34" rx="2" fill="#352c66"/>`+[0,1,2].map(i=>`<path d="M30 ${52+i*9}h16M154 ${52+i*9}h16" stroke="#2a2254" stroke-width="2"/>`).join('');
+ /* fita de LED mudando de cor */
+ g+=`<path d="M24 57H176" stroke="hsl(${hue} 90% 65%)" stroke-width="6" opacity=".22"/><path d="M24 57H176" stroke="hsl(${hue} 95% 72%)" stroke-width="1.6"/>`;
+ /* disco de ouro quando termina */
+ if(p>=.999){const sh=.5+.5*Math.sin(t*2);g+=`<g transform="translate(100 38)"><rect x="-11" y="-11" width="22" height="22" rx="2" fill="#5a3d2b"/><circle r="8" fill="#f2c230"/><circle r="8" fill="none" stroke="#fff6b0" stroke-width="1" opacity="${sh.toFixed(2)}"/><circle r="2" fill="#5a3d2b"/></g>`}
+ /* monitor com as trilhas */
+ g+=`<rect x="58" y="62" width="84" height="50" rx="3" fill="#0b0b14"/><rect x="61" y="65" width="78" height="44" fill="#121633"/><rect x="96" y="112" width="8" height="8" fill="#0b0b14"/><rect x="86" y="118" width="28" height="3" rx="1" fill="#0b0b14"/>`;
+ g+=`<rect x="61" y="65" width="78" height="44" fill="hsl(${hue} 80% 60%)" opacity=".05"/>`;
+ for(let i=0;i<6;i++){const y=67+i*6.6,on=i<nL;g+=`<rect x="62" y="${y}" width="8" height="5.4" rx="1" fill="${on?lanes[i]:'#2a2f57'}" opacity="${on?.9:.5}"/>`;
+  if(on){const k=i===nL-1?c((p*6.999-i)/1):1,len=Math.max(2,62*k);g+=`<rect x="72" y="${y}" width="${len.toFixed(1)}" height="5.4" rx="1" fill="${lanes[i]}" opacity=".35"/>`;
+   for(let x=73;x<72+len-1;x+=2.2){const hh=(.6+Math.abs(Math.sin(x*1.7+i*2.3))*2.2)*(Math.abs(x-ph)<4?1.4:1);g+=`<path d="M${x.toFixed(1)} ${(y+2.7-hh/2).toFixed(1)}v${hh.toFixed(1)}" stroke="${lanes[i]}" stroke-width="1"/>`}}}
+ g+=`<path d="M${ph.toFixed(1)} 66v42" stroke="#fff" stroke-width="1" opacity=".9"/><path d="M${(ph-2).toFixed(1)} 65h4l-2 2.5z" fill="#fff"/>`;
+ /* caixas de som pulsando na batida */
+ [[38,'L'],[162,'R']].forEach(([x])=>{const s=1+kick*.12*mv;g+=`<rect x="${x-9}" y="92" width="18" height="27" rx="2" fill="#15132a"/><circle cx="${x}" cy="98" r="2.6" fill="#33305a"/><g transform="translate(${x} 110) scale(${s.toFixed(3)})"><circle r="6.2" fill="#33305a"/><circle r="3" fill="#0b0b14"/></g>`});
+ /* mesa e teclado (teclas acendendo) */
+ g+=`<rect x="22" y="119" width="156" height="6" rx="1.5" fill="#6b4628"/><rect x="30" y="125" width="5" height="32" fill="#4a2f1a"/><rect x="165" y="125" width="5" height="32" fill="#4a2f1a"/>`;
+ g+=`<rect x="66" y="114" width="48" height="6" rx="1" fill="#1a1a24"/>`;for(let i=0;i<12;i++){const lit=mv>.5&&((Math.floor(bt*2)*7+i*5)%12<2);g+=`<rect x="${67.5+i*3.8}" y="115.2" width="3" height="3.8" fill="${lit?'#7cf0ff':'#f4efe6'}"/>`}
+ /* produtor de costas, cadeira, fone, cabeça no ritmo */
+ const hb=bob*2.2*mv,ht=Math.sin(Math.PI*bt)*3*mv,hand=Math.sin(bt*Math.PI*2)*1.2*mv;
+ g+=`<path d="M60 158v6M84 158v6" stroke="#15132a" stroke-width="3"/><rect x="55" y="138" width="34" height="22" rx="6" fill="#5b2a86"/>`;
+ g+=`<path d="M64 134Q${(54-hand).toFixed(1)} 138 ${(60-hand*.5).toFixed(1)} 147M90 134Q${(100+hand).toFixed(1)} 138 ${(94+hand*.5).toFixed(1)} 147" stroke="#2a56b8" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ g+=`<path d="M60 158Q58 135 66 131Q77 127 88 131Q96 135 94 158Z" fill="#2f63c9"/><path d="M70 132Q77 137 84 132" stroke="#244fa8" stroke-width="2" fill="none"/>`;
+ g+=`<g transform="translate(77 ${(129+hb*.4).toFixed(2)}) rotate(${ht.toFixed(2)}) translate(0 ${(-hb).toFixed(2)})"><rect x="-3" y="-6" width="6" height="6" fill="#a8693f"/><circle cy="-13" r="10" fill="#2a1a10"/><path d="M-10 -14Q-10 -26 0 -26Q10 -26 10 -14" stroke="#111" stroke-width="2.6" fill="none"/><rect x="-13" y="-18" width="5" height="9" rx="2" fill="#e8432e"/><rect x="8" y="-18" width="5" height="9" rx="2" fill="#e8432e"/></g>`;
+ /* amigo com guitarra: entra na sessão depois de um tempinho */
+ const fe=c((p-.12)/.1),fo=fe<1?1-Math.pow(1-fe,3):1;
+ if(fo>0){const ox=(1-fo)*50,st=Math.sin(bt*Math.PI*4)*mv,nb=Math.pow(Math.abs(Math.sin(Math.PI*(bt+.25))),.7)*2*mv,tap=Math.max(0,Math.sin(bt*Math.PI*2))*mv,fing=Math.floor(bt/2)%3;
+  g+=`<g transform="translate(${ox.toFixed(1)} 0)" opacity="${fo.toFixed(2)}">`;
+  g+=`<path d="M140 146v12M152 146v12" stroke="#4a2f1a" stroke-width="2.4"/><rect x="134" y="143" width="22" height="4" rx="2" fill="#6b4628"/>`;
+  g+=`<path d="M140 142L126 143L${(125).toFixed(1)} 156" stroke="#2a2f57" stroke-width="5.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M${121} 157.5h8" stroke="#111" stroke-width="3.4" stroke-linecap="round" transform="rotate(${(-tap*10).toFixed(1)} 128 157)"/>`;
+  g+=`<path d="M136 144Q134 122 140 116Q148 112 153 118Q157 128 154 144Z" fill="#3f9a4a"/>`;
+  g+=`<g transform="translate(145 ${(111+nb*.3).toFixed(2)}) rotate(${(-6-nb*2).toFixed(2)})"><rect x="-2.5" y="-4" width="5" height="5" fill="#f1c7a3"/><circle cy="-11" r="8.5" fill="#f1c7a3"/><path d="M-8.5 -12Q-8 -21 1 -20.5Q8 -20 8.5 -13L4 -14Z" fill="#6b4226"/><path d="M-9 -15Q-4 -22 8 -17L-12 -15Z" fill="#e8432e"/><circle cx="-4" cy="-11" r="1.1" fill="#2a1a10"/><path d="M-6 -6.5q2 1.6 4 0" stroke="#a0522d" stroke-width="1" fill="none"/></g>`;
+  /* guitarra */
+  g+=`<g transform="rotate(-14 132 134)"><path d="M132 133L102 133" stroke="#5a3418" stroke-width="3.4"/><rect x="98" y="131" width="6" height="4.4" rx="1" fill="#3a2414"/>${[0,1,2].map(i=>`<path d="M${108+i*7} 131.3v3.4" stroke="#d8c8a0" stroke-width=".6"/>`).join('')}
+   <ellipse cx="138" cy="134" rx="9" ry="8" fill="#e8742e"/><ellipse cx="128" cy="134" rx="6.5" ry="6" fill="#e8742e"/><ellipse cx="133" cy="134" rx="9.5" ry="7" fill="#e8742e"/><circle cx="133" cy="134" r="2.6" fill="#3a2414"/><rect x="139" y="132" width="2" height="4" fill="#3a2414"/>
+   <path d="M141 133.2H102M141 134.8H102" stroke="#f4efe6" stroke-width=".4" opacity="${(.5+.5*Math.abs(st)).toFixed(2)}"/></g>`;
+  /* mão que palheta e mão no braço */
+  g+=`<path d="M151 120Q150 130 ${(137+st*1.5).toFixed(1)} ${(131+st*3).toFixed(1)}" stroke="#3f9a4a" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="${(137+st*1.5).toFixed(1)}" cy="${(131+st*3).toFixed(1)}" r="2.3" fill="#f1c7a3"/>`;
+  const fx=110+fing*5,fy=127+fing*.2;g+=`<path d="M139 119Q124 120 ${fx} ${fy}" stroke="#3f9a4a" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="${fx}" cy="${fy}" r="2.3" fill="#f1c7a3"/></g>`}
+ /* notas musicais flutuando */
+ const nN=Math.round(2+p*6)*(mv>.5?1:.5);for(let i=0;i<nN;i++){const per=3.2+(i%3)*.6,a=((t/per)+i*.173)%1,src=i%3===2&&fo>.5?[132,124]:i%2?[38,90]:[162,90],x=src[0]+Math.sin(a*6+i)*6+(src[0]<100?a*10:-a*10),y=src[1]-a*52,o=Math.sin(a*Math.PI)*.9,col=lanes[i%6],sc=.8+a*.5,r=Math.sin(a*5+i)*15;
+  g+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${sc.toFixed(2)})" opacity="${o.toFixed(2)}" fill="${col}" stroke="${col}">${i%2?'<ellipse cx="-1" cy="0" rx="2.4" ry="1.8" transform="rotate(-20)"/><path d="M1.2 -.6V-9q3 1 4 4" fill="none" stroke-width="1.2"/>':'<ellipse cx="-1" cy="0" rx="2.2" ry="1.6" transform="rotate(-20)"/><ellipse cx="6" cy="-2" rx="2.2" ry="1.6" transform="rotate(-20)"/><path d="M1 -.6v-8l7-2v8" fill="none" stroke-width="1.2"/>'}</g>`}
+ return g};
+G.estudio={n:'Estúdio de música',d:p=>studio(p,0,false),live:studio};
 window.GROWERS=G;
 })();
