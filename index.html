@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+<!-- Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e8432e">
 <title>Foco</title>
+<meta name="author" content="Vini (Suicinivv3071)">
+<meta name="copyright" content="© 2026 Vini. Todos os direitos reservados.">
+<meta name="description" content="Foco: Pomodoro com recompensas, criado por Vini.">
+<meta name="robots" content="noai, noimageai">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -737,6 +742,14 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
 <div class="toast" id="to"><span id="tt"></span><button id="tu">Desfazer</button></div>
 
 <script>
+/* Proteção: o Foco só funciona no endereço oficial. */
+(function(){var h=location.hostname,ok=[[115,117,105,99,105,110,105,118,118,51,48,55,49,46,103,105,116,104,117,98,46,105,111]].map(function(a){return String.fromCharCode.apply(0,a)});
+ if(!h||ok.indexOf(h)>=0||/^(localhost|127\.0\.0\.1)$/.test(h)||/claude\.ai$|claudeusercontent\.com$/.test(h))return;
+ window.__focoBlocked=true;function block(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#e8432e;color:#fff;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui,sans-serif';
+ d.innerHTML='<div style="max-width:360px"><h2 style="margin:0 0 10px">Cópia não autorizada</h2><p style="margin:0 0 18px">O Foco é um app de Vini, com todos os direitos reservados. Esta cópia não tem permissão para funcionar.</p><a href="https://suicinivv3071.github.io/FOCO/" style="display:inline-block;background:#fff;color:#e8432e;font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none">Abrir o Foco original</a></div>';
+ document.body.appendChild(d)}if(document.body)block();else document.addEventListener('DOMContentLoaded',block)})();
+</script>
+<script>
 /* Socorro: se o app der erro ao abrir (ex.: arquivo antigo misturado com novo),
    mostra um botão que limpa só a cópia guardada do app e recarrega. Os dados ficam. */
 (function(){if(/claude\.ai$|claudeusercontent\.com$/.test(location.hostname))return;var shown=false;function show(msg){if(shown||window.__focoOk)return;shown=true;
@@ -751,14 +764,14 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
  window.addEventListener('load',function(){setTimeout(function(){if(!window.__focoOk)show('o app não terminou de abrir')},2500)});
 })();
 </script>
-<script src="growers.js?v=22"></script>
-<script src="farm.js?v=22"></script>
-<script src="fish.js?v=22"></script>
-<script src="quiz.js?v=22"></script>
-<script src="feed.js?v=22"></script>
-<script src="habits.js?v=22"></script>
-<script src="evolution.js?v=22"></script>
-<script src="map.js?v=22"></script>
+<script src="growers.js?v=23"></script>
+<script src="farm.js?v=23"></script>
+<script src="fish.js?v=23"></script>
+<script src="quiz.js?v=23"></script>
+<script src="feed.js?v=23"></script>
+<script src="habits.js?v=23"></script>
+<script src="evolution.js?v=23"></script>
+<script src="map.js?v=23"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1123,6 +1136,8 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  <p class="meta">Use para levar tudo deste aparelho para outro: copie aqui e cole no app do celular.</p>
  <div class="row" style="justify-content:flex-start"><button id="p-copy">Copiar backup</button><button id="p-rest">Restaurar backup</button>${S.tasks.some(t=>SAMPLE_IDS.includes(t.id))||S.ideas.some(i=>SAMPLE_IDS.includes(i.id))?'<button id="p-clean">Apagar exemplos</button>':''}</div>
  <div id="p-area"></div>
+ <h4>Sobre</h4>
+ <div class="inst">Foco foi criado por <b>Vini</b>. © 2026 Vini. Todos os direitos reservados. É proibido copiar, alterar ou redistribuir o app, o código ou o visual sem autorização por escrito.</div>
  <div class="row"><button id="mc" class="pri">Pronto</button></div>`);
  const sv=()=>{save()};
  $('p-sound').onchange=e=>{p.sound=e.target.checked;sv()};$('p-mode').onchange=e=>{p.mode=e.target.value;sv();applyTheme();try{renderAll()}catch(x){}};$('p-alarm').onchange=e=>{p.alarm=e.target.value;sv();tone(p.alarm)};$('p-test').onclick=()=>tone(p.alarm);
@@ -1190,7 +1205,7 @@ const openUsers=async()=>{if(!S.admin)return;
  <div class="row"><button id="ur">Atualizar</button><button class="pri" id="mc2">Fechar</button></div>`);
  $('ur').onclick=openUsers;$('mc2').onclick=close};
 
-const boot=d=>{load(d);renderAll();window.__focoOk=true;const v=location.hash.slice(1);go(names[v]?v:'foco');if(!S.user)askName(false);else ping(true)};
+const boot=d=>{try{console.log('%cFoco © 2026 Vini. Todos os direitos reservados.','color:#e8432e;font-weight:800')}catch(x){}load(d);renderAll();window.__focoOk=true;const v=location.hash.slice(1);go(names[v]?v:'foco');if(!S.user)askName(false);else ping(true)};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

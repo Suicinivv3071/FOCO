@@ -1,3 +1,4 @@
+/*! Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. */
 /* Etapa 3: mapa de evolução (cérebro) e Meu Desenvolvimento. */
 (()=>{
 const $=id=>document.getElementById(id);

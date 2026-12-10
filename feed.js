@@ -1,3 +1,4 @@
+/*! Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. */
 /* Feed: linha do tempo das suas conquistas, posts próprios e perfil para compartilhar. Conexão com outras pessoas: em breve (precisa de servidor). */
 (()=>{
 const $=id=>document.getElementById(id),D=864e5;

@@ -1,3 +1,4 @@
+/*! Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. */
 /* Lago noturno com pesca: 50 peixes, 8 varas, peixaria e coleção. */
 (()=>{
 const TIERS=[{n:'Comum',c:'#b8c4d6',w:60,b:4,sp:.7},{n:'Incomum',c:'#5cd67c',w:25,b:15,sp:1},{n:'Raro',c:'#4fa3ff',w:10,b:45,sp:1.3},{n:'Épico',c:'#b57cff',w:3.5,b:140,sp:1.65},{n:'Lendário',c:'#ffb020',w:1.2,b:450,sp:2},{n:'Mítico',c:'#ff4fa3',w:.3,b:1500,sp:2.4}];

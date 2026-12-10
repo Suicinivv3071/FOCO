@@ -1,3 +1,4 @@
+/*! Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. */
 /* Mente Afiada: jogo interativo e informativo. Trilhas, cartas "Você sabia?", estrelas, coleção e desafio relâmpago. */
 (()=>{
 const T=[

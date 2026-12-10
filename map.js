@@ -1,3 +1,4 @@
+/*! Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. */
 /* Mapa: quadro estilo Excalidraw com as tarefas ligadas a hábitos e suas etapas.
    Formas com traço feito à mão, setas que seguem as caixas, lápis, texto, zoom e arrastar (toque e mouse). */
 (()=>{

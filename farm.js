@@ -1,3 +1,4 @@
+/*! Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. */
 /* Fazenda jogável v2: mundo com câmera, expansões, celeiro com animais, pomar e vizinhos com pedidos. */
 (()=>{
 const M=6e4;

@@ -1,3 +1,4 @@
+/*! Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. */
 /* Hábitos diários: meta, prazo, imagem; renovam todo dia; dia completo acende um neurônio. */
 (()=>{
 const $=id=>document.getElementById(id);

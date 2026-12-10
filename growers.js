@@ -1,3 +1,4 @@
+/*! Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. */
 /* Variedades do relógio de foco. Cada uma desenha a cena (viewBox 0 0 200 200, chão em y≈158) para o progresso p de 0 a 1. */
 (()=>{
 const c=x=>Math.max(0,Math.min(1,x));
