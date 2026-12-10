@@ -725,14 +725,29 @@ body.onmap main{overflow:hidden}
 <div class="lock" id="lock"><div><h3>Tempo de jogo acabou</h3><p>Foque mais um bloco para ganhar mais minutos.</p><button id="lgo">Ir focar</button></div></div>
 <div class="toast" id="to"><span id="tt"></span><button id="tu">Desfazer</button></div>
 
-<script src="growers.js?v=17"></script>
-<script src="farm.js?v=17"></script>
-<script src="fish.js?v=17"></script>
-<script src="quiz.js?v=15"></script>
-<script src="feed.js?v=15"></script>
-<script src="habits.js?v=15"></script>
-<script src="evolution.js?v=15"></script>
-<script src="map.js?v=15"></script>
+<script>
+/* Socorro: se o app der erro ao abrir (ex.: arquivo antigo misturado com novo),
+   mostra um botão que limpa só a cópia guardada do app e recarrega. Os dados ficam. */
+(function(){if(/claude\.ai$|claudeusercontent\.com$/.test(location.hostname))return;var shown=false;function show(msg){if(shown||window.__focoOk)return;shown=true;
+ var d=document.createElement('div');d.id='rescue';d.style.cssText='position:fixed;inset:0;z-index:9999;background:#fff;color:#222;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui,sans-serif';
+ d.innerHTML='<div style="max-width:340px"><h2 style="margin:0 0 8px">O app precisa se atualizar</h2><p style="color:#666;margin:0 0 18px">Ficou uma versão antiga guardada no celular. Toque no botão para consertar. Suas tarefas e pontos continuam salvos.</p><button id="rescue-b" style="background:#e8432e;color:#fff;border:0;border-radius:99px;padding:14px 26px;font-weight:800;font-size:16px">Atualizar app</button><p style="color:#aaa;font-size:11px;margin-top:18px;word-break:break-word">'+String(msg||'').replace(/[<>&]/g,'').slice(0,160)+'</p></div>';
+ (document.body||document.documentElement).appendChild(d);
+ document.getElementById('rescue-b').onclick=function(){var p=[];try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}
+  try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}
+  try{var u=['./','./index.html','./sw.js'];[].forEach.call(document.querySelectorAll('script[src]'),function(x){u.push(x.getAttribute('src'))});u.forEach(function(x){p.push(fetch(x,{cache:'reload'}).catch(function(){}))})}catch(e){}
+  Promise.all(p).catch(function(){}).then(function(){location.replace(location.pathname+'?r='+Date.now()+location.hash)})}}
+ window.addEventListener('error',function(e){if(!window.__focoOk)setTimeout(function(){show(e.message)},0)});
+ window.addEventListener('load',function(){setTimeout(function(){if(!window.__focoOk)show('o app não terminou de abrir')},2500)});
+})();
+</script>
+<script src="growers.js?v=18"></script>
+<script src="farm.js?v=18"></script>
+<script src="fish.js?v=18"></script>
+<script src="quiz.js?v=18"></script>
+<script src="feed.js?v=18"></script>
+<script src="habits.js?v=18"></script>
+<script src="evolution.js?v=18"></script>
+<script src="map.js?v=18"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1102,7 +1117,18 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  $('mc').onclick=close};
 $('cfg').onclick=openCfg;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T().running)wake(true)});
-try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com')){
+ // Atualização limpa: quando chega versão nova, recarrega sozinho (ou avisa, se o foco estiver rodando).
+ const hadCtl=!!navigator.serviceWorker.controller;let reloading=false;
+ const doReload=()=>{if(reloading)return;reloading=true;save();location.reload()};
+ const offer=()=>{if(!T().running&&!document.querySelector('.gfs'))return doReload();
+  if($('updbar'))return;const b=document.createElement('button');b.id='updbar';b.textContent='Nova versão do app · toque para atualizar';
+  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#1d1b19;color:#fff;font-weight:800;padding:12px 18px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:14px;max-width:92vw';
+  b.onclick=doReload;document.body.appendChild(b)};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl)offer()});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
+  setInterval(()=>{if(!document.hidden)r.update().catch(()=>{})},30*M)}).catch(()=>{})}}catch(e){}
 
 /* ================= USUÁRIOS (nome, presença, painel admin) ================= */
 // Endereço do banco Firebase Realtime Database (grátis). Vazio = não envia nada.
@@ -1136,7 +1162,7 @@ const openUsers=async()=>{if(!S.admin)return;
  <div class="row"><button id="ur">Atualizar</button><button class="pri" id="mc2">Fechar</button></div>`);
  $('ur').onclick=openUsers;$('mc2').onclick=close};
 
-const boot=d=>{load(d);renderAll();const v=location.hash.slice(1);go(names[v]?v:'foco');if(!S.user)askName(false);else ping(true)};
+const boot=d=>{load(d);renderAll();window.__focoOk=true;const v=location.hash.slice(1);go(names[v]?v:'foco');if(!S.user)askName(false);else ping(true)};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
