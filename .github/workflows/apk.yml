@@ -1,0 +1,47 @@
+name: Gerar APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Compilar APK assinado
+        run: gradle -p android assembleRelease -PversionCode=${{ github.run_number }} --no-daemon
+
+      - name: Renomear
+        run: cp android/app/build/outputs/apk/release/app-release.apk Foco.apk
+
+      - name: Publicar em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk
+          name: Foco para Android
+          make_latest: true
+          files: Foco.apk
+          body: |
+            Baixe o **Foco.apk** abaixo no celular Android e toque para instalar.
+            Link direto: https://github.com/${{ github.repository }}/releases/latest/download/Foco.apk
+            Versão 1.0.${{ github.run_number }}. O conteúdo do app vem do site e se atualiza sozinho.

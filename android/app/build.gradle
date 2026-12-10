@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+def vc = (project.findProperty('versionCode') ?: '1') as Integer
+
+android {
+    namespace 'io.github.suicinivv3071.foco'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.suicinivv3071.foco'
+        minSdk 24
+        targetSdk 34
+        versionCode vc
+        versionName "1.0.${vc}"
+    }
+    signingConfigs {
+        foco {
+            storeFile file('../foco.keystore')
+            storePassword 'foco-app-2026'
+            keyAlias 'foco'
+            keyPassword 'foco-app-2026'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.foco
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

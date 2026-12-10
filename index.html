@@ -740,14 +740,14 @@ body.onmap main{overflow:hidden}
  window.addEventListener('load',function(){setTimeout(function(){if(!window.__focoOk)show('o app não terminou de abrir')},2500)});
 })();
 </script>
-<script src="growers.js?v=18"></script>
-<script src="farm.js?v=18"></script>
-<script src="fish.js?v=18"></script>
-<script src="quiz.js?v=18"></script>
-<script src="feed.js?v=18"></script>
-<script src="habits.js?v=18"></script>
-<script src="evolution.js?v=18"></script>
-<script src="map.js?v=18"></script>
+<script src="growers.js?v=19"></script>
+<script src="farm.js?v=19"></script>
+<script src="fish.js?v=19"></script>
+<script src="quiz.js?v=19"></script>
+<script src="feed.js?v=19"></script>
+<script src="habits.js?v=19"></script>
+<script src="evolution.js?v=19"></script>
+<script src="map.js?v=19"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -768,7 +768,10 @@ const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?
 const applyTheme=()=>{const A=S.theme,B=S.theme2,r=document.documentElement.style,m=(S.mixv??60)/100;
  if(B){const acc=mix(A,B,m/2);r.setProperty('--tom',acc);r.setProperty('--fieldbg',`linear-gradient(160deg,${A} 0%,${mix(A,B,m*.5)} 45%,${mix(A,B,m)} 100%)`)}else{r.setProperty('--tom',A);r.removeProperty('--fieldbg')}
  document.querySelector('meta[name=theme-color]').content=A};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* dentro do APK Android: o app nativo dá notificações, alarme do fim do foco, tela ligada e fixar a tela */
+const AND=window.FocoAndroid||null;if(AND){try{const N=function(t,o){AND.notify(String(t),String((o&&o.body)||''))};Object.defineProperty(N,'permission',{get:()=>AND.permission()});N.requestPermission=()=>new Promise(r=>{window.__focoPermCb=x=>{window.__focoPermCb=null;r(x)};AND.requestPermission()});Object.defineProperty(window,'Notification',{value:N,configurable:true,writable:true})}catch(e){}}
+const natSync=()=>{if(!AND)return;try{const t=S.timer;if(t&&t.running&&S.prefs&&S.prefs.notif){const f=t.phase==='foco';AND.schedule(t.endAt,f?'Foco concluído!':'Pausa acabou',f?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.')}else AND.cancel()}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}natSync()};
 window.claude?.hot?.snapshot?.(()=>S);
 
 /* ---------- navegação ---------- */
@@ -789,8 +792,8 @@ const ALARMS={sinos:{n:'Sinos',f:[523,659,784,1047],t:'sine',d:.15,l:.7},marimba
 const P=()=>S.prefs;
 const tone=(k,vol)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const a=ALARMS[k]||ALARMS.sinos,v=(vol??P().vol)/100*.35;a.f.forEach((f,i)=>{if(!f)return;const t0=ac.currentTime+i*a.d,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type=a.t;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+a.l);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+a.l+.05)})}catch(e){}};
 const notify=(title,body)=>{try{if(!P().notif||!('Notification' in window)||Notification.permission!=='granted')return;const o={body,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'foco',renotify:true,vibrate:[200,100,200]};
- if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,o));else new Notification(title,o)}catch(e){}};
-let wl=null;const wake=on=>{try{if(on&&(P().wake||P().lock)&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>wl=null)}).catch(()=>{});if(!on&&wl){wl.release();wl=null}}catch(e){}};
+ if(AND)AND.notify(title,body);else if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,o));else new Notification(title,o)}catch(e){}};
+let wl=null;const wake=on=>{try{if(on&&(P().wake||P().lock)&&navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>wl=null)}).catch(()=>{});if(!on&&wl){wl.release();wl=null}if(AND)AND.keepOn(!!(on&&(P().wake||P().lock)))}catch(e){}};
 const chime=()=>{if(P().sound)tone(P().alarm);if(P().vib)navigator.vibrate?.([300,120,300,120,300])};
 
 /* ---------- timer ---------- */
@@ -927,8 +930,8 @@ const LKPEN=2;let lkFs=false,lkAway=0;
 const fsApi=()=>{const d=document.documentElement;return d.requestFullscreen||d.webkitRequestFullscreen};
 const locking=()=>!!(P()&&P().lock&&T().running&&T().phase==='foco');
 const lockUI=()=>{const b=$('lkb');if(b){const sh=locking()&&!fsReal()&&!!fsApi()&&!document.querySelector('.mask.on,.endov.on');if(b.hidden===sh)b.hidden=!sh}};
-const lockOn=()=>{if(!locking())return;const rq=fsApi();if(rq&&!fsReal()){try{const r=rq.call(document.documentElement,{navigationUI:'hide'});lkFs=true;if(r&&r.catch)r.catch(()=>{lkFs=false})}catch(e){lkFs=false}}lockUI()};
-const lockOff=()=>{if(lkFs&&fsReal()&&!fsEl){const x=document.exitFullscreen||document.webkitExitFullscreen;try{const r=x.call(document);if(r&&r.catch)r.catch(()=>{})}catch(e){}}lkFs=false;lockUI()};
+const lockOn=()=>{if(!locking())return;if(AND)AND.pin(true);const rq=fsApi();if(rq&&!fsReal()){try{const r=rq.call(document.documentElement,{navigationUI:'hide'});lkFs=true;if(r&&r.catch)r.catch(()=>{lkFs=false})}catch(e){lkFs=false}}lockUI()};
+const lockOff=()=>{if(AND)AND.pin(false);if(lkFs&&fsReal()&&!fsEl){const x=document.exitFullscreen||document.webkitExitFullscreen;try{const r=x.call(document);if(r&&r.catch)r.catch(()=>{})}catch(e){}}lkFs=false;lockUI()};
 document.addEventListener('visibilitychange',()=>{if(!locking()){lkAway=0;return}if(document.hidden){lkAway=Date.now();return}if(!lkAway)return;const away=Date.now()-lkAway;lkAway=0;if(away<3000)return;
  const t=T();t.outs=(t.outs||0)+1;const pen=S.admin?0:Math.min(S.gameMs,LKPEN*M);S.gameMs-=pen;save();renderGames();const sec=Math.round(away/1000),ft=sec<60?sec+' s':Math.round(sec/60)+' min';
  modal(`<h3>Você saiu do app</h3><p>Ficou ${ft} fora durante o foco. Essa foi a saída nº ${t.outs} nesta sessão${pen?` e custou ${Math.round(pen/M)} min do seu tempo de lazer`:''}.</p><p class="meta">O relógio continuou contando. Para o celular nem deixar sair, fixe a tela: veja o passo a passo em Ajustes, no Modo trava.</p><div class="row"><button id="mc" class="pri">Voltar a focar</button></div>`);$('mc').onclick=()=>{close();lockOn()}});
