@@ -116,8 +116,8 @@ function stepR(r,dt,thr){
  let wr=wheelRpm(r,r.gi),Fd=0;
  if(r.sh>0){
   r.sh-=dt;const nx=wheelRpm(r,Math.min(ng-1,r.gi+1));r.rpm+=(nx-r.rpm)*Math.min(1,dt*14);
-  if(r.sh<=0){r.gi=Math.min(ng-1,r.gi+1);r.sh=0}
-  r.load=0}
+  if(r.sh<=0){r.gi=Math.min(ng-1,r.gi+1);r.sh=0;r.eng=1}
+  r.load=.3}
  else{
   if(r.slip){const dec=(2600-1700*thr*tq(r.rpm/P.red,P.tb))*(r.gi?2:1);r.rpm=Math.max(wr,r.rpm-Math.max(500,dec)*dt);if(r.rpm<=wr+40){r.slip=0}}
   else r.rpm=Math.max(wr,P.idle*.85);
@@ -181,7 +181,7 @@ function DSP(){
    this.inS=new SVF();this.ihS=new SVF();this.fmA=new SVF();this.fmB=new SVF();this.scS=new SVF();this.scS2=new SVF();this.bvS=new SVF();this.nsS=new SVF();this.tkS=new SVF();this.wob=0;this.cyl=[];this.kR=0}
   rnd(){let x=this.s;x^=x<<13;x^=x>>>17;x^=x<<5;this.s=x>>>0;return this.s/2147483648-1}
   msg(m){if(m.cfg)this.setCfg(m.cfg);if(m.rpm!=null)this.tr=m.rpm;if(m.ld!=null)this.tl=m.ld;if(m.cut!=null)this.cut=m.cut;if(m.sq!=null)this.sq=m.sq;if(m.nos!=null)this.nos=m.nos;if(m.bst!=null)this.tb=m.bst;if(m.st!=null)this.st=m.st;if(m.g!=null)this.tg=m.g;if(m.exh!=null)this.exh=m.exh;
-   if(m.bov)this.bov=Math.max(this.bov,m.bov);if(m.jump){this.rpm=this.tr}if(m.clunk){this.clk=m.clunk}if(m.brap)this.brap=Math.max(this.brap,m.brap)}
+   if(m.bov)this.bov=Math.max(this.bov,m.bov);if(m.jump){this.rpm=this.tr}if(m.clunk){this.clk=m.clunk;this.clp=0}if(m.brap)this.brap=Math.max(this.brap,m.brap)}
   setCfg(c){this.c=c;const sr=this.sr;this.L1=Math.min(8000,Math.round(2*c.p1/343*sr));this.L2=Math.min(8000,Math.round(2*c.p2/343*sr));
    this.cyl=[];for(let k=0;k<c.cyl;k++)this.cyl.push({o:k/c.cyl,a:c.amp[k]||1,dl:Math.round((c.dl[k]||0)*sr/1000),w:-1,pa:0,t:-1,D:1,pop:0})}
   render(out,n){const c=this.c;if(!c){for(let i=0;i<n;i++)out[i]=0;return}
@@ -232,7 +232,7 @@ function DSP(){
     // válvula de alívio
     if(this.bov>.002){const fl=c.bov>1.15?(.55+.45*Math.sin(i*.0026*2*Math.PI*(sr/48000)*18)):1;o+=this.bvS.run(this.rnd(),.55,.6).b*this.bov*.22*(c.bov||1)*fl;this.bov*=.99988}
     // engate de marcha: "tlec" metálico + baque
-    if(this.clk>.002){this.clp+=95/sr;o+=(Math.sin(2*Math.PI*this.clp)*.6+this.rnd()*.5)*this.clk*.09;this.clk*=.9985}
+    if(this.clk>.002){this.clp+=1/sr;const t=this.clp;o+=(Math.sin(2*Math.PI*90*t)*.7+Math.sin(2*Math.PI*1350*t)*.25*Math.exp(-t*60)+this.rnd()*.45*Math.exp(-t*90))*this.clk*.32;this.clk*=.9993}
     if(this.nos>.01)o+=this.rnd()*.03*this.nos;
     if(this.sq>.01){this.wob+=.00004*(this.rnd());const fc=1900+700*Math.sin(this.wob*40)+300*this.rnd();const sv=this.scS.run(this.rnd(),fq(fc,sr),.08).b;const sv2=this.scS2.run(this.rnd(),fq(fc*1.52,sr),.1).b;o+=(sv*.07+sv2*.04)*this.sq}
     if(this.st){this.stp+=(95+20*Math.sin(this.ph*6.28))/sr;if(this.stp>1)this.stp-=1;o+=((this.stp<.5?1:-1)*.03+this.rnd()*.01)*this.st}
@@ -785,7 +785,7 @@ const say=(m,col)=>{R.msg=m;R.msgC=col||'#fff';R.msgT=1.4};
 function doShift(){if(!R)return;const me=R.me;
  if(me.st==='pre'){if(R.ph==='stage'||R.ph==='tree'){if(R.ph==='tree'&&R.green){launchR(me,R.t-R.green);const q=me.rpm/R.P.red;const ok=q>=R.lw.lo-.02&&q<=R.lw.hi+.02;say(me.rt<.25?'Reação incrível! '+(me.rt*1000|0)+' ms':(ok?'Boa largada':q>R.lw.hi?'Giro alto: vai patinar!':'Giro baixo: o carro afogou'),ok?'#5ee87a':'#ffd23f');const b=$('crshift');if(b){b.classList.remove('crgreen');b.innerHTML='MARCHA<br>▲'}}
   else if(R.ph==='tree'){R.jump=1;me.st='out';say('Queimou a largada!','#ff6b6b');endRace(false,'Você soltou antes do verde.')}}return}
- const k=shiftR(me);if(k){say(k==='Perfeita!'?'Troca perfeita!':k==='Tarde'?'Trocou tarde':k==='Cedo'?'Trocou cedo':'Boa troca',k==='Perfeita!'?'#60a5fa':k==='Boa'?'#5ee87a':'#ffd23f');if(R.vm)R.vm.set({clunk:1,brap:(R.P.shift<.25)?3:0,bov:me.boost>.4?1:0})}}
+ const k=shiftR(me);if(k){say(k==='Perfeita!'?'Troca perfeita!':k==='Tarde'?'Trocou tarde':k==='Cedo'?'Trocou cedo':'Boa troca',k==='Perfeita!'?'#60a5fa':k==='Boa'?'#5ee87a':'#ffd23f');if(R.vm)R.vm.set({clunk:1,brap:(R.P.shift<.25||lvl(ups(car().id),'gbx')>=3)?3:(R.P.exh>=1?2:1),bov:me.boost>.4?1:0})}}
 function doNos(){if(!R)return;if(nosR(R.me)){say('NITRO!','#60a5fa');const b=$('crnos');if(b){b.classList.add('on');b.innerHTML='NITRO<br>×'+R.me.nl}}}
 addEventListener('keydown',e=>{if(!R||scr!=='race'||!raf)return;const k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){e.preventDefault();R.thr=1;const g=$('crgas');if(g)g.classList.add('dn')}else if((k===' '||k==='arrowright'||k==='d')&&!e.repeat){e.preventDefault();doShift()}else if((k==='n'||k==='shift')&&!e.repeat){doNos()}});
 addEventListener('keyup',e=>{if(!R)return;const k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){R.thr=0;const g=$('crgas');if(g)g.classList.remove('dn')}});
@@ -805,6 +805,7 @@ function tickRace(dt){const me=R.me,bot=R.bot,P=R.P,ai=R.ai;R.t+=dt;if(R.msgT>0)
  if(me.st==='pre'&&R.ph==='tree'&&R.green&&R.t-R.green>2.5&&!R.done){me.st='out';endRace(false,'Você não largou a tempo.')}
  // som
  const dx=bot.pos-me.pos;
+ if(me.eng){me.eng=0;if(R.vm)R.vm.set({clunk:.55})}if(bot.eng){bot.eng=0;if(R.vb)R.vb.set({clunk:.4})}
  if(R.vm)R.vm.set({rpm:me.rpm,ld:me.st==='out'?0:me.load,cut:me.cut,sq:me.spin*(me.v>.5||me.st==='go'?1:0),nos:me.nt>0?1:0,bst:me.boost});
  if(R.vb){R.vb.set({rpm:bot.rpm,ld:bot.load,cut:bot.cut,sq:bot.spin*.7,nos:bot.nt>0?1:0,bst:bot.boost});R.vb.vol(.55/(1+Math.abs(dx)/12));R.vb.panTo(dx/25)}
  // partículas
@@ -917,7 +918,7 @@ function initC(s){if(!s.cars||typeof s.cars!=='object')s.cars={};const c=s.cars;
 function bind(){if(!document.getElementById('crcss')){const st=document.createElement('style');st.id='crcss';st.textContent=CSS;document.head.appendChild(st)}
  root.addEventListener('click',e=>{if(e.target.closest('[data-mute]'))setMute()});
  document.addEventListener('visibilitychange',()=>{if(!raf&&scr!=='home')return;if(document.hidden)Snd.suspend();else if(api&&root&&!root.closest('[hidden]'))Snd.resume()})}
-window.CarGame={_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
+window.CarGame={_sim:{racer,stepR,shiftR,launchR},_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
  init(s){initC(s)},
  open(a){api=a;S=a.S;initC(S);C=S.cars;root=$('cars');if(!bound){bind();bound=true}scr='home';engOn=false;Snd.init().then(()=>{if(Snd.master)Snd.master.gain.value=mute()?0:.9});render();toTop()},
  close(){stopLoops();if(R)killRace();stopEng();R=null;Snd.killAll();gv=null;Snd.suspend()}};
