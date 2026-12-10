@@ -963,6 +963,7 @@ function raceScr(el){const st=R.st,c=car(),up=ups(c.id);
  // som
  (async()=>{await Snd.init();if(!Snd.ok||!R||R.me!==me)return;if(gv){gv.set({g:0})}R.vm=gv||Snd.voice();gv=R.vm;R.vb=Snd.voice();if(R.mode==='cop')Snd.siren();if(R.vm){R.vm.set({cfg:sndCfg(c,up),rpm:c.idle,jump:1,g:1,st:0,exh:lvl(up,'exh')});R.vm.vol(.95);R.vm.panTo(0)}if(R.vb){R.vb.set({cfg:sndCfg(st.c,allUp(st.L)),rpm:st.c.idle,jump:1,g:1,exh:st.L});R.vb.vol(.3)}})();
  const gas=$('crgas'),sh=$('crshift'),nb=$('crnos');
+ $('crrace').addEventListener('pointerdown',()=>{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume().catch(()=>{});if(Snd.ok&&R&&R.me===me&&!R.vm&&!mute()){R.vm=gv=Snd.voice();if(R.vm){R.vm.set({cfg:sndCfg(c,up),rpm:me.rpm,jump:1,g:1,exh:lvl(up,'exh')});R.vm.vol(.95)}}},true);
  const gd=e=>{e.preventDefault();try{gas.setPointerCapture(e.pointerId)}catch(x){}R.thr=1;gas.classList.add('dn')},gu=()=>{R.thr=0;gas.classList.remove('dn')};
  gas.addEventListener('pointerdown',gd);['pointerup','pointercancel','lostpointercapture'].forEach(v=>gas.addEventListener(v,gu));
  sh.addEventListener('pointerdown',e=>{e.preventDefault();sh.classList.add('dn');doShift()});['pointerup','pointercancel','pointerleave'].forEach(v=>sh.addEventListener(v,()=>sh.classList.remove('dn')));
@@ -1022,7 +1023,7 @@ function pinkOffers(){const c=car(),mine=etOf0(c,ups(c.id)),L=avgLvl(c.id);const
  const sc=pool.map(x=>({x,d:Math.abs(etOf(x,Math.min(5,L)).et-mine)})).sort((a,b)=>a.d-b.d).slice(0,6);const out=[];
  while(out.length<3&&sc.length){const k=Math.floor(Math.random()*Math.min(sc.length,4));out.push(sc.splice(k,1)[0].x)}
  return out.map((x,i)=>{const rl=clamp(L+(i-1),0,5),tg=mine*(1.005+Math.random()*.035);return{c:x,L:rl,m:tuneM(x,rl,DIST,tg-.3),n:RIV[(x.i*7+i*3)%RIV.length]}})}
-function pinkScr(el){stopEng();const c=car();if(!PK)PK={offers:pinkOffers(),sel:-1};
+function pinkScr(el){stopEng();const c=car();if(!PK){el.innerHTML='<div class="crhd"><h3>Valendo a chave</h3></div><p class="note">Procurando desafiantes à sua altura…</p>';PK={offers:[],sel:-1,load:1};setTimeout(()=>{if(scr!=='pink'||!PK||!PK.load)return;PK.offers=pinkOffers();PK.load=0;render()},60);return}if(PK.load)return;
  const can=C.own.length>=2;
  el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Valendo a chave</h3></div>
  <p class="note" style="margin:0 0 12px">Corrida de meia milha. <b>Ganhou, leva o carro do rival</b> (com as peças dele). <b>Perdeu, entrega o seu ${esc(c.n)}</b> com tudo que tem nele. Os rivais escolhem carros do mesmo nível do seu.</p>
