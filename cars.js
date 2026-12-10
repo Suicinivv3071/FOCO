@@ -176,11 +176,11 @@ function DSP(){
  class SVF{constructor(){this.l=0;this.b=0;this.h=0}run(x,f,q){const h=x-this.l-q*this.b;this.h=h;this.b+=f*h;this.l+=f*this.b;return this}}
  const fq=(hz,sr)=>Math.min(1.2,2*Math.sin(Math.PI*Math.min(hz,sr*.2)/sr));
  class Eng{
-  constructor(sr){this.sr=sr;this.c=null;this.ph=0;this.rpm=800;this.tr=0;this.ld=0;this.tl=0;this.cut=0;this.sq=0;this.nos=0;this.bst=0;this.tb=0;this.bov=0;this.st=0;this.g=0;this.tg=0;this.exh=0;this.whp=0;this.scp=0;this.stp=0;this.clk=0;this.clp=0;this.brap=0;this.tick=0;this.room=0;
+  constructor(sr){this.sr=sr;this.c=null;this.ph=0;this.rpm=800;this.tr=0;this.ld=0;this.tl=0;this.cut=0;this.sq=0;this.nos=0;this.bst=0;this.tb=0;this.bov=0;this.st=0;this.g=0;this.tg=0;this.exh=0;this.whp=0;this.scp=0;this.stp=0;this.clk=0;this.clp=0;this.brap=0;this.tick=0;this.room=0;this.lt=0;this.ovT=0;this.pl=0;this.nb=0;this.np=0;this.nh=0;this.nS=new SVF();this.nS2=new SVF();
    this.s=1234567;this.d1=new Float32Array(8192);this.d2=new Float32Array(8192);this.i1=0;this.i2=0;this.f1=0;this.f2=0;this.m1=0;this.m2=0;this.m3=0;this.hpx=0;this.hpy=0;this.bs=0;
    this.inS=new SVF();this.ihS=new SVF();this.fmA=new SVF();this.fmB=new SVF();this.scS=new SVF();this.scS2=new SVF();this.bvS=new SVF();this.nsS=new SVF();this.tkS=new SVF();this.wob=0;this.cyl=[];this.kR=0}
   rnd(){let x=this.s;x^=x<<13;x^=x>>>17;x^=x<<5;this.s=x>>>0;return this.s/2147483648-1}
-  msg(m){if(m.cfg)this.setCfg(m.cfg);if(m.rpm!=null)this.tr=m.rpm;if(m.ld!=null)this.tl=m.ld;if(m.cut!=null)this.cut=m.cut;if(m.sq!=null)this.sq=m.sq;if(m.nos!=null)this.nos=m.nos;if(m.bst!=null)this.tb=m.bst;if(m.st!=null)this.st=m.st;if(m.g!=null)this.tg=m.g;if(m.exh!=null)this.exh=m.exh;
+  msg(m){if(m.cfg)this.setCfg(m.cfg);if(m.rpm!=null)this.tr=m.rpm;if(m.ld!=null)this.tl=m.ld;if(m.cut!=null)this.cut=m.cut;if(m.sq!=null)this.sq=m.sq;if(m.nos!=null){if(m.nos>.5&&this.nos<=.5)this.nb=1;this.nos=m.nos}if(m.bst!=null)this.tb=m.bst;if(m.st!=null)this.st=m.st;if(m.g!=null)this.tg=m.g;if(m.exh!=null)this.exh=m.exh;
    if(m.bov)this.bov=Math.max(this.bov,m.bov);if(m.jump){this.rpm=this.tr}if(m.clunk){this.clk=m.clunk;this.clp=0}if(m.brap)this.brap=Math.max(this.brap,m.brap)}
   setCfg(c){this.c=c;const sr=this.sr;this.L1=Math.min(8000,Math.round(2*c.p1/343*sr));this.L2=Math.min(8000,Math.round(2*c.p2/343*sr));
    this.cyl=[];for(let k=0;k<c.cyl;k++)this.cyl.push({o:k/c.cyl,a:c.amp[k]||1,dl:Math.round((c.dl[k]||0)*sr/1000),w:-1,pa:0,t:-1,D:1,pop:0})}
@@ -190,8 +190,8 @@ function DSP(){
    const rasp=c.rasp*(1+ex*.4),dist=c.dist*(1+ex*.14),popA=(c.pop+ex*.14),fm=c.fm||[[200,.3],[1200,.2]],red=c.red||8000;
    const fA=fq(fm[0][0]*(1+ex*.06),sr),fB=fq(fm[1][0]*(1+ex*.1),sr);
    for(let i=0;i<n;i++){
-    this.rpm+=(this.tr-this.rpm)*kr;this.ld+=(this.tl-this.ld)*kl;this.g+=(this.tg-this.g)*kg;this.bst+=(this.tb-this.bst)*kb;
-    const rpm=Math.max(30,this.rpm),f=rpm/60/c.rev,p0=this.ph;this.ph+=f/sr;let wrap=false;if(this.ph>=1){this.ph-=1;wrap=true}
+    this.rpm+=(this.tr-this.rpm)*kr;if(this.tl<.08&&this.pl>=.3)this.ovT=1;this.pl=this.tl;this.ovT*=.99996;if(this.cut)this.lt+=1/sr;else this.lt=0;this.ld+=(this.tl-this.ld)*kl;this.g+=(this.tg-this.g)*kg;this.bst+=(this.tb-this.bst)*kb;
+    const rpm=Math.max(30,this.rpm*(this.cut&&this.lt%.07>=.034?.975:1)),f=rpm/60/c.rev,p0=this.ph;this.ph+=f/sr;let wrap=false;if(this.ph>=1){this.ph-=1;wrap=true}
     const cyc=1/f,iv=cyc/c.cyl,ld=this.ld,idleF=Math.max(0,1-(rpm-700)/2200),hi=rpm/red;
     // comando variável: acima de c.cam do giro o motor "abre" (fica mais bravo)
     const cam=c.cam&&hi>c.cam?1:0;
@@ -199,8 +199,10 @@ function DSP(){
     for(let k=0;k<this.cyl.length;k++){const y=this.cyl[k];
      if(wrap?(y.o>p0||y.o<=this.ph):(p0<y.o&&this.ph>=y.o)){
       let a=(1+(y.a-1)*(.45+.55*idleF))*(.2+.8*ld)*(1+(c.lope*idleF*.7+.05)*this.rnd());let pop=0;
-      if(this.cut){a*=.05;if(ex>=1&&Math.random()<.18+ex*.06){a=1.3+Math.random()*1.4;pop=1}}
-      else if(ld<.08&&rpm>2300&&!this.st&&Math.random()<popA*.06*(rpm/7000)){a=1.6+Math.random()*1.6;pop=1}
+      const fr=f*c.cyl;
+      if(this.cut){// corte de giro: liga/desliga rápido ("bá-bá-bá"), nunca fica mudo
+       if(this.lt%.07<.034)a*=.95;else{a*=.22;if(Math.random()<(1.2+ex*1.4)/Math.max(30,fr)*14){a=1.1+Math.random()*.9;pop=1}}}
+      else if(ld<.08&&rpm>2300&&!this.st&&this.ovT>.02&&Math.random()<(popA*10+2)*this.ovT/Math.max(30,fr)){a=1+Math.random()*1.1;pop=1}
       if(this.brap>0){this.brap--;a=1.8+Math.random()*1.4;pop=1}
       if(this.st)a*=.55+.45*Math.random();
       a*=(1+.22*this.nos)*(cam?1.12:1);
@@ -221,7 +223,7 @@ function DSP(){
     o+=this.fmA.run(o,fA,.35).b*fm[0][1]*1.6+this.fmB.run(o,fB,.25).b*fm[1][1]*(1+ex*.25)*1.4;
     this.bs+=(o-this.bs)*ab;o+=this.bs*c.bass*1.2;
     const hy=o-this.hpx+.995*this.hpy;this.hpx=o;this.hpy=hy;o=hy;
-    const dr=dist*(.55+.75*ld)*(cam?1.15:1);o=Math.tanh(o*dr)/Math.tanh(dr);
+    const dr=dist*(.55+.75*ld)*(cam?1.15:1)*(1+.3*this.nos);o=Math.tanh(o*dr)/Math.tanh(dr);
     o+=ih*.6;
     // ruído mecânico (válvulas e corrente) que aparece em marcha lenta
     if(c.mech){if(this.tick){this.tick=0;this.tk=1}if(this.tk>.01){o+=this.tkS.run(this.rnd(),.9,.3).h*this.tk*.03*c.mech*(1-ld*.7);this.tk*=.9}}
@@ -233,7 +235,9 @@ function DSP(){
     if(this.bov>.002){const fl=c.bov>1.15?(.55+.45*Math.sin(i*.0026*2*Math.PI*(sr/48000)*18)):1;o+=this.bvS.run(this.rnd(),.55,.6).b*this.bov*.22*(c.bov||1)*fl;this.bov*=.99988}
     // engate de marcha: "tlec" metálico + baque
     if(this.clk>.002){this.clp+=1/sr;const t=this.clp;o+=(Math.sin(2*Math.PI*90*t)*.7+Math.sin(2*Math.PI*1350*t)*.25*Math.exp(-t*60)+this.rnd()*.45*Math.exp(-t*90))*this.clk*.32;this.clk*=.9993}
-    if(this.nos>.01)o+=this.rnd()*.03*this.nos;
+    // nitro: "tsssh" ao abrir a válvula + chiado do gás enquanto dura + motor mais cheio
+    if(this.nb>.002){const w=this.nS.run(this.rnd(),fq(2500+3500*this.nb,sr),.5).b;o+=w*.55*this.nb;this.nb*=.99993}
+    if(this.nos>.01){this.nh+=(1-this.nh)*.0002;const hs=this.nS2.run(this.rnd(),fq(4200,sr),.7).b;o+=hs*.12*this.nh+this.rnd()*.012}else this.nh*=.9995;
     if(this.sq>.01){this.wob+=.00004*(this.rnd());const fc=1900+700*Math.sin(this.wob*40)+300*this.rnd();const sv=this.scS.run(this.rnd(),fq(fc,sr),.08).b;const sv2=this.scS2.run(this.rnd(),fq(fc*1.52,sr),.1).b;o+=(sv*.07+sv2*.04)*this.sq}
     if(this.st){this.stp+=(95+20*Math.sin(this.ph*6.28))/sr;if(this.stp>1)this.stp-=1;o+=((this.stp<.5?1:-1)*.03+this.rnd()*.01)*this.st}
     out[i]=o*this.g*(c.vol||1)*.5}}}
@@ -810,7 +814,7 @@ function tickRace(dt){const me=R.me,bot=R.bot,P=R.P,ai=R.ai;R.t+=dt;if(R.msgT>0)
  if(R.vb){R.vb.set({rpm:bot.rpm,ld:bot.load,cut:bot.cut,sq:bot.spin*.7,nos:bot.nt>0?1:0,bst:bot.boost});R.vb.vol(.55/(1+Math.abs(dx)/12));R.vb.panTo(dx/25)}
  // partículas
  [[me,0],[bot,1]].forEach(([r,ln])=>{if(r.spin>.15&&r.st==='go'&&Math.random()<r.spin*1.6)R.parts.push({x:r.pos-3.6+Math.random()*.4,ln,y:0,vx:r.v*.2+Math.random()*2,vy:.5+Math.random(),r:.35,a:.55,k:'s'});
-  if(r.nt>0&&Math.random()<.8)R.fls.push({x:r.pos-4.5,ln,a:1,blue:1});else if((r.cut||r.lift)&&r.P.exh>=1&&Math.random()<.25)R.fls.push({x:r.pos-4.5,ln,a:1})});
+  if(r.nt>0&&Math.random()<.8)R.fls.push({x:r.pos-4.5,ln,a:1,blue:1});else if((r.cut||r.lift&&!r.fin)&&r.P.exh>=1&&Math.random()<.08)R.fls.push({x:r.pos-4.5,ln,a:1})});
  R.parts=R.parts.filter(p=>(p.a-=dt*.45)>0);R.parts.forEach(p=>{p.x+=p.vx*dt*.2;p.y+=p.vy*dt;p.r+=dt*1.6});R.fls=R.fls.filter(f=>(f.a-=dt*9)>0);
  if(!R.done&&me.fin&&bot.fin)endRace(me.fin+me.rt<=bot.fin+bot.rt);
  if(!R.done&&(me.fin||bot.fin)){const a=me.fin?me.fin+me.rt:0,b=bot.fin?bot.fin+bot.rt:0;if(me.fin&&!bot.fin&&R.t-R.green>a+.01)endRace(true);else if(bot.fin&&!me.fin&&R.t-R.green>b+.01)endRace(false)}}
