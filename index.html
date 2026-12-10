@@ -624,9 +624,8 @@ body.onmap main{overflow:hidden}
       <h2>Tempos do Pomodoro</h2>
       <div class="cfg">
         <label>Foco (min)<input id="c-f" type="number" min="1" max="120"></label>
-        <label>Pausa curta<input id="c-s" type="number" min="1" max="60"></label>
-        <label>Pausa longa<input id="c-l" type="number" min="1" max="60"></label>
-        <div class="cyc"><span>Ciclos até a pausa longa</span><div class="cycn"><button id="c-cm" aria-label="Menos ciclos">−</button><input id="c-c" type="number" min="1" max="99" inputmode="numeric" aria-label="Ciclos"><button id="c-cp" aria-label="Mais ciclos">+</button></div><small>Quantos focos você faz antes da pausa longa. Padrão: 4.</small></div>
+        <label>Descanso (min)<input id="c-s" type="number" min="1" max="60"></label>
+        <div class="cyc"><span>Ciclos (foco + descanso)</span><div class="cycn"><button id="c-cm" aria-label="Menos ciclos">−</button><input id="c-c" type="number" min="1" max="99" inputmode="numeric" aria-label="Ciclos"><button id="c-cp" aria-label="Mais ciclos">+</button></div><small>Quantos blocos de foco você quer fazer na sessão. Padrão: 4.</small></div>
       </div>
       <h2>Sessões de hoje</h2>
       <ul class="log" id="log"></ul>
@@ -712,14 +711,14 @@ body.onmap main{overflow:hidden}
 <div class="lock" id="lock"><div><h3>Tempo de jogo acabou</h3><p>Foque mais um bloco para ganhar mais minutos.</p><button id="lgo">Ir focar</button></div></div>
 <div class="toast" id="to"><span id="tt"></span><button id="tu">Desfazer</button></div>
 
-<script src="growers.js?v=13"></script>
-<script src="farm.js?v=13"></script>
-<script src="fish.js?v=13"></script>
-<script src="quiz.js?v=13"></script>
-<script src="feed.js?v=13"></script>
-<script src="habits.js?v=13"></script>
-<script src="evolution.js?v=13"></script>
-<script src="map.js?v=13"></script>
+<script src="growers.js?v=14"></script>
+<script src="farm.js?v=14"></script>
+<script src="fish.js?v=14"></script>
+<script src="quiz.js?v=14"></script>
+<script src="feed.js?v=14"></script>
+<script src="habits.js?v=14"></script>
+<script src="evolution.js?v=14"></script>
+<script src="map.js?v=14"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -736,7 +735,7 @@ const sample=()=>{const n=Date.now();return{
  sessions:[],timer:{mode:'pomo',phase:'foco',running:false,endAt:0,rem:25*M,total:25*M,cycle:0,taskId:'',free:40}}};
 const SAMPLE_IDS=['a','b','c','i1','i2','i3'];
 let S;
-const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;if(!S.user&&!(S.sessions||[]).length&&S.tasks.every(t=>SAMPLE_IDS.includes(t.id))&&S.ideas.every(i=>SAMPLE_IDS.includes(i.id))){S.tasks=[];S.ideas=[];S.timer.taskId=''}S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});initFarm();applyTheme()};
+const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.timer.phase==='longa')S.timer.phase='curta';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;if(!S.user&&!(S.sessions||[]).length&&S.tasks.every(t=>SAMPLE_IDS.includes(t.id))&&S.ideas.every(i=>SAMPLE_IDS.includes(i.id))){S.tasks=[];S.ideas=[];S.timer.taskId=''}S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});initFarm();applyTheme()};
 const applyTheme=()=>{const A=S.theme,B=S.theme2,r=document.documentElement.style,m=(S.mixv??60)/100;
  if(B){const acc=mix(A,B,m/2);r.setProperty('--tom',acc);r.setProperty('--fieldbg',`linear-gradient(160deg,${A} 0%,${mix(A,B,m*.5)} 45%,${mix(A,B,m)} 100%)`)}else{r.setProperty('--tom',A);r.removeProperty('--fieldbg')}
  document.querySelector('meta[name=theme-color]').content=A};
@@ -767,7 +766,7 @@ const chime=()=>{if(P().sound)tone(P().alarm);if(P().vib)navigator.vibrate?.([30
 
 /* ---------- timer ---------- */
 const T=()=>S.timer;
-const phaseLen=p=>(p==='foco'?S.cfg.f:p==='curta'?S.cfg.s:S.cfg.l)*M;
+const phaseLen=p=>(p==='foco'?S.cfg.f:S.cfg.s)*M;
 const setPhase=p=>{const t=T();t.phase=p;t.running=false;t.total=phaseLen(p);t.rem=t.total;save();drawTimer()};
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const remaining=()=>T().running?T().endAt-Date.now():T().rem;
@@ -782,7 +781,7 @@ const scene=(g,p,wilt)=>`<defs><clipPath id="cp"><circle cx="100" cy="100" r="84
 const drawPlant=(p,wilt)=>{$('pl').innerHTML=scene(GR(),p,wilt)};
 const icon=k=>`<svg viewBox="16 16 168 168" aria-hidden="true">${scene(window.GROWERS[k],1,false).replace('id="cp"','id="cp'+k+'"').replace('url(#cp)','url(#cp'+k+')')}</svg>`;
 const PH={0:['Aperte Começar e veja ganhar forma.'],1:['Começou! Só os próximos 5 minutos importam.','Celular longe, foco perto.'],2:['Já está tomando forma. Você está no ritmo.','Cada minuto aqui é uma peça no lugar.'],3:['Metade do caminho. Está crescendo com você.','Não para agora, está ficando bonito.'],4:['Quase pronto! Segura mais um pouco.','Falta pouco para concluir.'],5:['Reta final. Termina com tudo!','Últimos detalhes. Você consegue!']};
-const msgFor=(t,p)=>{if(t.phase!=='foco')return t.phase==='longa'?'Pausa longa: você mereceu. Sai da tela um pouco.':'Pausa curta. Levanta, bebe água, respira.';
+const msgFor=(t,p)=>{if(t.phase!=='foco')return 'Descanso. Levanta, bebe água, respira.';
  if(!t.taskId)return 'Escolha uma tarefa abaixo para liberar o relógio.';if(!t.running&&p>0)return 'Pausado. Sua obra espera por você.';if(!t.running)return PH[0][0];
  const st=p<.25?1:p<.5?2:p<.75?3:p<.9?4:5;const l=PH[st];return l[(t.cycle+S.sessions.length)%l.length]};
 const harvest=()=>{const n=todaySess().length,k=S.plant;if(!n)return '<span>Suas conquistas de hoje aparecem aqui</span>';
@@ -791,7 +790,7 @@ let lastP=-1,wilted=false;
 const drawTimer=()=>{const t=T(),r=remaining();$('clk').textContent=fmt(r);$('arc').style.strokeDashoffset=584.3*(1-Math.max(0,r)/t.total);
  const p=t.phase==='foco'?cl(1-r/t.total):1,q=Math.round(p*200);if(q!==lastP||wilted||(GR().a&&t.running)){drawPlant(wilted||p,!!wilted);lastP=wilted?-1:q}
  $('msg').textContent=wilted?'Choveu na sua obra. Bora começar de novo?':msgFor(t,p);const hh=harvest();if($('hv').dataset.h!==hh){$('hv').innerHTML=hh;$('hv').dataset.h=hh}
- $('ph').textContent=t.phase==='foco'?'Foco · ciclo '+(t.cycle%CY()+1)+'/'+CY():t.phase==='curta'?'Pausa curta':'Pausa longa';$('ph2').textContent='Pomodoro · '+GR().n;
+ $('ph').textContent=t.phase==='foco'?'Foco · ciclo '+(t.cycle%CY()+1)+'/'+CY():'Descanso';$('ph2').textContent='Pomodoro · '+GR().n;
  $('go').textContent=t.running?'Pausar':r<t.total?'Continuar':'Começar';
  $('go').classList.toggle('off',t.phase==='foco'&&!t.taskId&&!t.running);
  $('ely').hidden=!(t.phase==='foco'&&t.taskId&&elapsed()>=30e3);
@@ -802,12 +801,13 @@ const credit=ms=>{const t=T(),min=Math.max(1,Math.round(ms/M)),plan=Math.round(t
  if(task)task.pomos=(task.pomos||0)+1;const earn=Math.floor(min/3);S.gameMs+=earn*M;S.coins+=min;S.combo=(S.combo||0)+1;return{task,min,earn,plan}};
 const elapsed=()=>T().phase==='foco'?Math.max(0,T().total-remaining()):0;
 const CY=()=>Math.max(1,Math.round(S.cfg.c||4));
-const toPause=()=>{const t=T();t.running=false;wake(false);t.cycle++;const next=t.cycle%CY()===0?'longa':'curta';setPhase(next);return next};
+const cycDone=t=>{if(t.cycle%CY()===0)setTimeout(()=>toast('Você completou os '+CY()+' ciclos! Mandou bem.'),1200)};
+const toPause=()=>{const t=T();t.running=false;wake(false);t.cycle++;cycDone(t);setPhase('curta');return 'curta'};
 const earlyDone=()=>{const t=T(),el=elapsed();if(el<30e3||!t.taskId)return false;t.running=false;const{task,min,earn,plan}=credit(el);
  if(task&&!task.done){task.done=true;task.doneAt=Date.now();doneHook(task)}filt='d';const next=toPause();chime();endScreen(task,min,earn,next,plan);renderAll();return true};
 const finish=()=>{const t=T();t.running=false;wake(false);chime();const wasF=t.phase==='foco';notify(wasF?'Foco concluído!':'Pausa acabou',wasF?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.');
  if(t.phase==='foco'){const{task,min,earn}=credit(t.total);
-  let next=null;t.cycle++;next=t.cycle%CY()===0?'longa':'curta';
+  let next=null;t.cycle++;cycDone(t);next='curta';
   if(next)setPhase(next);else{t.rem=t.total;save();drawTimer()}
   endScreen(task,min,earn,next);
  }else{setPhase('foco');modal(`<h3>Pausa acabou</h3><p>Hora de voltar. Só mais um bloco.</p><div class="row"><button id="mc" class="pri">Começar foco</button><button id="mx">Depois</button></div>`);$('mc').onclick=()=>{close();start()};$('mx').onclick=close}
@@ -819,7 +819,7 @@ const endScreen=(task,min,earn,next,early)=>{const ov=$('endov');
  <p class="endr"><span><b>${min}</b> min de foco${early?' contados':''}</span><span><b>+${min}</b> moedas</span><span><b>+${earn}</b> min de lazer</span></p>
  <div class="endb">${task&&!task.done?`<button class="ey" id="e-yes">Sim, finalizei</button><button class="en" id="e-no">Ainda não</button>`:`<button class="ey" id="e-ok">Continuar</button>`}</div></div>`;
  ov.classList.add('on');
- const after=msg=>{ov.classList.remove('on');renderAll();if(msg)toast(msg);if(next)modal(`<h3>Hora da pausa</h3><p>${next==='longa'?'Pausa longa':'Pausa curta'}: levanta, bebe água, respira.</p><div class="row"><button id="mx">Depois</button><button id="mc" class="pri">Iniciar pausa</button></div>`),$('mc').onclick=()=>{close();start()},$('mx').onclick=close};
+ const after=msg=>{ov.classList.remove('on');renderAll();if(msg)toast(msg);if(next)modal(`<h3>Hora da pausa</h3><p>Descanso: levanta, bebe água, respira.</p><div class="row"><button id="mx">Depois</button><button id="mc" class="pri">Iniciar pausa</button></div>`),$('mc').onclick=()=>{close();start()},$('mx').onclick=close};
  if($('e-yes'))$('e-yes').onclick=()=>{task.done=true;task.doneAt=Date.now();doneHook(task);if(T().taskId===task.id)T().taskId='';filt='d';save();after('Tarefa concluída e movida para Feitas!')};
  if($('e-no'))$('e-no').onclick=()=>after('Tudo bem. A tarefa continua vinculada para o próximo bloco.');
  if($('e-ok'))$('e-ok').onclick=()=>after(early?'Tarefa concluída e movida para Feitas!':'')};
@@ -834,7 +834,7 @@ const renderFoco=()=>{const ts=todaySess();$('s1').textContent=ts.reduce((a,s)=>
  $('log').innerHTML=ts.length?ts.slice().reverse().map(s=>`<li><span>${esc(s.title)} · ${s.min} min${s.plan?`<span class="ear">de ${s.plan} · terminou antes</span>`:''}</span><time>${hm(s.at)}</time></li>`).join(''):'<li><span>Nenhuma sessão ainda. A primeira é a mais difícil.</span></li>';
  const open=S.tasks.filter(x=>!x.done);if(T().taskId&&!open.some(x=>x.id===T().taskId))T().taskId='';
  $('tsel').innerHTML='<option value="">Escolha a tarefa</option>'+open.map(x=>`<option value="${esc(x.id)}"${x.id===T().taskId?' selected':''}>${esc(x.t)}</option>`).join('');
- renderSteps();$('c-c').value=CY();$('c-f').value=S.cfg.f;$('c-s').value=S.cfg.s;$('c-l').value=S.cfg.l;
+ renderSteps();$('c-c').value=CY();$('c-f').value=S.cfg.f;$('c-s').value=S.cfg.s;
  $('cn').textContent=S.coins;$('gm').textContent=gmTxt();drawTimer()};
 let filt='p';
 const renderTasks=()=>{const sks=S.skills||[];$('tskw').hidden=true;const cv=$('tsk').value;$('tsk').innerHTML='<option value="">Nenhuma</option>'+sks.map(k=>`<option value="${esc(k.id)}">${esc(k.n)}</option>`).join('');$('tsk').value=sks.some(k=>k.id===cv)?cv:'';
@@ -899,10 +899,10 @@ $('cus').onclick=()=>{let slot=1;
  $('cc').oninput=e=>set(e.target.value);$('mxv').oninput=e=>{S.mixv=+e.target.value;ui()};$('nomix').onclick=()=>{S.theme2='';slot=1;ui()};
  $('gw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.plant=b.dataset.p;save();lastP=-1;drawTimer();document.querySelectorAll('#gw button').forEach(x=>x.classList.toggle('on',x===b))};
  ui();$('mc').onclick=close};
-$('skp').onclick=()=>{const t=T();if(t.phase==='foco'){const el=elapsed();if(el>=30e3&&t.taskId){const r=credit(el);toPause();renderAll();toast(r.min+' min de foco contados. +'+r.earn+' min de lazer.')}else{t.cycle++;setPhase(t.cycle%CY()===0?'longa':'curta')}}else setPhase('foco')};
+$('skp').onclick=()=>{const t=T();if(t.phase==='foco'){const el=elapsed();if(el>=30e3&&t.taskId){const r=credit(el);toPause();renderAll();toast(r.min+' min de foco contados. +'+r.earn+' min de lazer.')}else{t.cycle++;setPhase('curta')}}else setPhase('foco')};
 $('ely').onclick=()=>{earlyDone()};
 const setCy=v=>{S.cfg.c=Math.min(99,Math.max(1,Math.round(+v||4)));$('c-c').value=S.cfg.c;save();drawTimer()};$('c-c').onchange=e=>setCy(e.target.value);$('c-cm').onclick=()=>setCy(CY()-1);$('c-cp').onclick=()=>setCy(CY()+1);
-['f','s','l'].forEach(k=>$('c-'+k).onchange=e=>{S.cfg[k]=Math.min(120,Math.max(1,+e.target.value||1));if(!T().running)setPhase(T().phase);save()});
+['f','s'].forEach(k=>$('c-'+k).onchange=e=>{S.cfg[k]=Math.min(120,Math.max(1,+e.target.value||1));if(!T().running)setPhase(T().phase);save()});
 $('tsel').onchange=e=>{T().taskId=e.target.value;$('lnk').classList.remove('need');save();drawTimer();renderSteps()};
 $('tf').onsubmit=e=>{e.preventDefault();const v=$('ti').value.trim();if(!v)return;S.tasks.push({id:uid(),t:v,done:false,pomos:0,at:Date.now()});$('ti').value='';filt='p';renderAll()};
 $('f-p').onclick=()=>{filt='p';renderTasks()};$('f-d').onclick=()=>{filt='d';renderTasks()};
