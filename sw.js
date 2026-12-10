@@ -1,8 +1,8 @@
 /*! Foco — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. */
 /* Funciona offline. Sempre busca a versão nova na internet primeiro;
    só usa a cópia guardada se estiver sem internet (ou a rede demorar demais). */
-const V='foco-v27';
-const FILES=['./','./index.html','./growers.js','./farm.js','./fish.js','./habits.js','./evolution.js','./quiz.js','./feed.js','./map.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-180.png'];
+const V='foco-v28';
+const FILES=['./','./index.html','./growers.js','./farm.js','./fish.js','./habits.js','./evolution.js','./quiz.js','./cars.js','./feed.js','./map.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
