@@ -12,12 +12,14 @@ android {
         versionCode vc
         versionName "1.0.${vc}"
     }
+    // A chave fica no repo, mas trancada: a senha só existe no segredo FOCO_KEY_PASS do GitHub (e com o Vini).
     signingConfigs {
         foco {
-            storeFile file('../foco.keystore')
-            storePassword 'foco-app-2026'
+            storeFile file('../foco-release.p12')
+            storeType 'pkcs12'
+            storePassword System.getenv('FOCO_KEY_PASS') ?: ''
             keyAlias 'foco'
-            keyPassword 'foco-app-2026'
+            keyPassword System.getenv('FOCO_KEY_PASS') ?: ''
         }
     }
     buildTypes {
