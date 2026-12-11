@@ -1,0 +1,1 @@
+{"name":"racha-3d","private":true,"version":"0.1.0","description":"Fonte do mundo aberto 3D do Racha. Gera ../world3d.js","scripts":{"build":"esbuild src/main.js --bundle --minify --format=esm --target=chrome80 --outfile=../world3d.js"},"dependencies":{"three":"0.187.0"},"devDependencies":{"esbuild":"0.24.0"}}
