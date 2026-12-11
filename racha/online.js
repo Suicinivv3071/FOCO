@@ -37,7 +37,9 @@ function stopListen(){if(es){es.close();es=null}clearInterval(hb);esOk=false}
 const myName=()=>{const S=K().S();return String((S.user&&S.user.name)||'Piloto').slice(0,20)};
 function mySlot(){const k=K(),c=k.car(),up=k.ups(c.id),C=k.C();const u={};k.PARTS.forEach(p=>u[p.k]=up[p.k]|0);
  return{id:uid,n:myName(),car:c.id,up:u,vis:Object.assign({},k.visOf(c.id).eq),col:k.paint(c),coins:Math.floor(k.S().coins),cars:C.own.length,ok:false,seen:{'.sv':'timestamp'}}}
-const sameCar=(a,b)=>a&&b&&a.car===b.car&&JSON.stringify(a.up)===JSON.stringify(b.up)&&a.col===b.col&&JSON.stringify(a.vis||{})===JSON.stringify(b.vis||{});
+/* o Firebase devolve as chaves em ordem alfabética e some com vazios/nulos: compara sem ligar para isso */
+const canon=o=>o&&typeof o==='object'?Object.keys(o).filter(k=>o[k]!=null&&o[k]!==0&&o[k]!==false).sort().map(k=>k+':'+o[k]).join(','):'';
+const sameCar=(a,b)=>a&&b&&a.car===b.car&&canon(a.up)===canon(b.up)&&String(a.col).toLowerCase()===String(b.col).toLowerCase()&&canon(a.vis)===canon(b.vis);
 /* dados do rival: tudo é conferido (ele pode mandar qualquer coisa) */
 function clean(p){const k=K();if(!p||typeof p!=='object'||!k.CBY[p.car])return null;const up={};k.PARTS.forEach(x=>up[x.k]=clamp((p.up&&p.up[x.k])|0,0,5));
  const vis={};if(p.vis&&typeof p.vis==='object')Object.keys(p.vis).slice(0,20).forEach(x=>{if(/^[a-z]{1,8}$/.test(x)&&Number.isInteger(p.vis[x]))vis[x]=clamp(p.vis[x],0,40)});
