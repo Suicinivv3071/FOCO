@@ -8,6 +8,7 @@ const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const mny=n=>'$'+fmt(n);
 const sec=t=>t.toFixed(2).replace('.',',')+' s';
 
 /* ================= CARROS =================
@@ -132,7 +133,15 @@ const PARTS=[
 {k:'dif',n:'Diferencial',d:'Autoblocante: as duas rodas empurram juntas e o carro patina menos.',fx:l=>'+'+(l*3)+'% de tração'},
 {k:'nos',n:'Nitro',d:'Garrafa de óxido nitroso. Aperte NITRO na corrida.',fx:l=>l?(l>=3?2:1)+' carga(s) de +'+(20+l*5)+'%':'sem nitro'}];
 const MAXL=5;
-const partCost=(c,k,l)=>Math.round((18+c.i*10)*Math.pow(l,1.45)*(k==='nos'?1.2:1)/5)*5;
+/* respeito: ganha-se vencendo; com respeito alto, peças, carros e visual ficam mais baratos */
+const RESP=[['Novato',0],['Conhecido',120],['Respeitado',350],['Temido',800],['Lenda da cidade',1700]];
+const respV=()=>(C&&C.resp)|0;
+const respLv=()=>{const r=respV();let l=0;RESP.forEach((x,i)=>{if(r>=x[1])l=i});return l};
+const disc=()=>1-respLv()*.05;
+const carPrice=c=>c.p?Math.round(c.p*disc()/5)*5:0;
+function addResp(n,why){if(!C||!n)return;const a=respLv();C.resp=Math.max(0,respV()+Math.round(n));const b=respLv();if(b>a&&api)api.toast('Respeito subiu: '+RESP[b][0]+'! Desconto de '+(b*5)+'% em peças e carros');return b>a}
+const partCost0=(c,k,l)=>Math.round((18+c.i*10)*Math.pow(l,1.45)*(k==='nos'?1.2:1)/5)*5;
+const partCost=(c,k,l)=>Math.round(partCost0(c,k,l)*disc()/5)*5;
 const PAINTS=['#e8432e','#c1121f','#ff7a00','#ffd23f','#8fd14f','#3f9a4a','#18b6a6','#2f63c9','#1d4fb8','#7b4dd6','#d81e5b','#ff8fc8','#f4f4f4','#9aa3ad','#3a3f47','#111418','#b08d57','#6b3e26'];
 const PAINT_COST=30;
 
@@ -682,12 +691,12 @@ const mute=()=>!!(C&&C.mute);
 const car=()=>CBY[C.cur]||CARS[0];
 const ups=id=>C.up[id]||(C.up[id]={});
 const paint=c=>C.paint[c.id]||c.c;
-const pay=n=>{if(S.coins<n){api.toast('Faltam '+fmt(n-S.coins)+' moedas');return false}S.coins-=n;api.coins();api.save();return true};
+const pay=n=>{if(S.coins<n){api.toast('Faltam '+mny(n-S.coins)+'');return false}S.coins-=n;api.coins();api.save();return true};
 const gain=n=>{S.coins+=n;api.coins();api.save()};
 /* venda de carro: 60% do preço + 50% do que foi gasto em peças. Não vende o único carro nem o que está apostado. */
 function sellVal(id){const c=CBY[id];if(!c)return 0;const up=ups(id);let pt=0;PARTS.forEach(p=>{for(let l=1;l<=lvl(up,p.k);l++)pt+=partCost(c,p.k,l)});return Math.round((c.p*.6+pt*.5)/5)*5}
 function canSell(id){if(!C.own.includes(id))return 'Esse carro não é seu';if(C.own.length<=1)return 'Não dá para vender o único carro da garagem';if(C.pend&&C.pend.bet===id)return 'Esse carro está apostado';if(R&&R.bet===id)return 'Esse carro está apostado';return ''}
-function sellCar(id){const why=canSell(id);if(why){api.toast(why);return 0}const v=sellVal(id),n=CBY[id].n;C.own=C.own.filter(x=>x!==id);delete C.up[id];delete C.vis[id];delete C.paint[id];if(C.cur===id)C.cur=C.own[0];gain(v);api.toast('Vendeu o '+n+' por '+fmt(v)+' moedas');return v}
+function sellCar(id){const why=canSell(id);if(why){api.toast(why);return 0}const v=sellVal(id),n=CBY[id].n;C.own=C.own.filter(x=>x!==id);delete C.up[id];delete C.vis[id];delete C.paint[id];if(C.cur===id)C.cur=C.own[0];gain(v);api.toast('Vendeu o '+n+' por '+mny(v)+'');return v}
 
 /* ================= TELAS ================= */
 const CSS=`
@@ -702,6 +711,7 @@ const CSS=`
 .crdn2{display:flex;justify-content:center;gap:6px;margin:2px 0 4px}.crdn2 i{width:7px;height:7px;border-radius:9px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width .2s}.crdn2 i.on{width:20px;background:#ff7a00}
 .crspec2{align-items:center}.crspec2 span{background:rgba(255,255,255,.12)!important;color:#fff}.crmot{font-weight:800;font-size:12px;color:#ffd23f}
 .crhero{margin:0 -16px 12px;overflow:hidden;border-radius:0 0 18px 18px}.crhero canvas{display:block;width:100%}
+.crspec2 .crresp{background:linear-gradient(90deg,#ffd23f,#ff7a00)!important;color:#2b1600!important;font-weight:900}
 .crcnt{font-weight:800;color:var(--mute);font-size:13px}
 .crslw{position:relative}.crfull .crsl{flex:0 0 calc(100% - 8px);scroll-snap-align:center;border-radius:20px;border:1px solid var(--line);background:var(--card);padding:12px;display:grid;gap:8px;align-content:start}
 .crsl h4{margin:0;font-size:21px;font-weight:900}.crsl p{margin:0;font-size:13.5px;color:var(--mute);font-weight:600}.crsl .crds{color:var(--ink);font-weight:800}
@@ -803,7 +813,7 @@ function home(el){const c=car(),up=ups(c.id);buildStages();const nx=Math.min(NST
  const P0=spec(c,up);
  el.innerHTML=`<div class="crh">${muteBtn()}<canvas id="crgc"></canvas><div class="crhi">
  <div class="crt"><div><small>${esc(c.ds)}</small><h3>${esc(c.n)}</h3></div><div style="text-align:right"><small>Meia milha</small><b style="font-size:20px;color:#ffd23f">${sec(etOf0(c,up))}</b></div></div>
- <div class="crspec crspec2"><span>${fmt(P0.hp)} cv</span><span>${fmt(P0.kg-75)} kg</span><span>${C.wins} vitórias</span><button class="crmot" id="crmot">Ver motor ›</button></div>
+ <div class="crspec crspec2"><span>${fmt(P0.hp)} cv</span><span>${fmt(P0.kg-75)} kg</span><span>${C.wins} vitórias</span><span class="crresp">★ ${RESP[respLv()][0]} · ${respV()}</span><button class="crmot" id="crmot">Ver motor ›</button></div>
  <div class="creng"><button id="cron">${engOn?'Desligar':'Ligar motor'}</button><button id="crrev">Acelerar</button><button id="crblip">Reduzida</button></div></div></div>
  <div class="crsec">Correr <small>arraste para o lado</small></div><div class="crcar crmodes" id="crmd"></div><div class="crdn2" id="crmdd"></div>
  <div class="crsec">Garagem</div><div class="crcar crsm" id="crgs"></div>`;
@@ -1116,7 +1126,7 @@ const VIS=[
 {k:'hood',n:'Capô',o:['Original','Com entrada de ar','Fibra de carbono','Com saídas de calor'],p:[0,80,140,110]},
 {k:'light',n:'Faróis',o:['Halógeno','Xenon','LED com luz diurna'],p:[0,40,70]},
 {k:'neon',n:'Neon embaixo',o:['Sem neon','Azul','Rosa','Verde','Roxo'],p:[0,60,60,60,60]}];
-const visCost=(c,v,i)=>Math.round(v.p[i]*(1+c.i*.12)/5)*5;
+const visCost=(c,v,i)=>Math.round(v.p[i]*(1+c.i*.12)*disc()/5)*5;
 const visOf=id=>{const v=C.vis[id]||(C.vis[id]={eq:{},own:{}});if(!v.eq)v.eq={};if(!v.own)v.own={};return v};
 const rivalVis=st=>({fin:st.s%6,hood:st.s%4,rim:st.s%6,rimc:(st.s*3)%6,kit:st.L>=2?Math.min(3,st.L-1):0,wing:st.L>=3?3+(st.s%2):0,decal:st.s%10,light:st.s%3,neon:boss(st.s)?1+st.s%4:0});
 /* ---------- peças ---------- */
@@ -1142,8 +1152,8 @@ function paintScr(el){stopEng();const c=car(),vo=visOf(c.id);if(!VP||VP.id!==c.i
  const owned=(k,i)=>!i||(vo.own[k]||[]).includes(i);
  const pend=VIS.filter(v=>(VP.eq[v.k]|0)!==(vo.eq[v.k]|0)&&!owned(v.k,VP.eq[v.k]|0)),cost=pend.reduce((a,v)=>a+visCost(c,v,VP.eq[v.k]|0),0)+(VP.col!==paint(c)&&VP.col!==c.c?PAINT_COST:0);
  el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Visual · ${esc(c.n)}</h3></div>
- <div class="crcard crstick"><div class="cv" id="crpv"></div>${cost||VP.col!==paint(c)?`<div class="crrow"><span class="sp">${cost?'Total das mudanças: <b>'+fmt(cost)+'</b> moedas':'Cor de fábrica: grátis'}</span><button class="crbtn alt" id="crvx">Desfazer</button><button class="crbtn" id="crvok" ${S.coins<cost?'disabled':''}>${cost?'Comprar':'Aplicar'}</button></div>`:''}</div>
- <div class="crcard"><h4>Pintura</h4><p>${PAINT_COST} moedas por cor. A de fábrica é grátis.</p><div class="crpal" id="crpal"></div></div>
+ <div class="crcard crstick"><div class="cv" id="crpv"></div>${cost||VP.col!==paint(c)?`<div class="crrow"><span class="sp">${cost?'Total das mudanças: <b>'+mny(cost)+'</b>':'Cor de fábrica: grátis'}</span><button class="crbtn alt" id="crvx">Desfazer</button><button class="crbtn" id="crvok" ${S.coins<cost?'disabled':''}>${cost?'Comprar':'Aplicar'}</button></div>`:''}</div>
+ <div class="crcard"><h4>Pintura</h4><p>${mny(PAINT_COST)} por cor. A de fábrica é grátis.</p><div class="crpal" id="crpal"></div></div>
  <div class="crl" id="crvl" style="margin-top:12px"></div>`;
  $('crbk').onclick=()=>{VP=null;go('home')};const pv=$('crpv');pv.appendChild(thumb(c,VP.col,320,120,ups(c.id),VP.eq));
  const pal=$('crpal');[c.c,...PAINTS.filter(x=>x!==c.c)].forEach((col,i)=>{const b=document.createElement('button');b.style.background=col;b.setAttribute('aria-label',i?'Cor '+col:'Cor de fábrica');if(VP.col===col)b.className='on';b.onclick=()=>{VP.col=col;paintScr(el)};pal.appendChild(b)});
@@ -1154,7 +1164,7 @@ function paintScr(el){stopEng();const c=car(),vo=visOf(c.id);if(!VP||VP.id!==c.i
  const ux=$('crvx');if(ux)ux.onclick=()=>{VP=null;paintScr(el)}}
 
 /* ---------- fases ---------- */
-function stagesScr(el){stopEng();buildStages();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Fases</h3></div><p class="note" style="margin:0 0 12px">Cada 5 fases tem um chefe (★) e um lugar novo. Fase vencida pode ser repetida quantas vezes quiser e paga 75% do prêmio: ótimo para juntar moedas para peças.</p><div id="crsd" style="margin-bottom:14px"></div><div class="crst2" id="crsg"></div>`;
+function stagesScr(el){stopEng();buildStages();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Fases</h3></div><p class="note" style="margin:0 0 12px">Cada 5 fases tem um chefe (★) e um lugar novo. Fase vencida pode ser repetida quantas vezes quiser e paga 75% do prêmio: ótimo para juntar dólares para peças.</p><div id="crsd" style="margin-bottom:14px"></div><div class="crst2" id="crsg"></div>`;
  $('crbk').onclick=()=>go('home');const g=$('crsg');const show=s=>{const st=STAGES[s-1],won=s<C.stage;const P=spec(st.c,allUp(st.L));P.hp*=st.m;
   $('crsd').innerHTML=`<div class="crcard"><div class="crriv"><div class="crav" style="background:${st.c.c}">${esc(st.n.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div><div><h4>${boss(s)?'Chefe · ':''}${esc(st.n)}</h4><p>Fase ${s} · ${esc(st.v.n)}</p></div></div>
   <div class="cv"></div><div class="crspec"><span>${esc(st.c.n)}</span><span>${fmt(P.hp)} cv</span><span>peças nível ${st.L}</span><span>habilidade ${Math.round(st.sk*100)}%</span><span>prêmio ${fmt(won?rep(st):st.prize)}</span></div>
@@ -1249,7 +1259,7 @@ function pinkScr(el){stopEng();const c=car();if(!PK){el.innerHTML='<div class="c
  <div class="crl" id="crpk"></div><div class="crrow" style="margin-top:12px"><button class="crbtn alt" id="crpkr">Outros desafiantes</button></div>`;
  $('crbk').onclick=()=>{PK=null;go('home')};$('crpkr').onclick=()=>{PK=null;pinkScr(el)};
  const l=$('crpk');PK.offers.forEach((o,i)=>{const d=document.createElement('div');d.className='crcard';const sel=PK.sel===i;
-  d.innerHTML=`<div class="cv"></div><h4>${esc(o.n)} · ${esc(o.c.n)}</h4><p>${esc(o.c.ds)} · peças nível ${o.L} · vale ${fmt(o.c.p)} moedas + peças</p><div class="crrow"><span class="sp"></span>${!can?'':sel?`<button class="crbtn alt" data-x>Cancelar</button><button class="crbtn" data-go>Apostar meu ${esc(c.n)}</button>`:`<button class="crbtn" data-s>Desafiar</button>`}</div>`;
+  d.innerHTML=`<div class="cv"></div><h4>${esc(o.n)} · ${esc(o.c.n)}</h4><p>${esc(o.c.ds)} · peças nível ${o.L} · vale ${mny(o.c.p)} + peças</p><div class="crrow"><span class="sp"></span>${!can?'':sel?`<button class="crbtn alt" data-x>Cancelar</button><button class="crbtn" data-go>Apostar meu ${esc(c.n)}</button>`:`<button class="crbtn" data-s>Desafiar</button>`}</div>`;
   d.querySelector('.cv').appendChild(thumb(o.c,o.c.c,300,110,allUp(o.L),{fin:1+i,rim:(i*2+1)%6,wing:o.L>=3?2:0,kit:o.L>=2?1:0}));
   const b=d.querySelector('[data-s]');if(b)b.onclick=()=>{PK.sel=i;pinkScr(el)};const x=d.querySelector('[data-x]');if(x)x.onclick=()=>{PK.sel=-1;pinkScr(el)};
   const g=d.querySelector('[data-go]');if(g)g.onclick=()=>{const st={s:12+o.c.i,n:o.n,c:o.c,L:o.L,m:o.m,sk:.9,v:VENUES[(o.c.i)%VENUES.length],prize:0};PK=null;startMode('pink',st,{bet:c.id})};
@@ -1262,36 +1272,36 @@ function startMode(mode,st,o){buildStages();stopEng();R=Object.assign({s:0,st,mo
 const rivalCol=(st,mine)=>{let col=st.c.c;if(col===mine)col=PAINTS[(st.s*7)%PAINTS.length];if(col===mine)col=PAINTS[(st.s*7+3)%PAINTS.length];return col};
 function endRace(win,why){if(R.done)return;R.done=1;R.win=win;R.why=why||'';R.endT=R.t;setTimeout(()=>{if(R&&R.done)showRes()},win||why?1300:1100)}
 function showRes(){if(!R||R.ph==='res')return;if(R.mode)return showModeRes();R.ph='res';const me=R.me,bot=R.bot,st=R.st,first=R.s>=C.stage;let prize=0;
- C.races=(C.races||0)+1;if(R.win){C.wins++;prize=first?st.prize:rep(st);if(first)C.stage=R.s+1}else prize=me.st==='out'?0:5;
+ C.races=(C.races||0)+1;if(R.win){C.wins++;prize=first?st.prize:rep(st);if(first){C.stage=R.s+1;addResp(8+R.s*2+(boss(R.s)?40:0))}else addResp(2)}else prize=me.st==='out'?0:5;
  const c=car(),et=me.fin?me.fin:0;if(et){C.best[c.id]=Math.min(C.best[c.id]||99,et)}if(prize)gain(prize);api.save();
  const tr=(a,b,c)=>`<span>${a}</span><b>${b}</b><b>${c}</b>`;const v=x=>x?fmt(x*3.6)+' km/h':'—',T=x=>x?sec(x):'—';
  const box=document.createElement('div');box.className='crres';box.innerHTML=`<div class="crbox"><h3 class="${R.win?'w':'l'}">${R.win?'VITÓRIA!':'DERROTA'}</h3>${R.why?`<p style="margin:0;text-align:center;opacity:.8">${esc(R.why)}</p>`:''}
  <div class="crtab"><span class="h"></span><b class="h">Você</b><b class="h">${esc(st.n.split(' ')[0])}</b>${tr('Reação',me.st!=='out'?(me.rt*1000|0)+' ms':'—',(bot.rt*1000|0)+' ms')}${tr('18 m (60 pés)',T(me.ft),T(bot.ft))}${tr('201 m',T(me.ht),T(bot.ht))}${tr('402 m',T(me.qt),T(bot.qt))}${tr('804 m',me.fin?T(me.fin):'faltou '+Math.max(1,Math.round(DIST-me.pos))+' m',bot.fin?T(bot.fin):'faltou '+Math.max(1,Math.round(DIST-bot.pos))+' m')}${tr('Velocidade final',v(me.top),v(bot.top))}</div>
- ${prize?`<div class="crprize">+${fmt(prize)} moedas</div>`:''}${R.win&&first&&R.s===NST?'<div class="crprize">Você é a nova Lenda do Asfalto!</div>':''}
+ ${prize?`<div class="crprize">+${mny(prize)}</div>`:''}${R.win&&first&&R.s===NST?'<div class="crprize">Você é a nova Lenda do Asfalto!</div>':''}
  ${!R.win&&!R.why?`<p style="margin:0;font-size:13px;opacity:.8;text-align:center">Dica: ${tip()}</p>`:''}
  <div class="crrow">${R.win&&R.s<NST?`<button class="crbtn" data-nx>Próxima fase</button>`:''}<button class="crbtn ${R.win?'alt':''}" data-again>Correr de novo</button><span class="sp"></span><button class="crbtn alt" data-gar>Garagem</button></div></div>`;
  $('crrace').appendChild(box);
  const nx=box.querySelector('[data-nx]');if(nx)nx.onclick=()=>{killRace();startRace(R?R.s+1:1)};
  box.querySelector('[data-again]').onclick=()=>{const s=R.s;killRace();startRace(s)};box.querySelector('[data-gar]').onclick=()=>{killRace();go('home')}}
 /* derrotas dos modos (usadas no resultado e no abandono) */
-function copFine(heat){const fine=Math.min(S.coins,Math.round((40+heat*30)/5)*5);if(fine)S.coins-=fine;if(api&&api.coins)api.coins();C.heat=1;return 'Multa de '+fmt(fine)+' moedas e o nível da polícia volta para 1.'}
+function copFine(heat){const fine=Math.min(S.coins,Math.round((40+heat*30)/5)*5);if(fine)S.coins-=fine;if(api&&api.coins)api.coins();C.heat=1;return 'Multa de '+mny(fine)+' e o nível da polícia volta para 1.'}
 function loseKey(id,opp){if(C.own.length>1&&C.own.includes(id)){C.own=C.own.filter(x=>x!==id);delete C.up[id];delete C.vis[id];delete C.paint[id];if(C.cur===id)C.cur=C.own[0]}return (CBY[id]?CBY[id].n:'Seu carro')+' agora é de '+String(opp||'o rival').split(' ')[0]+'.'}
 /* abandono: quem aposta a chave e sai perde o carro; quem foge da polícia e sai leva multa */
 const ZOA={pink:['Arregou! Saiu correndo a pé e deixou a chave na mão do rival.','Amarelou na hora H. O rival agradece o carro novo.','Pediu pra sair? A chave ficou. Volta quando tiver coragem.','Abandonou o racha... o rival já está tirando foto com o seu carro.'],
  cop:['Desligou o carro no meio da fuga? A viatura só encostou e escreveu a multa.','Fugiu da corrida mas não fugiu da multa.','Achou que sair do jogo apagava a placa? A polícia anotou.','Encostou e se entregou. O guarda até riu.']};
 function abandon(){const p=C.pend;delete C.pend;if(!p)return;let h,msg;
- if(p.mode==='cop'){h='ARREGOU!';msg=copFine(p.heat||1)}else if(p.mode==='net'&&!p.bet){h='ARREGOU!';msg='As '+fmt(p.coins||0)+' moedas apostadas ficaram com '+String(p.opp||'o rival').split(' ')[0]+'.'}else{h='ARREGOU!';msg=loseKey(p.bet,p.opp)}
+ if(p.mode==='cop'){h='ARREGOU!';msg=copFine(p.heat||1)}else if(p.mode==='net'&&!p.bet){h='ARREGOU!';msg='As '+mny(p.coins||0)+' apostadas ficaram com '+String(p.opp||'o rival').split(' ')[0]+'.'}else{h='ARREGOU!';msg=loseKey(p.bet,p.opp)}
  C.races=(C.races||0)+1;const z=ZOA[p.mode==='cop'?'cop':'pink'];C.shame={h,z:z[Math.floor(Math.random()*z.length)],msg};if(api&&api.save)api.save()}
 function showShame(el){const sh=C.shame;if(!sh)return;delete C.shame;if(api&&api.save)api.save();const box=document.createElement('div');box.className='crres crshame';
  box.innerHTML=`<div class="crbox"><div style="font-size:44px;text-align:center">🐔</div><h3 class="l">${esc(sh.h)}</h3><p style="margin:0;text-align:center;font-weight:800">${esc(sh.z)}</p><p style="margin:0;text-align:center;opacity:.85">${esc(sh.msg)}</p><div class="crrow"><span class="sp"></span><button class="crbtn" data-ok>Tá bom, fui fraco</button><span class="sp"></span></div></div>`;
  el.appendChild(box);box.querySelector('[data-ok]').onclick=()=>box.remove()}
 function showModeRes(){delete C.pend;R.ph='res';const me=R.me,st=R.st,c=car();let h,msg='',pz=0;C.races=(C.races||0)+1;
- if(R.mode==='cop'){if(R.win){pz=Math.round((60+R.heat*45)*(1+c.i*.04)/5)*5;C.heat=Math.min(5,(C.heat||1)+1);C.esc=(C.esc||0)+1;h='ESCAPOU!';msg='Você sumiu na madrugada. Recompensa da fuga: +'+fmt(pz)+' moedas. A polícia agora vai mais forte (nível '+C.heat+').'}
+ if(R.mode==='cop'){if(R.win){pz=Math.round((60+R.heat*45)*(1+c.i*.04)/5)*5;C.heat=Math.min(5,(C.heat||1)+1);C.esc=(C.esc||0)+1;h='ESCAPOU!';msg='Você sumiu na madrugada. Recompensa da fuga: +'+mny(pz)+'. A polícia agora vai mais forte (nível '+C.heat+').'}
   else{h='PRESO!';msg=(R.why?R.why+' ':'')+copFine(R.heat)}}
  else if(R.mode==='net'){const o=R.net.result(R);h=o.h;msg=o.msg}
  else{if(R.win){C.wins++;if(!C.own.includes(st.c.id))C.own.push(st.c.id);C.up[st.c.id]=allUp(st.L);C.vis[st.c.id]={eq:Object.assign({},R.rv),own:{}};h='O CARRO É SEU!';msg=st.c.n+' entrou na sua garagem com as peças nível '+st.L+'.'}
   else{h='PERDEU A CHAVE';msg=(R.why?R.why+' ':'')+loseKey(R.bet,st.n)}}
- if(pz)gain(pz);api.save();
+ if(pz)gain(pz);if(R.win)addResp(R.mode==='cop'?20+R.heat*6:45);else if(R.mode==='pink')addResp(-20);api.save();
  const box=document.createElement('div');box.className='crres';box.innerHTML=`<div class="crbox"><h3 class="${R.win?'w':'l'}">${h}</h3><p style="margin:0;text-align:center">${esc(msg)}</p>
  ${me.fin?`<p style="margin:0;text-align:center;opacity:.8">Seu tempo: ${sec(me.fin)} · ${fmt(me.top*3.6)} km/h</p>`:''}
  <div class="crrow"><button class="crbtn" data-again>${R.mode==='cop'?'Fugir de novo':R.mode==='net'?'Revanche':'Outro desafio'}</button><span class="sp"></span><button class="crbtn alt" data-gar>Garagem</button></div></div>`;
@@ -1458,9 +1468,9 @@ function carousel(box,dots,start,onSel){const items=[...box.children];let cur=-1
 /* ---------- garagem: só o carro, o tempo e dois carrosséis ---------- */
 let HM={m:0};
 function homeCards(){buildStages();const nx=Math.min(NST,C.stage),st=STAGES[nx-1],L=[];
- L.push({k:'race',img:'race',t:C.stage>NST?'Campeão! Correr de novo':'Racha · Fase '+nx+(boss(nx)?' ★ chefe':''),s:C.stage>NST?'Você venceu todas as fases':'Contra '+st.n+' de '+st.c.n+' · prêmio '+fmt(st.prize)+' moedas',hot:1,go:()=>startRace(nx)});
- if(window.RachaNet)L.push({k:'net',img:'online',t:'Racha online',s:'Desafie seus amigos valendo moedas ou a chave',go:()=>go('net')});
- if(C.stage>1){const r=Math.min(NST,C.stage-1);L.push({k:'rep',img:'race',t:'Repetir fase '+r,s:'+'+fmt(rep(STAGES[r-1]))+' moedas por vitória contra '+STAGES[r-1].n,go:()=>startRace(r)})}
+ L.push({k:'race',img:'race',t:C.stage>NST?'Campeão! Correr de novo':'Racha · Fase '+nx+(boss(nx)?' ★ chefe':''),s:C.stage>NST?'Você venceu todas as fases':'Contra '+st.n+' de '+st.c.n+' · prêmio '+mny(st.prize)+'',hot:1,go:()=>startRace(nx)});
+ if(window.RachaNet)L.push({k:'net',img:'online',t:'Racha online',s:'Desafie seus amigos valendo dólares ou a chave',go:()=>go('net')});
+ if(C.stage>1){const r=Math.min(NST,C.stage-1);L.push({k:'rep',img:'race',t:'Repetir fase '+r,s:'+'+mny(rep(STAGES[r-1]))+' por vitória contra '+STAGES[r-1].n,go:()=>startRace(r)})}
  L.push({k:'pink',img:'pink',t:'Valendo a chave',s:'Ganhe o carro do rival ou perca o seu',go:()=>{PK=null;go('pink')}});
  L.push({k:'cop',img:'cop',t:'Fuga da polícia',s:'Uma milha com a viatura atrás · nível '+clamp(C.heat||1,1,5),go:()=>go('copi')});
  L.push({k:'stg',img:'stages',t:'Fases',s:Math.min(C.stage-1,NST)+' de '+NST+' vencidas · escolha qualquer uma',go:()=>go('stages')});
@@ -1478,16 +1488,16 @@ function shop(el,mine){stopEng();const list=CARS.slice().sort((a,b)=>a.p-b.p).fi
  $('crbk').onclick=()=>go('home');const ls=$('crls'),W=Math.max(260,Math.min(680,(el.clientWidth||360)-8));
  list.forEach(c=>{const own=C.own.includes(c.id),cur=C.cur===c.id,u=own?ups(c.id):{},P=spec(c,u),et=etOf0(c,u);
   const d=document.createElement('div');d.className='crsl';
-  d.innerHTML=`<div class="crsv"></div><div class="crrow"><h4 class="sp">${esc(c.n)}</h4>${own?(cur?'<span class="crtag ok">EM USO</span>':''):`<span class="crprice">${c.p?'🪙 '+fmt(c.p):'Grátis'}</span>`}</div>
+  d.innerHTML=`<div class="crsv"></div><div class="crrow"><h4 class="sp">${esc(c.n)}</h4>${own?(cur?'<span class="crtag ok">EM USO</span>':''):`<span class="crprice">${c.p?mny(carPrice(c)):'Grátis'}</span>`}</div>
   <p class="crds">${esc(c.ds)}</p><p>${esc(c.tag)}</p>${statBars(c,u).replace('class="crst"','class="crst crst3"')}
   <div class="crspec"><span>${c.g.length} marchas</span><span>${c.awd?'tração 4x4':'tração traseira'}</span><span>${esc(c.gb||'')}</span><span>804 m: ${sec(et)}</span></div>
-  <div class="crrow"><button class="crbtn alt" data-hear>Ouvir</button><button class="crbtn alt" data-mot>Motor</button>${own&&window.CarGame.canSell&&!window.CarGame.canSell(c.id)?'<button class="crbtn alt" data-sell>Vender</button>':''}<span class="sp"></span>${cur?'<button class="crbtn crok" data-work>Oficina</button>':own?'<button class="crbtn" data-use>Usar</button>':`<button class="crbtn" data-buy ${S.coins<c.p?'disabled':''}>Comprar</button>`}</div>`;
+  <div class="crrow"><button class="crbtn alt" data-hear>Ouvir</button><button class="crbtn alt" data-mot>Motor</button>${own&&window.CarGame.canSell&&!window.CarGame.canSell(c.id)?'<button class="crbtn alt" data-sell>Vender</button>':''}<span class="sp"></span>${cur?'<button class="crbtn crok" data-work>Oficina</button>':own?'<button class="crbtn" data-use>Usar</button>':`<button class="crbtn" data-buy ${S.coins<carPrice(c)?'disabled':''}>Comprar</button>`}</div>`;
   d.querySelector('.crsv').appendChild(thumb(c,paint(c),W-24,Math.round((W-24)*.4),u,own?visOf(c.id).eq:{}));
   d.querySelector('[data-hear]').onclick=e=>hear(c,e.currentTarget);d.querySelector('[data-mot]').onclick=()=>{cancelAnimationFrame(hearT);if(gv)gv.set({g:0});PV={id:c.id,k:'eng',l:own?lvl(u,'eng'):0,back:mine?'mine':'shop'};go('part')};
   const us=d.querySelector('[data-use]');if(us)us.onclick=()=>{C.cur=c.id;api.save();api.toast('Agora você corre com o '+c.n);go('home')};
   const wk=d.querySelector('[data-work]');if(wk)wk.onclick=()=>go('parts');
-  const sl=d.querySelector('[data-sell]');if(sl)sl.onclick=()=>{if(!sl.dataset.ok){sl.dataset.ok=1;sl.classList.remove('alt');sl.classList.add('crwarn');sl.textContent='Vender por 🪙 '+fmt(window.CarGame.sellVal(c.id))+'? Toque de novo';setTimeout(()=>{if(sl.isConnected){delete sl.dataset.ok;sl.classList.add('alt');sl.classList.remove('crwarn');sl.textContent='Vender'}},4000);return}if(window.CarGame.sell(c.id))shop(el,mine)};
-  const b=d.querySelector('[data-buy]');if(b)b.onclick=()=>{if(!pay(c.p))return;C.own.push(c.id);C.cur=c.id;api.save();api.toast('Comprou o '+c.n+'!');go('home')};
+  const sl=d.querySelector('[data-sell]');if(sl)sl.onclick=()=>{if(!sl.dataset.ok){sl.dataset.ok=1;sl.classList.remove('alt');sl.classList.add('crwarn');sl.textContent='Vender por '+mny(window.CarGame.sellVal(c.id))+'? Toque de novo';setTimeout(()=>{if(sl.isConnected){delete sl.dataset.ok;sl.classList.add('alt');sl.classList.remove('crwarn');sl.textContent='Vender'}},4000);return}if(window.CarGame.sell(c.id))shop(el,mine)};
+  const b=d.querySelector('[data-buy]');if(b)b.onclick=()=>{if(!pay(carPrice(c)))return;C.own.push(c.id);C.cur=c.id;api.save();api.toast('Comprou o '+c.n+'!');go('home')};
   ls.appendChild(d)});
  const st=SHI[key]!=null?SHI[key]:Math.max(0,list.findIndex(c=>c.id===C.cur));
  const cr=carousel(ls,null,Math.min(st,list.length-1),i=>{SHI[key]=i;const n=$('crcnt');if(n)n.textContent=list.length?(i+1)+'/'+list.length:''});
@@ -1582,7 +1592,7 @@ function bind(){if(!document.getElementById('crcss')){const st=document.createEl
  root.addEventListener('click',e=>{if(e.target.closest('[data-mute]'))setMute()});
  document.addEventListener('visibilitychange',()=>{if(!raf&&scr!=='home')return;if(document.hidden)Snd.suspend();else if(api&&root&&!root.closest('[hidden]'))Snd.resume()})}
 window.CarGame={_part:(...a)=>drawPart(...a),sell:id=>sellCar(id),sellVal:id=>sellVal(id),canSell:id=>canSell(id),_draw:(...a)=>drawCar(...a),_end:(w,why)=>{if(R&&!R.done)endRace(w,why)},_sim:{racer,stepR,shiftR,launchR},_rec:{recBank,DSP,recBankFor,sndCfg,REC,Snd,recKey},_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
- net:{C:()=>C,S:()=>S,api:()=>api,car,ups,paint,visOf,CBY,thumb,fmt,esc,sec,pay,gain,loseKey,allUp,racer,stepR,shiftR,downR,nosR,launchR,PARTS,DIST,VENUES,go,render,toTop,stopEng,
+ net:{C:()=>C,S:()=>S,api:()=>api,car,ups,paint,visOf,CBY,thumb,fmt,mny,esc,sec,pay,gain,addResp,loseKey,allUp,racer,stepR,shiftR,downR,nosR,launchR,PARTS,DIST,VENUES,go,render,toTop,stopEng,
   hero:el=>addHero(el),start:(st,o)=>{buildStages();stopEng();R=Object.assign({s:0,st,mode:'net',dist:DIST},o);C.pend={mode:'net',bet:o.bet,coins:o.coins,opp:st.n};api.save();scr='race';render();toTop()},
   scr:()=>scr,R:()=>R},
  init(s){initC(s)},

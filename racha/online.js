@@ -47,7 +47,7 @@ function clean(p){const k=K();if(!p||typeof p!=='object'||!k.CBY[p.car])return n
 const other=()=>role==='h'?'g':'h';
 const opp=()=>room&&clean(room[other()]);
 const bet=()=>{const b=room&&room.bet;if(b&&b.k==='k')return{k:'k'};return{k:'c',v:BETS.includes(b&&b.v)?b.v:100}};
-const betTxt=b=>b.k==='k'?'Valendo a chave':K().fmt(b.v)+' moedas';
+const betTxt=b=>b.k==='k'?'Valendo a chave':K().mny(b.v)+'';
 
 /* ---------- telas ---------- */
 const NS={scr:'lobby',list:null,busy:false,err:''};
@@ -86,7 +86,7 @@ function showList(){const box=$('crrooms');if(!box)return;const k=K();if(NS.list
   d.innerHTML=`<span class="sp"><b>${k.esc(h.n)}</b> · ${k.esc(k.CBY[h.car].n)}<br><small>${betTxt(b)} · sala ${c}</small></span><button class="crbtn">Entrar</button>`;d.querySelector('button').onclick=()=>join(c);box.appendChild(d)})}
 
 async function create(b){if(NS.busy)return;const k=K(),S=k.S(),C=k.C();
- if(b.k==='c'&&S.coins<b.v){k.api().toast('Você tem só '+k.fmt(S.coins)+' moedas');return}
+ if(b.k==='c'&&S.coins<b.v){k.api().toast('Você tem só '+k.mny(S.coins)+'');return}
  if(b.k==='k'&&C.own.length<2){k.api().toast('Para apostar a chave você precisa de pelo menos 2 carros');return}
  NS.busy=true;try{let c='';for(let i=0;i<5;i++){c=newCode();const r=await req('GET','rooms/'+c);if(!r)break;c=''}if(!c)throw new Error('sem código');
   await req('PUT','rooms/'+c,{ts:{'.sv':'timestamp'},n:1,bet:b,h:mySlot()});role='h';listen(c);NS.scr='room';syncClock();paint()}
@@ -98,7 +98,7 @@ async function join(c){c=String(c||'').toUpperCase().trim();const k=K();if(!/^[A
 function leave(){const c=code,r=role;stopListen();code='';role='';room=null;NS.scr='lobby';NS.list=null;if(!c)return;
  if(r==='h')req('DELETE','rooms/'+c).catch(()=>{});else req('DELETE','rooms/'+c+'/g').catch(()=>{})}
 
-function canBet(b){const k=K();if(b.k==='c')return k.S().coins>=b.v?'':'Você precisa de '+k.fmt(b.v)+' moedas (tem '+k.fmt(k.S().coins)+').';return k.C().own.length>=2?'':'Para apostar a chave você precisa de pelo menos 2 carros.'}
+function canBet(b){const k=K();if(b.k==='c')return k.S().coins>=b.v?'':'Você precisa de '+k.mny(b.v)+' (tem '+k.fmt(k.S().coins)+').';return k.C().own.length>=2?'':'Para apostar a chave você precisa de pelo menos 2 carros.'}
 function roomScr(){const k=K();if(!room){el.innerHTML=`${head('Sala '+code)}<p class="note">Conectando…</p>`;$('crbk').onclick=back;return}
  const me=room[role],o=opp(),b=bet(),why=canBet(b),C=k.C();
  // meu carro mudou (trocou na garagem)? atualiza a sala e tira o "pronto"
@@ -164,11 +164,11 @@ function netRace(go,b,o){const k=K(),c0=code,me0=role,n=go.n;let R=null,sent={},
    if(el>8&&!L0()&&!N.out&&me.st==='go'){N.out=1}},
   result(r){R=r;const C=k.C(),cur=k.car();let h,msg;C.races=(C.races||0)+1;const nm=o.n.split(' ')[0];
    if(R.draw){if(b.k==='c')k.gain(b.v);h='EMPATE';msg='Tempo igualzinho! Cada um ficou com o que apostou.'}
-   else if(R.win){C.wins++;h='VOCÊ GANHOU!';
-    if(b.k==='c'){k.gain(b.v*2);msg='+'+k.fmt(b.v*2)+' moedas. '+nm+' vai ter que treinar mais.'}
+   else if(R.win){C.wins++;k.addResp&&k.addResp(b.k==='k'?40:15);h='VOCÊ GANHOU!';
+    if(b.k==='c'){k.gain(b.v*2);msg='+'+k.mny(b.v*2)+'. '+nm+' vai ter que treinar mais.'}
     else{const id=o.car;const had=C.own.includes(id);if(!had)C.own.push(id);const up=k.ups(id);k.PARTS.forEach(x=>up[x.k]=Math.max(had?up[x.k]|0:0,o.up[x.k]|0));if(!had){C.vis[id]={eq:Object.assign({},o.vis),own:{}};if(o.col!==k.CBY[id].c)C.paint[id]=o.col}
      msg=had?'Você já tinha o '+k.CBY[id].n+': ficou com as melhores peças dos dois.':'O '+k.CBY[id].n+' de '+nm+' agora é seu, com as peças.'}}
-   else{h='VOCÊ PERDEU';msg=(R.why?R.why+' ':'')+(b.k==='c'?'As '+k.fmt(b.v)+' moedas ficaram com '+nm+'.':k.loseKey(cur.id,o.n))}
+   else{h='VOCÊ PERDEU';msg=(R.why?R.why+' ':'')+(b.k==='c'?'As '+k.mny(b.v)+' ficaram com '+nm+'.':k.loseKey(cur.id,o.n))}
    if(N.fin&&R.me.fin)msg+=' Tempos: você '+k.sec(R.me.fin+R.me.rt)+' × '+nm+' '+k.sec(N.fin.et+N.fin.rt)+' (com a reação).';
    k.api().save();return{h,msg}},
   kill(r){if(r&&!r.done&&!sent.Q){sent.Q=1;ev({k:'Q'})}if(RN===N)RN=null}};

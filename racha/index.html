@@ -59,11 +59,11 @@ textarea.fld{min-height:90px;font:12px monospace}
  <header><h1>RACHA</h1><span class="coins" id="coins">0</span><button class="gear" id="mus" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="moff" d="M3 3l18 18"/></svg></button><button class="gear" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
  <main><div id="cars"><div class="cr" id="crv"></div></div></main>
 </div>
-<div class="welcome" id="welcome"><div class="wb"><h2>RACHA</h2><p>Arrancadas de meia milha, garagem, peças e racha online valendo moedas ou a chave do carro.</p><input class="fld" id="wname" maxlength="20" placeholder="Seu nome de piloto" autocomplete="nickname"><button class="pri" id="wgo">Acelerar</button><p style="font-size:13px;margin-top:14px">Já tem garagem no Foco? Depois, em Ajustes, dá para trazer os carros.</p></div></div>
+<div class="welcome" id="welcome"><div class="wb"><h2>RACHA</h2><p>Arrancadas de meia milha, garagem, peças e racha online valendo dólares ou a chave do carro.</p><input class="fld" id="wname" maxlength="20" placeholder="Seu nome de piloto" autocomplete="nickname"><button class="pri" id="wgo">Acelerar</button><p style="font-size:13px;margin-top:14px">Já tem garagem no Foco? Depois, em Ajustes, dá para trazer os carros.</p></div></div>
 <div class="sheet" id="sheet"><div class="sbox" id="sbox"></div></div>
 <div class="toast" id="toast"></div>
-<script src="cars.js?v=50"></script>
-<script src="online.js?v=4"></script>
+<script src="cars.js?v=51"></script>
+<script src="online.js?v=5"></script>
 <script src="music.js?v=1"></script>
 <script>
 (()=>{
@@ -74,7 +74,7 @@ if(!S||typeof S!=='object')S={coins:250,cars:{},since:Date.now()};
 if(!(S.coins>=0))S.coins=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let tT=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),3800)};
-const coins=()=>{$('coins').textContent='🪙 '+fmt(S.coins)};
+const coins=()=>{$('coins').textContent='$ '+fmt(S.coins)};
 const api={S,save,toast,coins};
 window.CarGame.init(S);coins();
 const start=()=>{window.CarGame.open(api)};
@@ -87,7 +87,7 @@ const close=()=>$('sheet').classList.remove('on');
 $('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
 $('gear').onclick=()=>{const b=$('sbox');b.innerHTML=`<h2>Ajustes</h2>
  <h3>Nome de piloto</h3><p>É o nome que seus amigos veem no racha online.</p><input class="fld" id="sname" maxlength="20" value="${String(S.user&&S.user.name||'').replace(/[&<>"]/g,'')}"><button class="sec" id="ssave">Salvar nome</button>
- <h3>Trazer garagem do Foco</h3><p>No Foco, vá em Ajustes > Copiar backup e cole aqui. Vêm os carros, peças e visual (as moedas do Foco ficam no Foco). Substitui a garagem do Racha.</p><textarea class="fld" id="sfoco" placeholder="Cole aqui o backup do Foco"></textarea><button class="sec" id="simp">Trazer carros</button>
+ <h3>Trazer garagem do Foco</h3><p>No Foco, vá em Ajustes > Copiar backup e cole aqui. Vêm os carros, peças e visual (o dinheiro do Foco fica no Foco). Substitui a garagem do Racha.</p><textarea class="fld" id="sfoco" placeholder="Cole aqui o backup do Foco"></textarea><button class="sec" id="simp">Trazer carros</button>
  <h3>Música de fundo</h3><p>Três músicas originais, feitas para o Racha. Na corrida ela abaixa para você ouvir o motor.</p><div id="smus"></div><p style="margin-top:8px">Volume</p><input type="range" id="smv" min="0" max="1" step="0.05" style="width:100%">
  <h3>Som dos motores</h3><p>Gravado: cada motor é gravado uma vez e fica salvo no celular (mais leve, sem picotar). Ao vivo: o ronco é gerado na hora.</p><button class="sec" id="ssg">${localStorage.getItem('racha-snd')==='live'?'':'✓ '}Gravado</button><button class="sec" id="ssl">${localStorage.getItem('racha-snd')==='live'?'✓ ':''}Ao vivo</button>
  <h3>Backup do Racha</h3><p>Para levar seu progresso para outro celular.</p><button class="sec" id="scopy">Copiar backup</button><button class="sec" id="srest">Restaurar backup</button><div id="sarea"></div>
