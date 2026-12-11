@@ -1,0 +1,57 @@
+name: Gerar APK do Racha
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android-racha/**'
+      - '.github/workflows/racha-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      # Mesma chave do Foco (android/foco-release.p12), trancada pelo segredo FOCO_KEY_PASS.
+      - name: Conferir a chave
+        env:
+          FOCO_KEY_PASS: ${{ secrets.FOCO_KEY_PASS }}
+        run: |
+          if [ ${#FOCO_KEY_PASS} -lt 20 ] || [ ! -f android/foco-release.p12 ]; then
+            echo "::error::Falta o segredo FOCO_KEY_PASS ou a chave android/foco-release.p12 (rode antes o workflow do Foco)."
+            exit 1
+          fi
+
+      - name: Compilar APK assinado
+        env:
+          FOCO_KEY_PASS: ${{ secrets.FOCO_KEY_PASS }}
+        run: gradle -p android-racha assembleRelease -PversionCode=${{ github.run_number }} --no-daemon
+
+      - name: Renomear
+        run: cp android-racha/app/build/outputs/apk/release/app-release.apk Racha.apk
+
+      - name: Publicar em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: racha-apk
+          name: Racha para Android
+          make_latest: false
+          files: Racha.apk
+          body: |
+            Baixe o **Racha.apk** abaixo no celular Android e toque para instalar.
+            Link direto: https://github.com/${{ github.repository }}/releases/download/racha-apk/Racha.apk
+            Versão 1.0.${{ github.run_number }}. O jogo vem do site e se atualiza sozinho; o racha online precisa de internet.

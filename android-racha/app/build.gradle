@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+def vc = (project.findProperty('versionCode') ?: '1') as Integer
+
+android {
+    namespace 'io.github.suicinivv3071.racha'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.suicinivv3071.racha'
+        minSdk 24
+        targetSdk 34
+        versionCode vc
+        versionName "1.0.${vc}"
+    }
+    // A chave fica no repo, mas trancada: a senha só existe no segredo FOCO_KEY_PASS do GitHub (e com o Vini).
+    signingConfigs {
+        foco {
+            storeFile file('../../android/foco-release.p12')
+            storeType 'pkcs12'
+            storePassword System.getenv('FOCO_KEY_PASS') ?: ''
+            keyAlias 'foco'
+            keyPassword System.getenv('FOCO_KEY_PASS') ?: ''
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.foco
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

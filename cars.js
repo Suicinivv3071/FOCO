@@ -655,7 +655,7 @@ const etMemo={};
 const etOf0=(c,up)=>{const k=c.id+JSON.stringify(up||{});if(etMemo[k])return etMemo[k];const P=spec(c,up);const b=bestLaunch(P,.05);return etMemo[k]=simRun(P,{lr:P.red*b.lr,sr:.95}).et};
 
 function render(){stopLoops();const el=$('crv');if(!el)return;Snd.room(scr==='race'?.1:.32);
- if(scr==='home'){home(el);showShame(el)}else if(scr==='shop')shop(el);else if(scr==='mine')shop(el,1);else if(scr==='parts')partsScr(el);else if(scr==='paint')paintScr(el);else if(scr==='part')partScr(el);else if(scr==='stages')stagesScr(el);else if(scr==='race')raceScr(el);else if(scr==='pink')pinkScr(el)}
+ if(scr==='home'){home(el);showShame(el)}else if(scr==='shop')shop(el);else if(scr==='mine')shop(el,1);else if(scr==='parts')partsScr(el);else if(scr==='paint')paintScr(el);else if(scr==='part')partScr(el);else if(scr==='stages')stagesScr(el);else if(scr==='race')raceScr(el);else if(scr==='pink')pinkScr(el);else if(scr==='net'&&window.RachaNet)window.RachaNet.screen(el)}
 const toTop=()=>{const g=$('cars');if(!g)return;if(g.classList.contains('gfs'))g.scrollTop=0;else{const m=g.closest('main');if(m)m.scrollTop=0}};
 const go=s=>{scr=s;render();toTop()};
 
@@ -667,12 +667,13 @@ function home(el){const c=car(),up=ups(c.id);buildStages();const nx=Math.min(NST
  ${statBars(c,up)}
  <div class="creng"><button id="cron">${engOn?'Desligar':'Ligar motor'}</button><button id="crrev">Acelerar</button><button id="crblip">Reduzida</button></div></div></div>
  <div style="margin-top:14px"><button class="crgo" id="crgo"><b>${C.stage>NST?'Campeão! Correr de novo':'Racha · Fase '+nx+(boss(nx)?' (chefe)':'')}</b><span>${C.stage>NST?'Você venceu todas as fases':'Contra '+esc(st.n)+' de '+esc(st.c.n)+' · prêmio '+fmt(st.prize)+' moedas'}</span></button></div>
+ ${window.RachaNet?'<button class="crb crmode crnet" id="crnet" style="width:100%;margin-top:10px"><b>Racha online</b><span>Desafie seus amigos valendo moedas ou a chave do carro</span></button>':''}
  ${C.stage>1?`<button class="crb crmode" id="crrep" style="width:100%;margin-top:10px"><b>Repetir fase ${Math.min(NST,C.stage-1)} e ganhar moedas</b><span>Contra ${esc(STAGES[Math.min(NST,C.stage-1)-1].n)} · +${fmt(rep(STAGES[Math.min(NST,C.stage-1)-1]))} moedas por vitória · ou escolha outra em Fases</span></button>`:''}
  <div class="crgrid"><button class="crb" id="crmy"><b>Minha garagem</b><span>${C.own.length} ${C.own.length>1?'carros seus':'carro seu'} · trocar de carro</span></button><button class="crb" id="crsh"><b>Concessionária</b><span>${CARS.length-C.own.filter(x=>CBY[x]).length} carros à venda</span></button><button class="crb" id="crpt"><b>Peças e melhorias</b><span>Motor, turbo, escape, nitro…</span></button>
  <button class="crb" id="crpn"><b>Visual</b><span>Pintura, aerofólio, bodykit, rodas, neon</span></button><button class="crb" id="crfs"><b>Fases</b><span>${Math.min(C.stage-1,NST)}/${NST} vencidas</span></button>
  <button class="crb crmode" id="crpk"><b>Valendo a chave</b><span>Ganhe o carro do rival ou perca o seu</span></button><button class="crb crmode" id="crcop"><b>Fuga da polícia</b><span>Uma milha com a viatura atrás · nível ${clamp(C.heat||1,1,5)}</span></button></div>
  <p class="note" style="margin-top:12px">Segure o acelerador, mantenha o ponteiro na faixa verde e solte a embreagem no verde. Troque de marcha quando as luzes ficarem azuis.</p>`;
- $('crgo').onclick=()=>startRace(Math.min(NST,C.stage));$('crmot').onclick=()=>{PV={id:c.id,k:'eng',l:lvl(up,'eng'),back:'home'};go('part')};$('crsh').onclick=()=>go('shop');$('crmy').onclick=()=>go('mine');$('crpt').onclick=()=>go('parts');$('crpn').onclick=()=>go('paint');$('crfs').onclick=()=>go('stages');const rp=$('crrep');if(rp)rp.onclick=()=>startRace(Math.min(NST,C.stage-1));$('crpk').onclick=()=>{PK=null;go('pink')};$('crcop').onclick=()=>copStart();
+ $('crgo').onclick=()=>startRace(Math.min(NST,C.stage));$('crmot').onclick=()=>{PV={id:c.id,k:'eng',l:lvl(up,'eng'),back:'home'};go('part')};$('crsh').onclick=()=>go('shop');$('crmy').onclick=()=>go('mine');$('crpt').onclick=()=>go('parts');$('crpn').onclick=()=>go('paint');$('crfs').onclick=()=>go('stages');const rp=$('crrep');if(rp)rp.onclick=()=>startRace(Math.min(NST,C.stage-1));$('crpk').onclick=()=>{PK=null;go('pink')};$('crcop').onclick=()=>copStart();const nt=$('crnet');if(nt)nt.onclick=()=>go('net');
  $('cron').onclick=async()=>{await Snd.init();if(engOn){engOn=false;if(gv){gv.set({g:0});}$('cron').textContent='Ligar motor';$('cron').classList.remove('on')}else{engStart()}};
  const rb=$('crrev');const dn=async e=>{e.preventDefault();rb.classList.add('on');revHold=true;if(!engOn)await engStart()},upF=()=>{rb.classList.remove('on');revHold=false};
  rb.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(v=>rb.addEventListener(v,upF));
@@ -966,11 +967,11 @@ function startRace(s){buildStages();stopEng();R={s,st:STAGES[s-1]};scr='race';re
 function raceScr(el){const st=R.st,c=car(),up=ups(c.id);
  el.innerHTML=`<div class="crrace" id="crrace"><canvas id="crcv"></canvas><button class="crx" id="crq">✕ Sair</button>${muteBtn()}
  <div class="crctl"><button class="crsh" id="crshift">EMBRE-<br>AGEM</button><button class="crnos" id="crnos">NITRO</button><button class="crdn" id="crdn">▼<br>REDUZ</button><button class="crgas" id="crgas">ACELE-<br>RADOR</button></div></div>`;
- const P=spec(c,up),BP=spec(st.c,allUp(st.L));BP.T*=st.m;BP.hp*=st.m;P.dist=BP.dist=R.dist||DIST;if(R.mode==='cop')BP.dist=1e6;const me=racer(P),bot=racer(BP);if(R.start)bot.pos=R.start;const lw=bestLaunch(P),bl=bestLaunch(BP);
+ const P=spec(c,up),BP=spec(st.c,st.up||allUp(st.L));BP.T*=st.m;BP.hp*=st.m;P.dist=BP.dist=R.dist||DIST;if(R.mode==='cop')BP.dist=1e6;const me=racer(P),bot=racer(BP);if(R.start)bot.pos=R.start;const lw=bestLaunch(P),bl=bestLaunch(BP);
  const ai={rt:R.mode==='cop'?.9:lerp(.55,.17,st.sk)+Math.random()*.12*(1-st.sk),lr:clamp(bl.lr+(Math.random()-.5)*(1-st.sk)*.5,.3,1),sr:()=>clamp(.95+(Math.random()-.55)*(1-st.sk)*.35,.8,.995),nx:0};ai.nx=ai.sr();
- R=Object.assign(R,{rc:R.mode==='cop'?'#111418':rivalCol(st,paint(c)),rv:R.mode==='cop'?{rim:1,rimc:1,light:2}:rivalVis(st),me,bot,P,BP,lw,ai,ph:'stage',sp:{},post:null,t:0,tree:-1,green:0,thr:0,msg:'',msgT:0,parts:[],marks:[],fin:0,done:0,wa:0,wb:0,ft:0,fls:[],jump:0,cam:0});
+ R=Object.assign(R,{rc:st.col||(R.mode==='cop'?'#111418':rivalCol(st,paint(c))),rv:st.vis||(R.mode==='cop'?{rim:1,rimc:1,light:2}:rivalVis(st)),me,bot,P,BP,lw,ai,ph:'stage',sp:{},post:null,t:0,tree:-1,green:0,thr:0,msg:'',msgT:0,parts:[],marks:[],fin:0,done:0,wa:0,wb:0,ft:0,fls:[],jump:0,cam:0});if(R.net)R.net.begin(R);
  // som
- (async()=>{await Snd.init();if(!Snd.ok||!R||R.me!==me)return;if(gv){gv.set({g:0})}R.vm=gv||Snd.voice();gv=R.vm;R.vb=Snd.voice();if(R.mode==='cop')Snd.siren();if(R.vm){R.vm.set({cfg:sndCfg(c,up),rpm:c.idle,jump:1,g:1,st:0,exh:lvl(up,'exh')});R.vm.vol(.95);R.vm.panTo(0)}if(R.vb){R.vb.set({cfg:sndCfg(st.c,allUp(st.L)),rpm:st.c.idle,jump:1,g:1,exh:st.L});R.vb.vol(.3)}})();
+ (async()=>{await Snd.init();if(!Snd.ok||!R||R.me!==me)return;if(gv){gv.set({g:0})}R.vm=gv||Snd.voice();gv=R.vm;R.vb=Snd.voice();if(R.mode==='cop')Snd.siren();if(R.vm){R.vm.set({cfg:sndCfg(c,up),rpm:c.idle,jump:1,g:1,st:0,exh:lvl(up,'exh')});R.vm.vol(.95);R.vm.panTo(0)}if(R.vb){R.vb.set({cfg:sndCfg(st.c,st.up||allUp(st.L)),rpm:st.c.idle,jump:1,g:1,exh:st.up?lvl(st.up,'exh'):st.L});R.vb.vol(.3)}})();
  const gas=$('crgas'),sh=$('crshift'),nb=$('crnos');
  $('crrace').addEventListener('pointerdown',()=>{if(Snd.ctx&&Snd.ctx.state!=='running')Snd.ctx.resume().catch(()=>{});if(Snd.ok&&R&&R.me===me&&!R.vm&&!mute()){R.vm=gv=Snd.voice();if(R.vm){R.vm.set({cfg:sndCfg(c,up),rpm:me.rpm,jump:1,g:1,exh:lvl(up,'exh')});R.vm.vol(.95)}}},true);
  const gd=e=>{e.preventDefault();try{gas.setPointerCapture(e.pointerId)}catch(x){}R.thr=1;gas.classList.add('dn')},gu=()=>{R.thr=0;gas.classList.remove('dn')};
@@ -992,15 +993,15 @@ function doDown(){if(!R)return;const k=downR(R.me);if(!k)return;say((k==='alto'?
 function doNos(){if(!R)return;if(nosR(R.me)){say('NITRO!','#60a5fa');const b=$('crnos');if(b){b.classList.add('on');b.innerHTML='NITRO<br>×'+R.me.nl}}}
 addEventListener('keydown',e=>{if(!R||scr!=='race'||!raf)return;const k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){e.preventDefault();R.thr=1;const g=$('crgas');if(g)g.classList.add('dn')}else if((k===' '||k==='arrowright'||k==='d')&&!e.repeat){e.preventDefault();doShift()}else if((k==='n'||k==='shift')&&!e.repeat){doNos()}else if((k==='arrowdown'||k==='s'||k==='arrowleft'||k==='a')&&!e.repeat){e.preventDefault();doDown()}});
 addEventListener('keyup',e=>{if(!R)return;const k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){R.thr=0;const g=$('crgas');if(g)g.classList.remove('dn')}});
-function tickRace(dt){const me=R.me,bot=R.bot,P=R.P,ai=R.ai;R.t+=dt;if(R.msgT>0)R.msgT-=dt;
+function tickRace(dt){if(R.net)R.net.pre(R,dt);else R.t+=dt;const me=R.me,bot=R.bot,P=R.P,ai=R.ai;if(R.msgT>0)R.msgT-=dt;
  // árvore: pré-estágio, estágio, 3 amarelas, verde
- if(R.ph==='stage'&&R.t>1.6){R.ph='tree';R.treeT=R.t+.8+Math.random()*1.4;R.tree=0}
+ if(R.ph==='stage'&&R.t>1.6){R.ph='tree';R.treeT=R.net?R.net.treeT:R.t+.8+Math.random()*1.4;R.tree=0}
  if(R.ph==='tree'&&!R.green){const k=Math.floor((R.t-R.treeT)/.5);if(R.t>=R.treeT&&k>R.tree-1&&k<3&&k>=0&&R.tree!==k+1){R.tree=k+1;Snd.beep(660,.09,.05)}if(R.t>=R.treeT+1.5){R.green=R.t;R.tree=4;Snd.beep(1320,.25,.07);const b=$('crshift');if(b&&me.st==='pre'){b.classList.add('crgreen');b.innerHTML='SOLTAR!'}}}
  // bot
- if(bot.st==='pre'){bot.rpm+=((R.ph==='tree'?BPl():bot.P.idle)-bot.rpm)*Math.min(1,dt*5);bot.load=R.ph==='tree'?.7:.1;if(R.green&&R.t-R.green>=ai.rt)launchR(bot,ai.rt)}
- else if(bot.st==='go'&&!bot.fin){const q=bot.rpm/bot.P.red;if(!bot.sh&&q>=ai.nx&&bot.gi<bot.P.g.length-1){shiftR(bot);ai.nx=ai.sr();if(R.vb)R.vb.set({clunk:.6,brap:bot.P.shift<.25?2:0,bov:bot.boost>.4?.8:0})}if(bot.gi>=1&&bot.nl>0&&!bot.nt&&Math.random()<dt*2)nosR(bot)}
+if(!R.net){if(bot.st==='pre'){bot.rpm+=((R.ph==='tree'?BPl():bot.P.idle)-bot.rpm)*Math.min(1,dt*5);bot.load=R.ph==='tree'?.7:.1;if(R.green&&R.t-R.green>=ai.rt)launchR(bot,ai.rt)}
+ else if(bot.st==='go'&&!bot.fin){const q=bot.rpm/bot.P.red;if(!bot.sh&&q>=ai.nx&&bot.gi<bot.P.g.length-1){shiftR(bot);ai.nx=ai.sr();if(R.vb)R.vb.set({clunk:.6,brap:bot.P.shift<.25?2:0,bov:bot.boost>.4?.8:0})}if(bot.gi>=1&&bot.nl>0&&!bot.nt&&Math.random()<dt*2)nosR(bot)}}
  const steps=Math.max(1,Math.round(dt*240)),h=dt/steps;
- for(let i=0;i<steps;i++){stepR(me,h,me.st==='go'&&!me.fin?R.thr:(me.st==='pre'?R.thr:0));stepR(bot,h,bot.st==='go'&&!bot.fin?1:0);if(me.bov&&R.vm)R.vm.set({bov:1});if(bot.bov&&R.vb)R.vb.set({bov:.8})}
+ for(let i=0;i<steps;i++){stepR(me,h,me.st==='go'&&!me.fin?R.thr:(me.st==='pre'?R.thr:0));if(!R.net)stepR(bot,h,bot.st==='go'&&!bot.fin?1:0);if(me.bov&&R.vm)R.vm.set({bov:1});if(bot.bov&&R.vb)R.vb.set({bov:.8})}
  if(me.st==='go'&&me.fin){me.v*=Math.pow(.55,dt);
   // depois da chegada: freia e reduz as marchas com "punta-tacco" (aceleradinha a cada reduzida)
   const po=R.post||(R.post={bl:0});if(po.bl>0)po.bl-=dt;else if(me.gi>0&&wheelRpm(me,me.gi)<me.P.red*.45&&me.v>5){me.gi--;po.bl=.17;if(R.vm)R.vm.set({clunk:.75})}
@@ -1022,6 +1023,7 @@ function tickRace(dt){const me=R.me,bot=R.bot,P=R.P,ai=R.ai;R.t+=dt;if(R.msgT>0)
   if(!R.done&&me.fin)endRace(true);
   if(me.st==='pre'&&R.green&&R.t-R.green>1.2&&!R.done){me.st='out';endRace(false,'Você ficou parado e a polícia chegou.')}
   return}
+if(R.net){R.net.post(R);R.net.end(R);return}
  if(!R.done&&me.fin&&bot.fin)endRace(me.fin+me.rt<=bot.fin+bot.rt);
  if(!R.done&&(me.fin||bot.fin)){const a=me.fin?me.fin+me.rt:0,b=bot.fin?bot.fin+bot.rt:0;if(me.fin&&!bot.fin&&R.t-R.green>a+.01)endRace(true);else if(bot.fin&&!me.fin&&R.t-R.green>b+.01)endRace(false)}}
 const BPl=()=>R.bot.P.red*R.ai.lr;
@@ -1074,7 +1076,7 @@ function loseKey(id,opp){if(C.own.length>1&&C.own.includes(id)){C.own=C.own.filt
 const ZOA={pink:['Arregou! Saiu correndo a pé e deixou a chave na mão do rival.','Amarelou na hora H. O rival agradece o carro novo.','Pediu pra sair? A chave ficou. Volta quando tiver coragem.','Abandonou o racha... o rival já está tirando foto com o seu carro.'],
  cop:['Desligou o carro no meio da fuga? A viatura só encostou e escreveu a multa.','Fugiu da corrida mas não fugiu da multa.','Achou que sair do jogo apagava a placa? A polícia anotou.','Encostou e se entregou. O guarda até riu.']};
 function abandon(){const p=C.pend;delete C.pend;if(!p)return;let h,msg;
- if(p.mode==='cop'){h='ARREGOU!';msg=copFine(p.heat||1)}else{h='ARREGOU!';msg=loseKey(p.bet,p.opp)}
+ if(p.mode==='cop'){h='ARREGOU!';msg=copFine(p.heat||1)}else if(p.mode==='net'&&!p.bet){h='ARREGOU!';msg='As '+fmt(p.coins||0)+' moedas apostadas ficaram com '+String(p.opp||'o rival').split(' ')[0]+'.'}else{h='ARREGOU!';msg=loseKey(p.bet,p.opp)}
  C.races=(C.races||0)+1;const z=ZOA[p.mode==='cop'?'cop':'pink'];C.shame={h,z:z[Math.floor(Math.random()*z.length)],msg};if(api&&api.save)api.save()}
 function showShame(el){const sh=C.shame;if(!sh)return;delete C.shame;if(api&&api.save)api.save();const box=document.createElement('div');box.className='crres crshame';
  box.innerHTML=`<div class="crbox"><div style="font-size:44px;text-align:center">🐔</div><h3 class="l">${esc(sh.h)}</h3><p style="margin:0;text-align:center;font-weight:800">${esc(sh.z)}</p><p style="margin:0;text-align:center;opacity:.85">${esc(sh.msg)}</p><div class="crrow"><span class="sp"></span><button class="crbtn" data-ok>Tá bom, fui fraco</button><span class="sp"></span></div></div>`;
@@ -1082,16 +1084,17 @@ function showShame(el){const sh=C.shame;if(!sh)return;delete C.shame;if(api&&api
 function showModeRes(){delete C.pend;R.ph='res';const me=R.me,st=R.st,c=car();let h,msg='',pz=0;C.races=(C.races||0)+1;
  if(R.mode==='cop'){if(R.win){pz=Math.round((60+R.heat*45)*(1+c.i*.04)/5)*5;C.heat=Math.min(5,(C.heat||1)+1);C.esc=(C.esc||0)+1;h='ESCAPOU!';msg='Você sumiu na madrugada. Recompensa da fuga: +'+fmt(pz)+' moedas. A polícia agora vai mais forte (nível '+C.heat+').'}
   else{h='PRESO!';msg=(R.why?R.why+' ':'')+copFine(R.heat)}}
+ else if(R.mode==='net'){const o=R.net.result(R);h=o.h;msg=o.msg}
  else{if(R.win){C.wins++;if(!C.own.includes(st.c.id))C.own.push(st.c.id);C.up[st.c.id]=allUp(st.L);C.vis[st.c.id]={eq:Object.assign({},R.rv),own:{}};h='O CARRO É SEU!';msg=st.c.n+' entrou na sua garagem com as peças nível '+st.L+'.'}
   else{h='PERDEU A CHAVE';msg=(R.why?R.why+' ':'')+loseKey(R.bet,st.n)}}
  if(pz)gain(pz);api.save();
  const box=document.createElement('div');box.className='crres';box.innerHTML=`<div class="crbox"><h3 class="${R.win?'w':'l'}">${h}</h3><p style="margin:0;text-align:center">${esc(msg)}</p>
  ${me.fin?`<p style="margin:0;text-align:center;opacity:.8">Seu tempo: ${sec(me.fin)} · ${fmt(me.top*3.6)} km/h</p>`:''}
- <div class="crrow"><button class="crbtn" data-again>${R.mode==='cop'?'Fugir de novo':'Outro desafio'}</button><span class="sp"></span><button class="crbtn alt" data-gar>Garagem</button></div></div>`;
+ <div class="crrow"><button class="crbtn" data-again>${R.mode==='cop'?'Fugir de novo':R.mode==='net'?'Revanche':'Outro desafio'}</button><span class="sp"></span><button class="crbtn alt" data-gar>Garagem</button></div></div>`;
  $('crrace').appendChild(box);const mode=R.mode;
- box.querySelector('[data-again]').onclick=()=>{killRace();if(mode==='cop')copStart();else go('pink')};box.querySelector('[data-gar]').onclick=()=>{killRace();go('home')}}
+ box.querySelector('[data-again]').onclick=()=>{killRace();if(mode==='cop')copStart();else if(mode==='net')window.RachaNet.again();else go('pink')};box.querySelector('[data-gar]').onclick=()=>{killRace();go(mode==='net'?'net':'home')}}
 function tip(){const me=R.me,P=R.P;if(me.ft>2.6)return 'a largada foi fraca. Segure o giro dentro da faixa verde do conta-giros e solte no verde.';if(me.rt>.4)return 'solte a embreagem assim que acender o verde.';return P.nc?'use o nitro a partir da 2ª marcha e troque quando as luzes ficarem azuis.':'melhore o carro em Peças (motor, pneus e câmbio ajudam muito) ou compre um carro mais forte.'}
-function killRace(){if(!R)return;const s=R.s;if(Snd.sir)Snd.sir.kill();if(R.vb)R.vb.kill();if(R.vm){R.vm.set({g:0,sq:0,nos:0})}R=null;cancelAnimationFrame(raf);raf=0;return s}
+function killRace(){if(!R)return;const s=R.s;if(R.net&&R.net.kill)R.net.kill(R);if(Snd.sir)Snd.sir.kill();if(R.vb)R.vb.kill();if(R.vm){R.vm.set({g:0,sq:0,nos:0})}R=null;cancelAnimationFrame(raf);raf=0;return s}
 
 /* ---------- desenho da corrida ---------- */
 let bgSeed=null;
@@ -1148,14 +1151,14 @@ function hud(x,w,h,T){const me=R.me,bot=R.bot,P=R.P;
  // progresso
  const pw=w-200,px=100;x.fillStyle='rgba(0,0,0,.5)';x.fillRect(px,14,pw,8);x.fillStyle='#ffd23f';x.fillRect(px,14,pw*clamp(me.pos/RD(),0,1),8);
  const dot=(p,col,yy)=>{x.fillStyle=col;x.beginPath();x.arc(px+pw*clamp(Math.max(0,p)/RD(),0,1),yy,6,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke()};dot(bot.pos,R.rc,18);dot(me.pos,paint(car()),18);
- x.fillStyle='#fff';x.font='800 11px system-ui';x.textAlign='center';x.fillText((R.mode==='cop'?'Fuga · nível '+R.heat:R.mode==='pink'?'Valendo a chave':'Fase '+R.s)+' · '+R.st.v.n+' · '+Math.max(0,RD()-me.pos).toFixed(0)+' m',w/2,38);
+ x.fillStyle='#fff';x.font='800 11px system-ui';x.textAlign='center';x.fillText((R.mode==='cop'?'Fuga · nível '+R.heat:R.mode==='pink'?'Valendo a chave':R.mode==='net'?'Online · '+R.st.n:'Fase '+R.s)+' · '+R.st.v.n+' · '+Math.max(0,RD()-me.pos).toFixed(0)+' m',w/2,38);
  if(R.mode==='cop'&&me.st==='go'&&!R.done){const gap=me.pos-bot.pos;x.font='900 14px system-ui';x.fillStyle=gap<15?'#ff4d4d':gap<35?'#ffd23f':'#5ee87a';x.fillText('Polícia a '+Math.max(0,gap).toFixed(0)+' m',w/2,58)}
  // árvore
  if(R.ph!=='res'&&(!R.green||R.t-R.green<1.2)){const tx=w/2,ty=56;x.fillStyle='rgba(0,0,0,.65)';x.fillRect(tx-34,ty,68,R.tree>=0?118:40);
   const L=(i,on,col)=>{x.fillStyle=on?col:'#2a2d34';x.beginPath();x.arc(tx-14,ty+14+i*21,8,0,7);x.arc(tx+14,ty+14+i*21,8,0,7);x.fill();if(on){x.fillStyle=col.replace(')',',.35)').replace('rgb','rgba');}};
   L(0,true,'#fff7d1');if(R.tree>=0){L(1,R.tree>=1&&R.tree<4,'#ffb020');L(2,R.tree>=2&&R.tree<4,'#ffb020');L(3,R.tree>=3&&R.tree<4,'#ffb020');L(4,R.tree>=4,'#34e06b')}}
  // dica antes da largada
- if(me.st==='pre'&&R.ph!=='res'){x.fillStyle='rgba(0,0,0,.55)';const tw=Math.min(w-20,330);x.fillRect(w/2-tw/2,182,tw,40);x.fillStyle='#fff';x.font='800 12.5px system-ui';x.textAlign='center';x.fillText(R.green?'SOLTE A EMBREAGEM!':'Segure o ACELERADOR com o giro na faixa verde',w/2,198);x.fillText(R.green?'':'e toque na EMBREAGEM quando acender o verde',w/2,215)}
+ if(me.st==='pre'&&R.ph!=='res'&&!(R.net&&R.t<0)){x.fillStyle='rgba(0,0,0,.55)';const tw=Math.min(w-20,330);x.fillRect(w/2-tw/2,182,tw,40);x.fillStyle='#fff';x.font='800 12.5px system-ui';x.textAlign='center';x.fillText(R.green?'SOLTE A EMBREAGEM!':'Segure o ACELERADOR com o giro na faixa verde',w/2,198);x.fillText(R.green?'':'e toque na EMBREAGEM quando acender o verde',w/2,215)}
  // mensagem
  if(R.msgT>0){x.globalAlpha=clamp(R.msgT*2,0,1);x.font='900 '+Math.round(Math.min(30,w*.07))+'px system-ui';x.textAlign='center';x.lineWidth=5;x.strokeStyle='rgba(0,0,0,.7)';x.strokeText(R.msg,w/2,h*.36);x.fillStyle=R.msgC;x.fillText(R.msg,w/2,h*.36);x.globalAlpha=1}
  // conta-giros
@@ -1180,7 +1183,10 @@ function initC(s){if(!s.cars||typeof s.cars!=='object')s.cars={};const c=s.cars;
 function bind(){if(!document.getElementById('crcss')){const st=document.createElement('style');st.id='crcss';st.textContent=CSS;document.head.appendChild(st)}
  root.addEventListener('click',e=>{if(e.target.closest('[data-mute]'))setMute()});
  document.addEventListener('visibilitychange',()=>{if(!raf&&scr!=='home')return;if(document.hidden)Snd.suspend();else if(api&&root&&!root.closest('[hidden]'))Snd.resume()})}
-window.CarGame={_draw:(...a)=>drawCar(...a),_sim:{racer,stepR,shiftR,launchR},_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
+window.CarGame={_draw:(...a)=>drawCar(...a),_end:(w,why)=>{if(R&&!R.done)endRace(w,why)},_sim:{racer,stepR,shiftR,launchR},_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
+ net:{C:()=>C,S:()=>S,api:()=>api,car,ups,paint,visOf,CBY,thumb,fmt,esc,sec,pay,gain,loseKey,allUp,racer,stepR,shiftR,downR,nosR,launchR,PARTS,DIST,VENUES,go,render,toTop,stopEng,
+  start:(st,o)=>{buildStages();stopEng();R=Object.assign({s:0,st,mode:'net',dist:DIST},o);C.pend={mode:'net',bet:o.bet,coins:o.coins,opp:st.n};api.save();scr='race';render();toTop()},
+  scr:()=>scr,R:()=>R},
  init(s){initC(s)},
  open(a){api=a;S=a.S;initC(S);C=S.cars;if(C.pend)abandon();root=$('cars');if(!bound){bind();bound=true}scr='home';engOn=false;Snd.init().then(()=>{if(Snd.master)Snd.master.gain.value=mute()?0:.9});render();toTop()},
  close(){stopLoops();if(R){if(R.mode&&R.done&&R.ph!=='res')showModeRes();const ab=R.mode&&!R.done&&R.ph!=='res';killRace();if(ab)abandon()}stopEng();R=null;Snd.killAll();gv=null;Snd.suspend()}};

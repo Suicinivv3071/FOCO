@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Racha — © 2026 Vini (github.com/Suicinivv3071). Todos os direitos reservados. Proibido copiar, alterar ou redistribuir sem autorização por escrito. Veja LICENSE. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Vini">
+<meta name="copyright" content="© 2026 Vini. Todos os direitos reservados.">
+<meta name="theme-color" content="#0b0e18">
+<title>Racha</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#07090f;--ink:#f3f4f8;--mute:#9aa3b5;--line:#232a3a;--card:#111622;--tom:#ff5a36;--gold:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
+.app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:linear-gradient(90deg,#120a0a,#1a0f2a);border-bottom:1px solid var(--line)}
+header h1{margin:0;font:italic 900 24px system-ui;letter-spacing:1px;background:linear-gradient(90deg,#ffd23f,#ff5a36);-webkit-background-clip:text;background-clip:text;color:transparent;flex:1}
+.coins{font-weight:900;background:#1d2333;border:1px solid #2c3446;border-radius:99px;padding:5px 12px;color:var(--gold);white-space:nowrap}
+.gear{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1d2333}.gear svg{width:22px;height:22px}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px max(14px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#cars{max-width:720px;margin:0 auto}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.on{display:block}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:90%;overflow-y:auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sbox h2{margin:0 0 10px;font-size:20px}.sbox h3{margin:18px 0 6px;font-size:15px}.sbox p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.fld{width:100%;font:700 17px system-ui;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea.fld{min-height:90px;font:12px monospace}
+.pri{background:linear-gradient(90deg,#ff5a36,#e0231b);color:#fff;font-weight:900;border-radius:14px;padding:13px 18px;width:100%;margin-top:10px;font-size:16px}
+.sec{background:#1d2333;border:1px solid #2c3446;font-weight:800;border-radius:12px;padding:10px 14px;margin:4px 6px 4px 0}
+.welcome{position:fixed;inset:0;z-index:45;background:radial-gradient(circle at 50% 30%,#2a1020,#07090f 70%);display:none;align-items:center;justify-content:center;padding:24px}
+.welcome.on{display:flex}
+.welcome .wb{max-width:380px;width:100%;text-align:center}
+.welcome h2{font:italic 900 44px system-ui;margin:0;background:linear-gradient(90deg,#ffd23f,#ff5a36);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p{color:var(--mute)}
+.about{font-size:11px;color:#5b6477;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<script>
+/* Proteção: o Racha só funciona no endereço oficial. */
+(function(){var h=location.hostname,ok=[[115,117,105,99,105,110,105,118,118,51,48,55,49,46,103,105,116,104,117,98,46,105,111]].map(function(a){return String.fromCharCode.apply(0,a)});
+ if(!h||ok.indexOf(h)>=0||/^(localhost|127\.0\.0\.1)$/.test(h)||/claude\.ai$|claudeusercontent\.com$/.test(h))return;
+ window.__focoBlocked=true;function block(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;background:#e0231b;color:#fff;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui,sans-serif';
+ d.innerHTML='<div style="max-width:360px"><h2 style="margin:0 0 10px">Cópia não autorizada</h2><p style="margin:0 0 18px">O Racha é um app de Vini, com todos os direitos reservados. Esta cópia não tem permissão para funcionar.</p><a href="https://suicinivv3071.github.io/FOCO/racha/" style="display:inline-block;background:#fff;color:#e0231b;font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none">Abrir o Racha original</a></div>';
+ document.body.appendChild(d)}if(document.body)block();else document.addEventListener('DOMContentLoaded',block)})();
+</script>
+<div class="app">
+ <header><h1>RACHA</h1><span class="coins" id="coins">0</span><button class="gear" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+ <main><div id="cars"><div class="cr" id="crv"></div></div></main>
+</div>
+<div class="welcome" id="welcome"><div class="wb"><h2>RACHA</h2><p>Arrancadas de meia milha, garagem, peças e racha online valendo moedas ou a chave do carro.</p><input class="fld" id="wname" maxlength="20" placeholder="Seu nome de piloto" autocomplete="nickname"><button class="pri" id="wgo">Acelerar</button><p style="font-size:13px;margin-top:14px">Já tem garagem no Foco? Depois, em Ajustes, dá para trazer os carros.</p></div></div>
+<div class="sheet" id="sheet"><div class="sbox" id="sbox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="../cars.js"></script>
+<script src="online.js"></script>
+<script>
+(()=>{
+const KEY='racha-v1',$=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||typeof S!=='object')S={coins:250,cars:{},since:Date.now()};
+if(!(S.coins>=0))S.coins=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tT=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),3800)};
+const coins=()=>{$('coins').textContent='🪙 '+fmt(S.coins)};
+const api={S,save,toast,coins};
+window.CarGame.init(S);coins();
+const start=()=>{window.CarGame.open(api)};
+if(!S.user||!S.user.name){$('welcome').classList.add('on');const go=()=>{const n=$('wname').value.trim().replace(/\s+/g,' ').slice(0,20);if(n.length<2){toast('Digite seu nome (2 letras ou mais)');return}S.user={name:n,since:Date.now()};save();$('welcome').classList.remove('on');start()};$('wgo').onclick=go;$('wname').onkeydown=e=>{if(e.key==='Enter')go()}}
+else start();
+/* ajustes */
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>JSON.parse(decodeURIComponent(escape(atob(String(t).trim().replace(/\s+/g,'')))));
+const close=()=>$('sheet').classList.remove('on');
+$('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
+$('gear').onclick=()=>{const b=$('sbox');b.innerHTML=`<h2>Ajustes</h2>
+ <h3>Nome de piloto</h3><p>É o nome que seus amigos veem no racha online.</p><input class="fld" id="sname" maxlength="20" value="${String(S.user&&S.user.name||'').replace(/[&<>"]/g,'')}"><button class="sec" id="ssave">Salvar nome</button>
+ <h3>Trazer garagem do Foco</h3><p>No Foco, vá em Ajustes > Copiar backup e cole aqui. Vêm os carros, peças e visual (as moedas do Foco ficam no Foco). Substitui a garagem do Racha.</p><textarea class="fld" id="sfoco" placeholder="Cole aqui o backup do Foco"></textarea><button class="sec" id="simp">Trazer carros</button>
+ <h3>Backup do Racha</h3><p>Para levar seu progresso para outro celular.</p><button class="sec" id="scopy">Copiar backup</button><button class="sec" id="srest">Restaurar backup</button><div id="sarea"></div>
+ <button class="pri" id="sx">Fechar</button><p class="about">Racha © 2026 Vini. Todos os direitos reservados.</p>`;
+ $('sheet').classList.add('on');$('sx').onclick=close;
+ $('ssave').onclick=()=>{const n=$('sname').value.trim().replace(/\s+/g,' ').slice(0,20);if(n.length<2)return toast('Nome muito curto');S.user=Object.assign(S.user||{},{name:n});save();toast('Nome salvo')};
+ $('simp').onclick=()=>{let d;try{d=dec($('sfoco').value)}catch(e){return toast('Esse texto não parece um backup do Foco')}if(!d||!d.cars||!Array.isArray(d.cars.own))return toast('Esse backup não tem garagem do Racha');
+  window.CarGame.close();S.cars=d.cars;delete S.cars.pend;delete S.cars.shame;window.CarGame.init(S);save();close();start();toast('Garagem trazida: '+S.cars.own.length+' carros')};
+ $('scopy').onclick=()=>{const t=enc(S);if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Backup copiado'),()=>show(t));else show(t)};
+ const show=t=>{$('sarea').innerHTML='<textarea class="fld" readonly></textarea>';$('sarea').firstChild.value=t;$('sarea').firstChild.select()};
+ $('srest').onclick=()=>{$('sarea').innerHTML='<textarea class="fld" id="sbk" placeholder="Cole o backup do Racha"></textarea><button class="pri" id="sgo">Restaurar (substitui este aparelho)</button>';
+  $('sgo').onclick=()=>{let d;try{d=dec($('sbk').value)}catch(e){return toast('Backup inválido')}if(!d||!d.cars||!(d.coins>=0))return toast('Backup inválido');window.CarGame.close();Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);window.CarGame.init(S);save();coins();close();start();toast('Restaurado!')}}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+addEventListener('pagehide',save);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+console.log('%cRacha © 2026 Vini — todos os direitos reservados.','font-weight:bold');
+})();
+</script>
+</body>
+</html>
