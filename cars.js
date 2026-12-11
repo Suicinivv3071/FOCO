@@ -153,6 +153,8 @@ const RIV=['Tico Faísca','Juju Pistão','Beto Rolamento','Lara Catraca','Dona G
 const NST=RIV.length,DIST=804;
 const RD=()=>(R&&R.dist)||DIST;
 const boss=s=>s%5===0;
+/* fase já vencida pode ser repetida quantas vezes quiser e paga 75% do prêmio */
+const rep=st=>Math.round(st.prize*.75/5)*5;
 
 /* ================= FÍSICA ================= */
 const RW=.31,EFF=.86,GR=9.81;
@@ -661,11 +663,12 @@ function home(el){const c=car(),up=ups(c.id);buildStages();const nx=Math.min(NST
  ${statBars(c,up)}
  <div class="creng"><button id="cron">${engOn?'Desligar':'Ligar motor'}</button><button id="crrev">Acelerar</button><button id="crblip">Reduzida</button></div></div></div>
  <div style="margin-top:14px"><button class="crgo" id="crgo"><b>${C.stage>NST?'Campeão! Correr de novo':'Racha · Fase '+nx+(boss(nx)?' (chefe)':'')}</b><span>${C.stage>NST?'Você venceu todas as fases':'Contra '+esc(st.n)+' de '+esc(st.c.n)+' · prêmio '+fmt(st.prize)+' moedas'}</span></button></div>
+ ${C.stage>1?`<button class="crb crmode" id="crrep" style="width:100%;margin-top:10px"><b>Repetir fase ${Math.min(NST,C.stage-1)} e ganhar moedas</b><span>Contra ${esc(STAGES[Math.min(NST,C.stage-1)-1].n)} · +${fmt(rep(STAGES[Math.min(NST,C.stage-1)-1]))} moedas por vitória · ou escolha outra em Fases</span></button>`:''}
  <div class="crgrid"><button class="crb" id="crsh"><b>Concessionária</b><span>${CARS.length} carros · ${C.own.length} na garagem</span></button><button class="crb" id="crpt"><b>Peças e melhorias</b><span>Motor, turbo, escape, nitro…</span></button>
  <button class="crb" id="crpn"><b>Visual</b><span>Pintura, aerofólio, bodykit, rodas, neon</span></button><button class="crb" id="crfs"><b>Fases</b><span>${Math.min(C.stage-1,NST)}/${NST} vencidas</span></button>
  <button class="crb crmode" id="crpk"><b>Valendo a chave</b><span>Ganhe o carro do rival ou perca o seu</span></button><button class="crb crmode" id="crcop"><b>Fuga da polícia</b><span>Uma milha com a viatura atrás · nível ${clamp(C.heat||1,1,5)}</span></button></div>
  <p class="note" style="margin-top:12px">Segure o acelerador, mantenha o ponteiro na faixa verde e solte a embreagem no verde. Troque de marcha quando as luzes ficarem azuis.</p>`;
- $('crgo').onclick=()=>startRace(Math.min(NST,C.stage));$('crmot').onclick=()=>{PV={id:c.id,k:'eng',l:lvl(up,'eng'),back:'home'};go('part')};$('crsh').onclick=()=>go('shop');$('crpt').onclick=()=>go('parts');$('crpn').onclick=()=>go('paint');$('crfs').onclick=()=>go('stages');$('crpk').onclick=()=>{PK=null;go('pink')};$('crcop').onclick=()=>copStart();
+ $('crgo').onclick=()=>startRace(Math.min(NST,C.stage));$('crmot').onclick=()=>{PV={id:c.id,k:'eng',l:lvl(up,'eng'),back:'home'};go('part')};$('crsh').onclick=()=>go('shop');$('crpt').onclick=()=>go('parts');$('crpn').onclick=()=>go('paint');$('crfs').onclick=()=>go('stages');const rp=$('crrep');if(rp)rp.onclick=()=>startRace(Math.min(NST,C.stage-1));$('crpk').onclick=()=>{PK=null;go('pink')};$('crcop').onclick=()=>copStart();
  $('cron').onclick=async()=>{await Snd.init();if(engOn){engOn=false;if(gv){gv.set({g:0});}$('cron').textContent='Ligar motor';$('cron').classList.remove('on')}else{engStart()}};
  const rb=$('crrev');const dn=async e=>{e.preventDefault();rb.classList.add('on');revHold=true;if(!engOn)await engStart()},upF=()=>{rb.classList.remove('on');revHold=false};
  rb.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(v=>rb.addEventListener(v,upF));
@@ -941,10 +944,10 @@ function paintScr(el){stopEng();const c=car(),vo=visOf(c.id);if(!VP||VP.id!==c.i
  const ux=$('crvx');if(ux)ux.onclick=()=>{VP=null;paintScr(el)}}
 
 /* ---------- fases ---------- */
-function stagesScr(el){stopEng();buildStages();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Fases</h3></div><p class="note" style="margin:0 0 12px">Cada 5 fases tem um chefe (★) e um lugar novo. Correr de novo uma fase vencida paga 40% do prêmio.</p><div class="crst2" id="crsg"></div><div id="crsd" style="margin-top:14px"></div>`;
+function stagesScr(el){stopEng();buildStages();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Fases</h3></div><p class="note" style="margin:0 0 12px">Cada 5 fases tem um chefe (★) e um lugar novo. Fase vencida pode ser repetida quantas vezes quiser e paga 75% do prêmio: ótimo para juntar moedas para peças.</p><div class="crst2" id="crsg"></div><div id="crsd" style="margin-top:14px"></div>`;
  $('crbk').onclick=()=>go('home');const g=$('crsg');const show=s=>{const st=STAGES[s-1],won=s<C.stage;const P=spec(st.c,allUp(st.L));P.hp*=st.m;
   $('crsd').innerHTML=`<div class="crcard"><div class="crriv"><div class="crav" style="background:${st.c.c}">${esc(st.n.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div><div><h4>${boss(s)?'Chefe · ':''}${esc(st.n)}</h4><p>Fase ${s} · ${esc(st.v.n)}</p></div></div>
-  <div class="cv"></div><div class="crspec"><span>${esc(st.c.n)}</span><span>${fmt(P.hp)} cv</span><span>peças nível ${st.L}</span><span>habilidade ${Math.round(st.sk*100)}%</span><span>prêmio ${fmt(won?Math.round(st.prize*.4):st.prize)}</span></div>
+  <div class="cv"></div><div class="crspec"><span>${esc(st.c.n)}</span><span>${fmt(P.hp)} cv</span><span>peças nível ${st.L}</span><span>habilidade ${Math.round(st.sk*100)}%</span><span>prêmio ${fmt(won?rep(st):st.prize)}</span></div>
   <button class="crbtn" id="crgo2" ${s>C.stage?'disabled':''}>${s>C.stage?'Vença a fase '+(s-1)+' primeiro':won?'Correr de novo':'Correr'}</button></div>`;
   $('crsd').querySelector('.cv').appendChild(thumb(st.c,rivalCol(st,paint(car())),300,110,allUp(st.L),rivalVis(st)));const b=$('crgo2');if(b&&s<=C.stage)b.onclick=()=>startRace(s)};
  for(let s=1;s<=NST;s++){const b=document.createElement('button');b.className='crstg'+(s<C.stage?' crok':s===C.stage?' crnx':' crlk')+(boss(s)?' crbs':'');b.textContent=s;b.onclick=()=>show(s);g.appendChild(b)}
@@ -1044,7 +1047,7 @@ function startMode(mode,st,o){buildStages();stopEng();R=Object.assign({s:0,st,mo
 const rivalCol=(st,mine)=>{let col=st.c.c;if(col===mine)col=PAINTS[(st.s*7)%PAINTS.length];if(col===mine)col=PAINTS[(st.s*7+3)%PAINTS.length];return col};
 function endRace(win,why){if(R.done)return;R.done=1;R.win=win;R.why=why||'';R.endT=R.t;setTimeout(()=>{if(R&&R.done)showRes()},win||why?1300:1100)}
 function showRes(){if(!R||R.ph==='res')return;if(R.mode)return showModeRes();R.ph='res';const me=R.me,bot=R.bot,st=R.st,first=R.s>=C.stage;let prize=0;
- C.races=(C.races||0)+1;if(R.win){C.wins++;prize=first?st.prize:Math.round(st.prize*.4/5)*5;if(first)C.stage=R.s+1}else prize=me.st==='out'?0:5;
+ C.races=(C.races||0)+1;if(R.win){C.wins++;prize=first?st.prize:rep(st);if(first)C.stage=R.s+1}else prize=me.st==='out'?0:5;
  const c=car(),et=me.fin?me.fin:0;if(et){C.best[c.id]=Math.min(C.best[c.id]||99,et)}if(prize)gain(prize);api.save();
  const tr=(a,b,c)=>`<span>${a}</span><b>${b}</b><b>${c}</b>`;const v=x=>x?fmt(x*3.6)+' km/h':'—',T=x=>x?sec(x):'—';
  const box=document.createElement('div');box.className='crres';box.innerHTML=`<div class="crbox"><h3 class="${R.win?'w':'l'}">${R.win?'VITÓRIA!':'DERROTA'}</h3>${R.why?`<p style="margin:0;text-align:center;opacity:.8">${esc(R.why)}</p>`:''}
