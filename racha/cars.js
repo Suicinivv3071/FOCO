@@ -116,7 +116,25 @@ const CARS=[
  snd:{cyl:8,rev:2,amp:[1,.82,1,.96,.84,.8,.84,1],dl:[0,.32,0,0,.32,.32,.32,0],p1:2.0,p2:1.15,muf:700,rasp:.2,dist:1.9,bass:.95,lope:.35,pop:.3,vol:1}},
 {id:'bav',n:'Bávaro GTR',b:'coupe',c:'#cfd6de',hp:660,kg:1150,red:9000,idle:1100,g:[2.9,2.0,1.55,1.27,1.07,0.92],fd:3.9,cda:0.65,mu:1.35,awd:0,turbo:0,shift:0.12,p:7000,
  ds:'V8 4.0 de corrida, aspirado',tag:'A maravilhosa: cupê alemão de pista com V8 de corrida que grita até 9.000. Aerofólio grande e alargadores.',
- snd:{cyl:8,rev:2,amp:[1,.86,1,.95,.88,.85,.88,1],dl:[0,.25,0,0,.25,.25,.25,0],p1:1.3,p2:.6,muf:1800,rasp:.42,dist:2.6,bass:.65,lope:.3,pop:.55,vol:.95,sharp:1}}
+ snd:{cyl:8,rev:2,amp:[1,.86,1,.95,.88,.85,.88,1],dl:[0,.25,0,0,.25,.25,.25,0],p1:1.3,p2:.6,muf:1800,rasp:.42,dist:2.6,bass:.65,lope:.3,pop:.55,vol:.95,sharp:1}},
+{id:'hor',n:'Horizonte R34 GT-T',b:'coupe',c:'#2e4fb5',hp:330,kg:1560,red:8000,idle:850,g:[3.83,2.36,1.69,1.31,1.0,.79],fd:4.11,cda:.64,mu:1.12,awd:1,turbo:1,shift:.3,p:3800,
+ ds:'6 em linha 2.6 biturbo, 4x4',tag:'O cupê japonês que virou lenda dos anos 90: seis em linha biturbo, tração integral e aerofólio alto. Azul de fábrica.',
+ snd:{cyl:6,rev:2,amp:[1,.97,.99,.96,.98,.97],dl:[0,.05,.1,.04,.08,.03],p1:1.6,p2:.95,muf:1000,rasp:.24,dist:1.8,bass:.68,lope:.1,pop:.25,vol:.95,wh:1.1,bov:1.2}},
+{id:'hos',n:'Horizonte R35 GT-X',b:'gt',c:'#d4d8de',hp:565,kg:1740,red:7000,idle:800,g:[4.06,2.3,1.59,1.25,1.0,.8],fd:3.7,cda:.66,mu:1.2,awd:1,turbo:1,shift:.1,p:6200,
+ ds:'V6 3.8 biturbo, 4x4',tag:'O monstro de câmbio de dupla embreagem: V6 biturbo, tração integral e largada que cola no encosto. Pesado, mas implacável.',
+ snd:{cyl:6,rev:2,amp:[1,.9,.95,.92,.97,.9],dl:[0,.12,.08,.2,.04,.16],p1:1.8,p2:1.05,muf:850,rasp:.3,dist:2,bass:.72,lope:.15,pop:.3,vol:1,wh:1.3,bov:1.4}},
+{id:'lcx',n:'Lanceiro X Turbo',b:'rally',c:'#9aa3ad',hp:300,kg:1560,red:7000,idle:850,g:[3.58,2.04,1.36,.97,.74,.5],fd:4.13,cda:.65,mu:1.08,awd:1,turbo:1,shift:.12,p:3000,
+ ds:'4 cilindros 2.0 turbo, 4x4',tag:'Sedã de rali de última geração: câmbio de dupla embreagem, tração 4x4 e um turbo que assobia em qualquer marcha.',
+ snd:{cyl:4,rev:2,amp:[1,.93,.99,.91],dl:[0,.1,.05,.12],p1:1.5,p2:.9,muf:880,rasp:.3,dist:2,bass:.62,lope:.15,pop:.4,vol:1,wh:1.2,bov:1.3}},
+{id:'sup',n:'Suprema A90',b:'fgt',c:'#c8102e',hp:382,kg:1540,red:7000,idle:800,g:[5.25,3.36,2.17,1.72,1.32,1.0,.82,.64],fd:3.15,cda:.62,mu:1.12,awd:0,turbo:1,shift:.1,p:4600,
+ ds:'6 em linha 3.0 turbo',tag:'A volta da lenda: seis em linha turbo, câmbio automático de 8 marchas e tração traseira. Curta, larga e feroz.',
+ snd:{cyl:6,rev:2,amp:[1,.97,.99,.96,.98,.97],dl:[0,.05,.1,.04,.08,.03],p1:1.7,p2:1.0,muf:950,rasp:.22,dist:1.7,bass:.7,lope:.1,pop:.25,vol:.95,wh:1.0,bov:1.1}},
+{id:'vet',n:'Vetra GSI 2.0',b:'sedan',c:'#1f2937',hp:150,kg:1260,red:6800,idle:850,g:[3.72,2.14,1.45,1.09,.84],fd:4.05,cda:.64,mu:1.0,awd:0,turbo:0,shift:.4,p:450,
+ ds:'4 cilindros 2.0 16V aspirado',tag:'O sedã esportivo que todo mundo conhece da rua. Quatro cilindros de giro alto, rodas grandes e visual discreto.',
+ snd:{cyl:4,rev:2,amp:[1,.9,.97,.88],dl:[0,.2,.08,.25],p1:1.25,p2:.55,muf:1100,rasp:.3,dist:1.6,bass:.45,lope:.2,pop:.12,vol:.95}},
+{id:'opa',n:'Opalão SS 4100',b:'muscle',c:'#b8860b',hp:190,kg:1280,red:5800,idle:750,g:[3.5,2.2,1.4,1.0],fd:3.55,cda:.68,mu:.98,awd:0,turbo:0,shift:.45,p:380,
+ ds:'6 em linha 4.1 aspirado',tag:'O clássico nacional: seis em linha de 4,1 litros, tração traseira e câmbio de 4 marchas. Ronco grosso e muita personalidade.',
+ snd:{cyl:6,rev:2,amp:[1,.88,.96,.84,.92,.86],dl:[0,.12,.08,.2,.05,.15],p1:2,p2:1.2,muf:700,rasp:.22,dist:1.8,bass:.95,lope:.45,pop:.18,vol:1}}
 ];
 const CBY={};CARS.slice().sort((a,b)=>a.p-b.p).forEach((c,i)=>{c.i=i;CBY[c.id]=c});
 
@@ -505,7 +523,13 @@ const EXT={
  bra:{lay:'V10',li:'5.0',fm:[[230,.24],[2300,.34]],mech:.3,ih:.3,gb:'Automatizado de 6 marchas',tire:['295/30 R19',19]},
  lor:{lay:'V12',li:'5.9',fm:[[200,.3],[2000,.34]],mech:.3,ih:.35,gb:'Automático de 6 marchas',tire:['275/35 R19',19]},
  rel:{lay:'V8',li:'5.4',fm:[[95,.52],[520,.28]],mech:.4,ih:.2,gb:'Automático de 5 marchas',tire:['295/35 R19',19],sc:1},
- bav:{lay:'V8',li:'4.0',fm:[[220,.28],[2400,.4]],mech:.35,ih:.5,cam:.6,gb:'Sequencial de 6 marchas',tire:['285/30 R18',18]}};
+ bav:{lay:'V8',li:'4.0',fm:[[220,.28],[2400,.4]],mech:.35,ih:.5,cam:.6,gb:'Sequencial de 6 marchas',tire:['285/30 R18',18]},
+ hor:{lay:'I6',li:'2.6',fm:[[165,.34],[1150,.26]],mech:.3,ih:.12,gb:'Manual de 6 marchas',tire:['235/45 R17',17]},
+ hos:{lay:'V6',li:'3.8',fm:[[140,.4],[900,.28]],mech:.25,ih:.1,gb:'Dupla embreagem de 6 marchas',tire:['255/40 R20',20]},
+ lcx:{lay:'I4',li:'2.0',fm:[[150,.4],[900,.24]],mech:.4,ih:.05,gb:'Dupla embreagem de 6 marchas',tire:['245/40 R18',18]},
+ sup:{lay:'I6',li:'3.0',fm:[[170,.34],[1250,.24]],mech:.25,ih:.12,gb:'Automático de 8 marchas',tire:['255/35 R19',19]},
+ vet:{lay:'I4',li:'2.0',fm:[[200,.28],[1500,.2]],mech:.5,ih:.2,cam:.7,gb:'Manual de 5 marchas',tire:['205/50 R17',17]},
+ opa:{lay:'I6',li:'4.1',fm:[[120,.5],[600,.26]],mech:.5,ih:0,gb:'Manual de 4 marchas',tire:['195/70 R14',14]}};
 CARS.forEach(c=>Object.assign(c,EXT[c.id]));
 const sndCfg=(c,up)=>{const t=lvl(up,'trb'),sc=!c.turbo&&c.sc&&t;return Object.assign({},c.snd,{red:c.red,idle:c.idle,fm:c.fm,mech:c.mech,ih:c.ih,cam:c.cam||0,wh:sc?0:c.snd.wh?c.snd.wh*(1+t*.1):(t?.7+t*.08:0),bov:sc?0:c.snd.bov||(t?1:0),sc:sc?.8+t*.1:0})};
 
@@ -523,7 +547,7 @@ const BODY={
  super:{gs:.27,L:4.6,tail:0.2,deck:.14,ra:.34,rb:.52,rh:.245,wx:.72,hood:0.125,nose:.105,wr:.18,wf:.82,rad:.09,crown:.03,wing:1,intake:1}};
 /* detalhes próprios de cada modelo */
 const BO={fag:{rh:.37,ra:.16,rb:.53,ant:1},ves:{rh:.35,wx:.68},rot:{rh:.29,hood:0.175,nose:.14,ra:.38,rb:.58,popup:1},bri:{},brv:{},tor:{wx:.77,hood:0.19,ra:.39,rb:.6},ral:{},fal:{},cin:{rh:.33,flare:1},
- tro:{rh:.255,deck:.16,ra:.36,rb:.52,wx:.71,nose:.1,wing:0,angular:1},fen:{rh:.265,wx:.7,hood:0.125,nose:.1,wing:0,ra:.38,rb:.55},cor:{rh:.255,ra:.4,rb:.56,wing:0},tit:{rh:.265,nose:.11,wing:1},spt:{rh:.255,ra:.32,rb:.48},rel:{nose:.13,hood:.19,intake:1},bav:{wing:3,flare:1,rh:.29},bra:{rh:.265},ven:{wing:2},sam:{wing:2,rh:.29},fur:{rh:.25,nose:.095,hood:0.12,ra:.37,rb:.52,wing:4,intake:2}};
+ tro:{rh:.255,deck:.16,ra:.36,rb:.52,wx:.71,nose:.1,wing:0,angular:1},fen:{rh:.265,wx:.7,hood:0.125,nose:.1,wing:0,ra:.38,rb:.55},cor:{rh:.255,ra:.4,rb:.56,wing:0},tit:{rh:.265,nose:.11,wing:1},spt:{rh:.255,ra:.32,rb:.48},rel:{nose:.13,hood:.19,intake:1},bav:{wing:3,flare:1,rh:.29},hor:{wing:2,rh:.302,wx:.74,hood:.205,nose:.17,tail:.215,deck:.12,ra:.3,rb:.66,belt:.228,pts:[[.03,.05,1],[.004,.085],[-.004,.17],[.006,.212],[.05,.228],[.14,.236],[.235,.24],[.3,.27],[.345,.292],[.42,.3],[.5,.302],[.585,.298],[.65,.28],[.705,.245],[.74,.214],[.82,.206],[.9,.19],[.955,.172],[.992,.145],[1.004,.09],[.98,.05,1]],gl:[[.262,.236,1],[.312,.272],[.352,.292],[.43,.299],[.5,.3],[.58,.296],[.64,.278],[.7,.243],[.725,.222,1]]},hos:{rh:.308,wx:.745,hood:.226,nose:.15,tail:.245,deck:.13,ra:.31,rb:.665,belt:.256,pts:[[.03,.05,1],[.004,.09],[-.004,.2],[.006,.245],[.05,.262],[.13,.268],[.22,.272],[.29,.288],[.34,.302],[.43,.308],[.52,.306],[.6,.296],[.66,.276],[.715,.246],[.745,.228],[.83,.222],[.91,.2],[.96,.18],[.994,.15],[1.004,.095],[.98,.05,1]],gl:[[.27,.268,1],[.32,.292],[.37,.303],[.45,.306],[.54,.303],[.61,.292],[.67,.272],[.715,.245],[.735,.232,1]]},lcx:{wing:3,scoop:1,rh:.322,wx:.75,hood:.232,nose:.168,tail:.222,deck:.15,ra:.3,rb:.665,belt:.24,pts:[[.03,.05,1],[.004,.09],[-.004,.18],[.006,.222],[.06,.236],[.15,.242],[.24,.245],[.3,.27],[.35,.3],[.43,.318],[.52,.322],[.6,.318],[.66,.3],[.71,.268],[.75,.232],[.82,.226],[.9,.212],[.955,.196],[.994,.168],[1.004,.095],[.98,.05,1]],gl:[[.275,.243,1],[.325,.275],[.37,.303],[.445,.316],[.53,.319],[.6,.314],[.66,.295],[.705,.266],[.74,.236,1]]},sup:{rh:.286,wx:.7,hood:.222,nose:.155,tail:.232,deck:.12,ra:.3,rb:.6,belt:.232,pts:[[.03,.05,1],[.004,.085],[-.002,.17],[.01,.215],[.07,.232],[.16,.238],[.24,.246],[.3,.265],[.36,.282],[.46,.283],[.53,.277],[.6,.262],[.66,.24],[.7,.222],[.78,.214],[.86,.2],[.93,.18],[.985,.155],[1.004,.1],[.98,.05,1]],gl:[[.28,.246,1],[.33,.272],[.385,.285],[.46,.284],[.53,.278],[.59,.266],[.64,.246],[.665,.232,1]]},vet:{rh:.322,wx:.725,hood:.236,nose:.172,tail:.248,deck:.2,ra:.28,rb:.66,belt:.262,pts:[[.03,.05,1],[.004,.09],[-.004,.2],[.006,.248],[.05,.262],[.13,.266],[.21,.266],[.27,.285],[.33,.31],[.4,.32],[.5,.322],[.58,.318],[.64,.3],[.69,.268],[.725,.236],[.8,.23],[.88,.218],[.945,.2],[.99,.172],[1.004,.1],[.98,.05,1]],gl:[[.245,.268,1],[.295,.285],[.345,.308],[.41,.318],[.5,.32],[.57,.316],[.625,.3],[.67,.268],[.71,.24,1]]},opa:{scoop:0,stripe:0,doors:4,rh:.307,wx:.745,hood:.226,nose:.2,tail:.245,deck:.18,ra:.28,rb:.64,belt:.25,pts:[[.03,.05,1],[.004,.09],[-.004,.2],[.006,.245],[.05,.256],[.14,.26],[.22,.262],[.27,.28],[.31,.298],[.4,.304],[.5,.306],[.58,.304],[.625,.296],[.67,.268],[.705,.24],[.745,.226],[.83,.226],[.92,.216],[.965,.2],[.995,.17],[1.004,.1],[.98,.05,1]],gl:[[.245,.262,1],[.285,.284],[.32,.298],[.4,.303],[.5,.305],[.58,.303],[.62,.295],[.665,.268],[.7,.242,1]]},bra:{rh:.265},ven:{wing:2},sam:{wing:2,rh:.29},fur:{rh:.25,nose:.095,hood:0.12,ra:.37,rb:.52,wing:4,intake:2}};
 const bodyOf=c=>{const B=Object.assign({},BODY[c.b],BO[c.id]||{});if(B.belt==null)B.belt=Math.max(B.tail,B.hood)+.008;return B};
 const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=k<0?0:255,t=Math.abs(k);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return 'rgb('+r+','+g+','+b+')'};
 /* curva suave que passa por todos os pontos (Catmull-Rom); pontos com 3º valor 1 viram quina */
@@ -531,12 +555,12 @@ function spl(ctx,P,X,Y,closed){const n=P.length,g=k=>closed?P[(k+n)%n]:P[Math.ma
  ctx.moveTo(X(P[0][0]),Y(P[0][1]));for(let i=0;i<(closed?n:n-1);i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);const t1=p1[2]?0:1,t2=p2[2]?0:1;
   ctx.bezierCurveTo(X(p1[0]+(p2[0]-p0[0])/6*t1),Y(p1[1]+(p2[1]-p0[1])/6*t1),X(p2[0]-(p3[0]-p1[0])/6*t2),Y(p2[1]-(p3[1]-p1[1])/6*t2),X(p2[0]),Y(p2[1]))}}
 /* perfil lateral: traseira (u=0) até a frente (u=1), v = altura em comprimentos do carro */
-function bodyPts(B){const lo=B.lo||.05,cr=B.crown||.012,rm=(B.ra+B.rb)/2;
+function bodyPts(B){if(B.pts)return B.pts.map(q=>q.slice());const lo=B.lo||.05,cr=B.crown||.012,rm=(B.ra+B.rb)/2;
  return[[.03,lo,1],[.004,lo+.03],[-.004,B.tail*.62],[.006,B.tail-.012],[B.deck*.5+.02,B.tail+.006],[B.deck+.02,B.tail+.012],
   [B.ra-.02,B.rh-.025],[B.ra+.02,B.rh-.002],[rm,B.rh+cr*.3],[B.rb,B.rh-.004],[B.rb+(B.wx-B.rb)*.45,B.rh-(B.rh-B.hood)*.45],[B.wx,B.hood+.014],
   [(B.wx+.96)/2,(B.hood+B.nose)/2+.01],[.955,B.nose+.006],[.995,B.nose-.025],[1.004,lo+.04],[.98,lo,1]]}
 function bodyPath(ctx,B,X,Y){const P=bodyPts(B);if(B.angular)[5,11,13].forEach(k=>P[k]=[P[k][0],P[k][1],1]);ctx.beginPath();spl(ctx,P,X,Y,true);ctx.closePath()}
-function glassPts(B){const belt=B.belt;return[[B.gs!=null?B.gs:B.deck+.045,belt+.006,1],[B.ra+.012,B.rh-.024],[B.ra+.05,B.rh-.014],[(B.ra+B.rb)/2,B.rh-.012+(B.crown||.012)*.2],[B.rb-.01,B.rh-.02],[B.wx-.035,belt+.004,1]]}
+function glassPts(B){if(B.gl)return B.gl.map(q=>q.slice());const belt=B.belt;return[[B.gs!=null?B.gs:B.deck+.045,belt+.006,1],[B.ra+.012,B.rh-.024],[B.ra+.05,B.rh-.014],[(B.ra+B.rb)/2,B.rh-.012+(B.crown||.012)*.2],[B.rb-.01,B.rh-.02],[B.wx-.035,belt+.004,1]]}
 const hueShift=(hex,d)=>{const n=parseInt(hex.slice(1),16);let r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,sa=0;
  if(mx!==mn){const dd=mx-mn;sa=l>.5?dd/(2-mx-mn):dd/(mx+mn);h=mx===r?(g-b)/dd+(g<b?6:0):mx===g?(b-r)/dd+2:(r-g)/dd+4;h/=6}
  h=(h+d/360+1)%1;sa=Math.max(sa,.55);const f=t=>{const q=l<.5?l*(1+sa):l+sa-l*sa,p2=2*l-q;t=(t+1)%1;return t<1/6?p2+(q-p2)*6*t:t<.5?q:t<2/3?p2+(q-p2)*(2/3-t)*6:p2};
@@ -587,6 +611,7 @@ function drawCar(ctx,c,col,x,gy,s,o){o=o||{};const B=bodyOf(c),up=o.up||{},vis=o
   ctx.beginPath();ctx.moveTo(X(.5),Y(B.rh+.02));ctx.lineTo(X(.62),Y(B.rh+.02));ctx.lineTo(X(.47),Y(.06));ctx.lineTo(X(.4),Y(.06));ctx.fill();
   ctx.beginPath();ctx.moveTo(X(.66),Y(B.rh+.02));ctx.lineTo(X(.69),Y(B.rh+.02));ctx.lineTo(X(.55),Y(.06));ctx.lineTo(X(.53),Y(.06));ctx.fill();ctx.restore();
   ctx.strokeStyle='rgba(255,255,255,'+(fin===4?.8:.45)+')';ctx.lineWidth=Math.max(1,s*.0028);ctx.beginPath();spl(ctx,bodyPts(B).slice(4,14),X,v=>Y(v)+s*.004,false);ctx.stroke()}
+ if(fin!==3){const hb=ctx.createLinearGradient(0,Y(B.belt-.01),0,Y(.07));hb.addColorStop(0,'rgba(255,255,255,.17)');hb.addColorStop(.32,'rgba(255,255,255,0)');hb.addColorStop(.52,'rgba(0,0,0,.2)');hb.addColorStop(.72,'rgba(0,0,0,0)');hb.addColorStop(1,'rgba(255,200,150,.13)');ctx.fillStyle=hb;ctx.fillRect(X(-.02),Y(B.belt-.01),s*1.04,(B.belt-.06)*s)}
  if(fin===1||fin===2){const rnd=seeded(c.i+7);ctx.fillStyle=fin===2?'rgba(255,240,255,.55)':'rgba(255,255,255,.5)';for(let k=0;k<70;k++){const u=rnd(),v=.06+rnd()*(B.belt-.06);ctx.fillRect(X(u),Y(v),Math.max(1,s*.0018),Math.max(1,s*.0018))}}
  // adesivos
  const dec=vis.decal|0;
