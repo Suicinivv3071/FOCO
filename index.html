@@ -25,7 +25,7 @@
    PICTURE the big tomato ring timer on a red field; ideas as bubbles floating in a sky
    COLOUR tomato red #e8432e field, white/near-black ground, sky blue for ideas, gold for coins
    TYPE Nunito 900 display + Nunito text
-   LAYOUT one-screen app: header with coins, scrolling view, bottom tab bar; same on phone and laptop (max 560px column) */
+   LAYOUT one-screen app: header with menu button and coins, side menu with all sections, scrolling view; same on phone and laptop (max 560px column) */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#221714,#f6ece8);--mute:light-dark(#7a6a64,#b3a39d);--line:light-dark(#efe3de,#2a2421);--card:light-dark(#fbf6f4,#141110);--tom:#e8432e;--tomd:#c8321f;--sky:light-dark(#e8f0ff,#172036);--blue:light-dark(#2f63c9,#8fb0ff);--gold:#f2b51d;--leaf:#3f9a4a}
 :root{--tomd:color-mix(in srgb,var(--tom) 78%,#000)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,18 +35,14 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-s
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.app{height:100%;display:grid;grid-template-rows:auto 1fr auto;max-width:560px;margin:0 auto;border-inline:1px solid var(--line)}
+.app{height:100%;display:grid;grid-template-rows:auto 1fr;max-width:560px;margin:0 auto;border-inline:1px solid var(--line)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
 h1{font-size:22px;font-weight:900;margin:0;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .coins{display:flex;gap:8px;font-weight:800;font-size:14px}
 .chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:inset -2px -2px 0 #c98d00}
-main{overflow-y:auto;overscroll-behavior:contain}
+main{overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
 .view{display:none;padding:0 16px 24px}.view.on{display:block}
-nav{display:grid;grid-template-columns:repeat(8,1fr);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
-nav button{padding:10px 1px 12px;display:grid;justify-items:center;gap:2px;font-size:11.5px;letter-spacing:-.01em;font-weight:800;color:var(--mute);min-height:56px}
-nav button svg{width:23px;height:23px}
-nav button.on{color:var(--tom)}
 /* foco */
 .field{margin:0 -16px;background:var(--tom);color:#fff;padding:18px 16px 22px;display:grid;justify-items:center;gap:14px}
 .modes{display:flex;background:rgba(0,0,0,.16);border-radius:99px;padding:4px}
@@ -476,8 +472,6 @@ body.ingfs{overscroll-behavior:none}
 .tsk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute);margin:-6px 0 10px}
 .tsk select{font-size:15px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .skchip{display:inline-block;font-size:12px;font-weight:800;padding:0 7px;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,transparent);color:var(--ink)}
-nav button{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-@media(max-width:400px){nav button{font-size:9.5px!important;letter-spacing:-.03em}nav button svg{width:21px;height:21px}}
 .endov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:var(--fieldbg,linear-gradient(170deg,var(--tom),var(--tomd)));color:#fff;text-align:center}
 .endov.on{display:grid;animation:endin .35s ease-out}
 @keyframes endin{from{opacity:0;transform:scale(1.04)}}
@@ -580,62 +574,50 @@ nav button{font-size:11px!important;white-space:nowrap;overflow:hidden;text-over
 .fstep small{font-size:12px;opacity:.85}
 .fstep.cur{background:rgba(255,255,255,.22);outline:2px solid rgba(255,255,255,.6)}
 .fstep.ok span{text-decoration:line-through;opacity:.7}.fstep.ok i{background:#fff;color:var(--tomd);border-color:#fff}
-/* mapa (estilo Excalidraw) */
-body.onmap main{overflow:hidden}
-#v-mapa.on{display:block;height:100%;padding:0}
-.mwrap{position:relative;height:100%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:light-dark(#fff,#121212)}
-.mwrap canvas{display:block;touch-action:none}
-.mtools,.mtop .mbtn,.mgrp,.mprops{background:light-dark(#fff,#232329);border-radius:10px;box-shadow:0 0 0 1px light-dark(#e9ecef,#2e2e35),0 2px 8px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4))}
-.mtools{position:absolute;top:8px;left:8px;display:flex;gap:2px;padding:4px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:calc(100% - 16px)}
-.mempty[hidden],.mprops[hidden]{display:none!important}
-.mtools::-webkit-scrollbar{display:none}
-.mtools button{flex:none;width:36px;height:36px;border-radius:8px;display:grid;place-items:center;color:light-dark(#1b1b1f,#e3e3e8)}
-.mtools button svg,.mbtn svg,.mgrp svg,.mprops svg{width:19px;height:19px}
-.mtools button.on{background:light-dark(#e0dfff,#403e6a);color:light-dark(#4440bf,#d0ceff)}
-.mtop{position:absolute;bottom:8px;right:8px;display:flex;gap:6px}
-.mbtn{display:flex;align-items:center;gap:6px;height:40px;padding:0 9px;font-size:13px;font-weight:800;color:light-dark(#1b1b1f,#e3e3e8);max-width:130px}
-@media(max-width:430px){.mbtn span{display:none}}
-.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mbot{position:absolute;left:8px;bottom:8px;display:flex;gap:8px}
-.mgrp{display:flex;align-items:center;padding:2px}
-.mgrp button{min-width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:18px;font-weight:700;color:light-dark(#1b1b1f,#e3e3e8)}
-#mzv{font-size:13px;min-width:52px}
-.mprops{position:absolute;left:8px;right:8px;bottom:56px;z-index:2;padding:8px 10px;display:grid;gap:6px;max-height:42%;overflow-y:auto;color:light-dark(#1b1b1f,#e3e3e8)}
-@media(min-width:520px){.mprops{right:auto;width:300px;top:60px;bottom:auto;max-height:calc(100% - 130px)}}
-.mpr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.mpr>span{font-size:11px;font-weight:800;opacity:.65;width:62px;flex:none}
-.mpr .sw{width:26px;height:26px;border-radius:6px;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.mpr .sw.tr{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0/10px 10px}
-.mpr .sw.on{box-shadow:0 0 0 2px light-dark(#fff,#232329),0 0 0 4px #6965db}
-.mpr .pb{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:light-dark(#f1f0ff,#2e2d39)}
-.mpr .pb.tx{font-size:13px;font-weight:900}
-.mpr .pb.on{background:light-dark(#e0dfff,#403e6a);box-shadow:inset 0 0 0 1px #6965db}
-.mpr .pb.dl{color:#e03131}
-.mref{padding-bottom:6px;border-bottom:1px solid light-dark(#eee,#33333a)}
-.mref b{width:100%;font-size:14px}
-.mref button{font-size:13px;font-weight:800;padding:6px 10px;border-radius:99px;background:light-dark(#f1f0ff,#2e2d39)}
-.mref .mfoc{background:var(--tom);color:#fff}
-.mempty{position:absolute;inset:auto 16px 50% 16px;transform:translateY(50%);margin:auto;max-width:340px;display:grid;gap:8px;text-align:center;justify-items:center;padding:20px;border-radius:16px;font-family:Kalam,Nunito,cursive;color:light-dark(#555,#bbb)}
-.mempty b{font-size:22px;color:light-dark(#1b1b1f,#eee)}
-.mempty{pointer-events:none}.mempty .pri{pointer-events:auto;font-family:Nunito,system-ui;margin-top:6px}
-.mhint{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:light-dark(#1b1b1f,#e3e3e8);color:light-dark(#fff,#111);font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:calc(100% - 24px);text-align:center}
-.mhint.on{opacity:.9}
-.medit{position:absolute;border:0;outline:1px dashed #6965db;background:transparent;resize:none;overflow:hidden;padding:0;margin:0;z-index:3;white-space:pre-wrap}
-.mhl{display:grid;gap:8px}
-.mhi{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:var(--card);border-left:5px solid var(--c)}
-.mhi span{display:grid;margin-right:auto}.mhi small{color:var(--mute);font-size:12px}
-.mhi i{display:none}
-.mhi .mln{background:var(--tom);color:#fff;border-color:transparent;font-weight:800}
-.mmenu{display:grid;gap:6px}.mmenu button{text-align:left;padding:12px;border-radius:12px;background:var(--card);font-weight:800}
-
-/* cabeçalho e abas na cor do tema */
+/* cabeçalho e menu na cor do tema */
 header{background:var(--hdr,var(--bg));color:var(--hdrink,var(--ink))}
 header h1{color:inherit}
 header .chip{background:color-mix(in srgb,var(--hdrink,#fff) 16%,transparent);border-color:transparent;color:var(--hdrink,var(--ink))}
-nav{background:var(--ftr,var(--bg));border-top-color:transparent}
-nav button{color:color-mix(in srgb,var(--ftrink,var(--ink)) 68%,transparent);position:relative}
-nav button.on{color:var(--ftrink,var(--tom))}
-nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:currentColor}
+/* menu lateral (substitui as abas de baixo) */
+.hl{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+header .coins{flex:none}
+.mbt{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--hdrink,var(--ink)) 16%,transparent);color:var(--hdrink,var(--ink));transition:transform .15s}
+.mbt:active{transform:scale(.92)}
+.mbt svg{width:24px;height:24px}
+@media(max-width:480px){.hic{display:none!important}}
+@media(max-width:400px){header{gap:8px;padding-inline:12px}header .coins{gap:5px}header .chip{padding:5px 8px;gap:4px}.hl{gap:8px}.mbt{width:38px;height:38px}header h1{font-size:20px}}
+.hic{display:flex;flex:none}.hic .tile{width:30px;height:30px;border-radius:10px;box-shadow:0 0 0 2px color-mix(in srgb,var(--hdrink,#fff) 35%,transparent)}.hic .tile svg{width:19px;height:19px}
+.tile{--a:#ff6a4d;--b:#e0301e;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,var(--a),var(--b));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.14),0 3px 8px color-mix(in srgb,var(--b) 35%,transparent)}
+.tile svg{width:26px;height:26px;overflow:visible}
+.tile .sf{fill:rgba(255,255,255,.28)}.tile .wf{fill:#fff;stroke:none}
+.drw{position:fixed;inset:0;z-index:30;visibility:hidden;pointer-events:none}
+.drw.on{visibility:visible;pointer-events:auto}
+.dbg{position:absolute;inset:0;background:rgba(10,6,4,.46);opacity:0;transition:opacity .25s;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.drw.on .dbg{opacity:1}
+.dpn{position:absolute;top:0;bottom:0;left:max(0px,calc(50vw - 280px));width:min(86vw,330px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);box-shadow:8px 0 30px rgba(0,0,0,.25);transform:translateX(-110%);transition:transform .3s cubic-bezier(.2,.85,.25,1);border-radius:0 22px 22px 0;overflow:hidden}
+.drw.on .dpn{transform:none}
+.dhd{position:relative;padding:16px 16px 18px;padding-top:max(16px,env(safe-area-inset-top));background:linear-gradient(150deg,var(--hdr,var(--tom)),var(--ftr,var(--tomd)));color:var(--hdrink,#fff);overflow:hidden}
+.dhd::after{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.dhd b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.dhd small{display:block;font-weight:700;opacity:.85;font-size:14px}
+.dhd .dch{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.dhd .chip{background:rgba(255,255,255,.2);border-color:transparent;color:inherit;font-weight:800;font-size:13px}
+.dcl{position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);color:inherit}
+.dcl svg{width:18px;height:18px}
+.dls{flex:1;overflow-y:auto;padding:6px 10px calc(14px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.dgr{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 8px 6px}
+.dit{width:100%;display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;text-align:left;position:relative;transition:background .15s,transform .15s}
+.dit:active{transform:scale(.98)}
+.dit:hover{background:var(--card)}
+.dit.on{background:color-mix(in srgb,var(--tom) 13%,var(--bg))}
+.dit.on::after{content:"";position:absolute;left:-10px;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--tom)}
+.dit .dtx{display:grid;margin-right:auto;line-height:1.25}
+.dit .dtx b{font-weight:900;font-size:16px}.dit .dtx small{color:var(--mute);font-size:13px;font-weight:600}
+.dit .bdg{min-width:24px;height:24px;padding:0 7px;border-radius:99px;display:grid;place-items:center;background:var(--tom);color:#fff;font-size:12.5px;font-weight:900}
+.drw.on .dit{animation:din .38s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i)*35ms + 60ms)}
+@keyframes din{from{opacity:0;transform:translateX(-18px)}}
+.dsep{height:1px;background:var(--line);margin:12px 8px 4px}
+@media (prefers-reduced-motion:reduce){.dpn,.dbg{transition:none}.drw.on .dit{animation:none}}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 </style>
@@ -643,9 +625,9 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
 <body>
 <div class="app">
   <header>
-    <h1 id="ttl">Foco</h1>
+    <div class="hl"><button class="mbt" id="mbt" aria-label="Abrir menu" aria-expanded="false" aria-controls="drw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h11M4 17.5h16"/></svg></button><span class="hic" id="hic" aria-hidden="true"></span><h1 id="ttl">Foco</h1></div>
     <div class="coins">
-      <button class="chip gear" id="cfg" aria-label="Ajustes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+      <button class="chip gear" id="cfg" hidden aria-label="Ajustes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
       <span class="chip" title="Moedas"><i class="dot"></i><span id="cn">0</span></span>
       <span class="chip" title="Minutos de jogo guardados"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15.5 12h.01M18 14h.01"/></svg><span id="gm">0</span> min</span>
     </div>
@@ -713,28 +695,15 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
       <div id="evo-dev" hidden></div>
     </section>
     <section class="view" id="v-feed"><div id="feed"></div></section>
-    <section class="view" id="v-mapa"></section>
     <section class="view" id="v-jogos">
       <div id="hub">
         <div class="wallet"><div><b id="wallm">0 min</b><span>de jogo guardados</span></div><span>30 min de foco = 10 min de lazer</span></div>
         <div class="games">
-          <button class="gcard" id="g-farm"><svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#8fd16a"/><rect y="0" width="120" height="30" fill="#bfe8ff"/><circle cx="98" cy="14" r="8" fill="#ffd23f"/><g fill="#a7713f"><rect x="10" y="40" width="28" height="20" rx="4"/><rect x="46" y="40" width="28" height="20" rx="4"/><rect x="82" y="40" width="28" height="20" rx="4"/><rect x="10" y="64" width="28" height="20" rx="4"/><rect x="46" y="64" width="28" height="20" rx="4"/><rect x="82" y="64" width="28" height="20" rx="4"/></g><g fill="#3f9a4a"><circle cx="24" cy="46" r="5"/><circle cx="60" cy="70" r="5"/><circle cx="96" cy="46" r="5"/></g><circle cx="60" cy="44" r="6" fill="#ef7426"/></svg><div><h3>Fazenda</h3><p>Plante, crie galinhas, vacas, porcos e ovelhas, expanda o terreno e atenda os pedidos dos vizinhos.</p></div></button>
           <button class="gcard" id="g-lake"><svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#0b1430"/><rect y="52" width="120" height="38" fill="#13245a"/><circle cx="86" cy="22" r="10" fill="#f4efd6"/><ellipse cx="86" cy="64" rx="10" ry="2" fill="#f4efd6" opacity=".5"/><g fill="#ffe680"><circle cx="24" cy="40" r="2"/><circle cx="44" cy="30" r="1.6"/><circle cx="60" cy="46" r="2"/><circle cx="34" cy="60" r="1.6"/></g><ellipse cx="40" cy="72" rx="16" ry="4" fill="none" stroke="#8fb0ff" opacity=".6"/></svg><div><h3>Lago noturno</h3><p>Pesque 50 peixes, do comum ao mítico. Venda na peixaria e compre varas mais fortes.</p></div></button>
           <button class="gcard" id="g-quiz"><svg viewBox="0 0 120 90"><defs><linearGradient id="qgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b5de5"/><stop offset="1" stop-color="#2f63c9"/></linearGradient></defs><rect width="120" height="90" fill="url(#qgr)"/><rect x="18" y="16" width="52" height="64" rx="8" fill="#fff" transform="rotate(-8 44 48)"/><rect x="48" y="12" width="52" height="64" rx="8" fill="#ffd23f" transform="rotate(8 74 44)"/><text x="74" y="56" text-anchor="middle" font-size="34" font-weight="900" fill="#5a2ca0" transform="rotate(8 74 44)">?</text><g fill="#fff"><circle cx="14" cy="14" r="2"/><circle cx="106" cy="78" r="2.5"/><circle cx="104" cy="12" r="1.6"/></g></svg><div><h3>Mente Afiada</h3><p>Quiz com 6 trilhas e 60 curiosidades reais: cérebro, corpo, espaço, natureza, Brasil e hábitos. Ganhe estrelas, cartas e moedas.</p></div></button>
           <button class="gcard" id="g-cars"><svg viewBox="0 0 120 90"><defs><linearGradient id="crg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f24"/><stop offset="1" stop-color="#3a2d5c"/></linearGradient></defs><rect width="120" height="90" fill="url(#crg1)"/><rect y="62" width="120" height="28" fill="#22242b"/><rect y="74" width="120" height="2" fill="#ffd23f" opacity=".7"/><g fill="#ffd98a" opacity=".7"><rect x="8" y="30" width="3" height="4"/><rect x="16" y="24" width="3" height="4"/><rect x="96" y="28" width="3" height="4"/><rect x="104" y="36" width="3" height="4"/></g><path d="M22 66c0-6 4-8 10-9l12-7c4-2 8-3 14-3h12c6 0 10 2 15 6l9 3c5 1 7 3 7 7v3H22z" fill="#ff7a00"/><path d="M48 50l8-4h12l9 6z" fill="#1a2238"/><circle cx="38" cy="68" r="7" fill="#111"/><circle cx="38" cy="68" r="3.5" fill="#c9ced6"/><circle cx="86" cy="68" r="7" fill="#111"/><circle cx="86" cy="68" r="3.5" fill="#c9ced6"/><path d="M21 62l-12-2 12-3z" fill="#60a5fa"/><rect x="100" y="57" width="5" height="3" rx="1" fill="#fff6d8"/></svg><div><h3>Racha</h3><p>Garagem com 12 carros, peças e melhorias, cada um com o próprio ronco. Vença 30 pilotos em arrancadas cada vez mais difíceis.</p></div></button>
         </div>
-        <p class="note">O tempo de jogo só desconta enquanto um jogo está aberto. A fazenda cresce em tempo real, então plante antes de focar e colha depois.</p>
-      </div>
-      <div id="farm" hidden>
-        <div class="gbar"><button id="fx" class="gback">Voltar</button><button class="fsb" data-fs aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="fs0" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs1" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fs1">Sair</span></button><span class="left" id="fl"></span><span class="chip"><i class="dot"></i><span id="fc">0</span></span></div>
-        <div class="fz">
-          <div class="lv"><span id="flv">Nível 1</span><span class="xp"><i id="fxp"></i></span><span class="chip wat"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z" fill="#2f63c9"/></svg><span id="fwat">5/5</span></span></div>
-          <div class="fbtns"><button class="chip" id="ford">Pedidos</button><button class="chip" id="fbarn">Celeiro</button></div>
-          <div class="seeds" id="seeds"></div>
-          <p class="tip" id="ftip"></p>
-          <div class="map"><canvas id="fcv"></canvas>
-          <div class="pad"><div class="dpad"><button data-k="u" aria-label="Cima" class="du">▲</button><button data-k="l" aria-label="Esquerda" class="dl">◀</button><button data-k="r" aria-label="Direita" class="dr">▶</button><button data-k="d" aria-label="Baixo" class="dd">▼</button></div><button id="fa" class="abtn">Usar</button></div></div>
-        </div>
+        <p class="note">O tempo de jogo só desconta enquanto um jogo está aberto.</p>
       </div>
       <div id="lake" hidden>
         <div class="gbar"><button id="lx" class="gback">Voltar</button><button class="fsb" data-fs aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="fs0" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs1" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="fs1">Sair</span></button><span class="left" id="ll"></span><span class="chip"><i class="dot"></i><span id="lc">0</span></span></div>
@@ -755,22 +724,16 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
       </div>
     </section>
   </main>
-  <nav>
-    <button data-v="foco" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>Foco</button>
-    <button data-v="tarefas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11"/></svg>Tarefas</button>
-    <button data-v="habitos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.5 2.5 4.5-4.5"/></svg>Hábitos</button>
-    <button data-v="ideias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideias</button>
-    <button data-v="evo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8 8l3 7M16 8l-3 7M8.5 7h7"/></svg>Evolução</button>
-    <button data-v="jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15.5 12h.01M18 14h.01"/></svg>Jogos</button>
-    <button data-v="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14 15.5c.9-.7 2-1 3-1 2 0 3.7 1.2 4.3 3.5"/></svg>Feed</button>
-    <button data-v="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="14.5" y="15.5" width="7" height="5" rx="1.5"/><path d="M9.5 6c5 0 5.5 3 5 7.5M12.5 11.5l2 2.2 2-2"/></svg>Mapa</button>
-  </nav>
 </div>
 
 <div class="endov" id="endov" role="dialog" aria-modal="true" aria-label="Tempo acabou"></div>
 <div class="mask" id="mk"><div class="box" id="mb"></div></div>
 <button class="lkb" id="lkb" hidden>🔒 Voltar à tela cheia</button>
 <div class="lock" id="lock"><div><h3>Tempo de jogo acabou</h3><p>Foque mais um bloco para ganhar mais minutos.</p><button id="lgo">Ir focar</button></div></div>
+<div class="drw" id="drw" aria-hidden="true"><div class="dbg" id="dbg"></div><aside class="dpn" id="dpn" role="dialog" aria-modal="true" aria-label="Menu">
+ <div class="dhd"><button class="dcl" id="dcl" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Foco</b><small id="dhi">Bora fazer acontecer.</small><div class="dch"><span class="chip"><i class="dot"></i><span id="dcn">0</span> moedas</span><span class="chip" id="dgm">0 min de lazer</span></div></div>
+ <div class="dls" id="dls"></div>
+</aside></div>
 <div class="toast" id="to"><span id="tt"></span><button id="tu">Desfazer</button></div>
 
 <script>
@@ -797,14 +760,12 @@ nav button.on::before{content:"";position:absolute;top:0;left:24%;right:24%;heig
 })();
 </script>
 <script src="growers.js?v=27"></script>
-<script src="farm.js?v=31"></script>
 <script src="fish.js?v=31"></script>
 <script src="quiz.js?v=24"></script>
 <script src="cars.js?v=42"></script>
-<script src="feed.js?v=25"></script>
-<script src="habits.js?v=23"></script>
-<script src="evolution.js?v=23"></script>
-<script src="map.js?v=23"></script>
+<script src="feed.js?v=26"></script>
+<script src="habits.js?v=24"></script>
+<script src="evolution.js?v=24"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -835,7 +796,8 @@ const applyTheme=()=>{applyMode();const A=S.theme,B=S.theme2,r=document.document
  const bot=B?mix(A,B,m):A,lum=h=>{const c=hx(h);return(.299*c[0]+.587*c[1]+.114*c[2])/255},ink=h=>lum(h)>.62?'#221714':'#ffffff';
  r.setProperty('--hdr',A);r.setProperty('--hdrink',ink(A));r.setProperty('--ftr',bot);r.setProperty('--ftrink',ink(bot));
  document.querySelector('meta[name=theme-color]').content=A;
- try{if(window.FocoAndroid&&typeof FocoAndroid.bars==='function')FocoAndroid.bars(A,bot,lum(A)>.62,lum(bot)>.62)}catch(e){}};
+ const de=document.documentElement.dataset.theme,dk=de==='dark'||(de!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches),pg=dk?'#000000':'#ffffff';
+ try{if(window.FocoAndroid&&typeof FocoAndroid.bars==='function')FocoAndroid.bars(A,pg,lum(A)>.62,!dk)}catch(e){}};
 /* dentro do APK Android: o app nativo dá notificações, alarme do fim do foco, tela ligada e fixar a tela */
 const AND=window.FocoAndroid||null;if(AND){try{const N=function(t,o){AND.notify(String(t),String((o&&o.body)||''))};Object.defineProperty(N,'permission',{get:()=>AND.permission()});N.requestPermission=()=>new Promise(r=>{window.__focoPermCb=x=>{window.__focoPermCb=null;r(x)};AND.requestPermission()});Object.defineProperty(window,'Notification',{value:N,configurable:true,writable:true})}catch(e){}}
 const natSync=()=>{if(!AND)return;try{const t=S.timer;if(!t)return;const f=t.phase==='foco',dt=f?'Foco concluído!':'Pausa acabou',db=f?'Você ganhou tempo de lazer. Volte ao app para a colheita.':'Hora de voltar a focar.',al=!!(S.prefs&&S.prefs.notif);
@@ -846,8 +808,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}natSyn
 window.claude?.hot?.snapshot?.(()=>S);
 
 /* ---------- navegação ---------- */
-const names={foco:'Foco',tarefas:'Tarefas',habitos:'Hábitos',ideias:'Ideias',evo:'Evolução',jogos:'Jogos',feed:'Feed',mapa:'Mapa'};
-const go=v=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('ttl').textContent=names[v];if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v!=='jogos')closeGame();else renderGames();if(v==='ideias')drawSky();if(v==='evo')window.Evo.open(API);if(v==='habitos')window.Habits.open(API);if(v==='feed')window.Feed.open(API);document.body.classList.toggle('onmap',v==='mapa');if(v==='mapa')window.Mapa.open(API);else window.Mapa.hide()};
+const names={foco:'Foco',tarefas:'Tarefas',habitos:'Hábitos',ideias:'Ideias',evo:'Evolução',jogos:'Jogos',feed:'Feed'};
+const go=v=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));setMenu(v);$('ttl').textContent=names[v];if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v!=='jogos')closeGame();else renderGames();if(v==='ideias')drawSky();if(v==='evo')window.Evo.open(API);if(v==='habitos')window.Habits.open(API);if(v==='feed')window.Feed.open(API)};
 
 /* ---------- toast com desfazer ---------- */
 let undo=null,tT;
@@ -1108,10 +1070,10 @@ const focusTask=id=>{const x=S.tasks.find(t=>t.id===id);if(!x)return;close();if(
  T().taskId=x.id;if(T().phase!=='foco'&&!T().running)setPhase('foco');renderAll();go('foco');if(!T().running)toast('"'+x.t+'" vinculada. Aperte Começar.')};
 const renderSteps=()=>{const x=S.tasks.find(t=>t.id===T().taskId),el=$('fst');if(!x||!(x.steps||[]).length){el.hidden=true;return}el.hidden=false;
  const d=today(),cur=x.steps.findIndex(s=>s.d!==d);
- el.innerHTML=`<div class="fsh"><b>Etapas</b><span>${stepsDone(x)}/${x.steps.length}</span><button id="fst-e">Editar</button><button id="fst-m">Mapa</button></div>`+x.steps.map((s,i)=>`<button class="fstep${s.d===d?' ok':''}${i===cur?' cur':''}" data-i="${i}"><i>${s.d===d?'✓':i+1}</i><span>${esc(s.t)}</span>${s.min?`<small>${s.min} min</small>`:''}</button>`).join('');
+ el.innerHTML=`<div class="fsh"><b>Etapas</b><span>${stepsDone(x)}/${x.steps.length}</span><button id="fst-e">Editar</button></div>`+x.steps.map((s,i)=>`<button class="fstep${s.d===d?' ok':''}${i===cur?' cur':''}" data-i="${i}"><i>${s.d===d?'✓':i+1}</i><span>${esc(s.t)}</span>${s.min?`<small>${s.min} min</small>`:''}</button>`).join('');
  el.querySelectorAll('.fstep').forEach(b=>b.onclick=()=>{const s=x.steps[+b.dataset.i];s.d=s.d===d?null:d;save();renderSteps();if(navigator.vibrate)navigator.vibrate(20);
   if(x.steps.every(q=>q.d===d))toast(T().running?'Todas as etapas feitas! Toque em "Terminei antes do tempo" para fechar.':'Todas as etapas de hoje feitas!')});
- $('fst-e').onclick=()=>window.Habits.editSteps(API,x,renderSteps);$('fst-m').onclick=()=>{if(x.habitId){go('mapa');window.Mapa.focusHabit(x.habitId)}else go('mapa')}};
+ $('fst-e').onclick=()=>window.Habits.editSteps(API,x,renderSteps)};
 const renderAll=()=>{renew();document.body.classList.toggle('adm',!!S.admin);renderFoco();renderTasks();renderIdeas();save()};
 
 /* ---------- ideia aberta ---------- */
@@ -1123,7 +1085,32 @@ const openIdea=(id,dec)=>{const x=S.ideas.find(i=>i.id===id);if(!x)return;
 const decide=x=>{const i=S.ideas.indexOf(x);if(i<0)return;S.ideas.splice(i,1);renderAll();close();toast('Ideia excluída',()=>{S.ideas.splice(i,0,x);renderAll()})};
 
 /* ---------- eventos ---------- */
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+/* menu lateral: agrupa todas as telas (as abas de baixo saíram) */
+const ICO={
+ foco:['#ff7a52','#e0301e','<circle class="sf" cx="12" cy="13.5" r="7.6"/><path d="M12 13.5V9.6M12 13.5l2.9 1.9M9.8 2.6h4.4M12 2.6v3.3M18.3 6.6l1.5-1.5"/><circle class="wf" cx="12" cy="13.5" r="1.5"/>'],
+ tarefas:['#5b95ff','#2453c9','<rect class="sf" x="4.8" y="4.2" width="14.4" height="17" rx="3"/><rect class="wf" x="8.8" y="2.4" width="6.4" height="3.8" rx="1.6"/><path d="M8.4 11.3l1.5 1.5 2.6-2.7M14.3 11.8h1.9M8.4 16.6l1.5 1.5 2.6-2.7M14.3 17.1h1.9"/>'],
+ habitos:['#56cf72','#1f8a48','<rect class="sf" x="3.4" y="4.8" width="17.2" height="15.8" rx="3.2"/><path d="M3.4 9.8h17.2M8 2.8v4M16 2.8v4M8.8 15.2l2.2 2.2 4.4-4.5"/>'],
+ ideias:['#ffd447','#f0950f','<path class="sf" d="M12 4.2a5.4 5.4 0 0 0-3.2 9.7c.7.5 1.1 1.3 1.1 2.1v.6h4.2V16c0-.8.4-1.6 1.1-2.1A5.4 5.4 0 0 0 12 4.2z"/><path d="M9.8 19h4.4M10.7 21.6h2.6M3.2 9.6H1.8M22.2 9.6h-1.4M5 3.6l1 1M19 3.6l-1 1M12 1.4v.9"/><path d="M10.6 11.4l1.4 1.4 1.4-1.4" stroke-width="1.6"/>'],
+ evo:['#b085ff','#6b3fd6','<path class="sf" d="M3.5 20.5v-3.6l5-5 3.6 3 7.4-7.4v13z" stroke="none"/><path d="M3.5 17l5-5.1 3.6 3 7.4-7.5"/><path d="M15.2 7.4h4.3v4.3"/><circle class="wf" cx="8.5" cy="11.9" r="1.7"/><circle class="wf" cx="12.1" cy="14.9" r="1.7"/>'],
+ feed:['#3ad6c9','#0f8c9a','<path class="sf" d="M4 5.5h11a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.6 3v-3H4A2.5 2.5 0 0 1 1.5 13V8A2.5 2.5 0 0 1 4 5.5z"/><path d="M5.5 9.3h7M5.5 12h4.5"/><path d="M19.6 9.5h.4a2.5 2.5 0 0 1 2.5 2.5v4.6a2.5 2.5 0 0 1-2.5 2.5h-.5v2.4l-3-2.4h-3"/>'],
+ jogos:['#ff6aa8','#d92a6a','<path class="sf" d="M7.2 7h9.6a5 5 0 0 1 4.9 6.1l-.9 4.3a2.7 2.7 0 0 1-4.6 1.3L14 16.4h-4l-2.2 2.3a2.7 2.7 0 0 1-4.6-1.3l-.9-4.3A5 5 0 0 1 7.2 7z"/><path d="M8 10v4.2M5.9 12.1h4.2"/><circle class="wf" cx="15.7" cy="11" r="1.25"/><circle class="wf" cx="18" cy="13.3" r="1.25"/><path d="M12 7V4.6c0-1 .8-1.6 1.8-1.6"/>'],
+ cfg:['#9aa3b5','#555f74','<path class="sf" d="M12 2.8l1.8 2.3 2.9-.5.9 2.8 2.8.9-.5 2.9 2.3 1.8-2.3 1.8.5 2.9-2.8.9-.9 2.8-2.9-.5L12 21.2l-1.8-2.3-2.9.5-.9-2.8-2.8-.9.5-2.9L1.8 12l2.3-1.8-.5-2.9 2.8-.9.9-2.8 2.9.5z"/><circle cx="12" cy="12" r="3.2"/>']};
+const tile=k=>{const[a,b,g]=ICO[k];return`<span class="tile" style="--a:${a};--b:${b}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g}</svg></span>`};
+const MENU=[['Seu dia',[['foco','Pomodoro com a tarefa da vez'],['tarefas','O que precisa sair hoje'],['habitos','Todo dia, um pouco'],['ideias','Anote antes que escape']]],
+ ['Seu progresso',[['evo','Cérebro e desenvolvimento'],['feed','Conquistas e novidades']]],
+ ['Recompensa',[['jogos','']]]];
+let curV='foco';
+const menuHTML=()=>{let i=0;const pend=(S.tasks||[]).filter(t=>!t.done).length,gm=S.admin?'Sem limite de lazer':gmTxt()+' min de lazer guardados';
+ return MENU.map(([g,it])=>`<div class="dgr">${g}</div>`+it.map(([k,d])=>`<button class="dit${k===curV?' on':''}" data-go="${k}" style="--i:${i++}"${k===curV?' aria-current="page"':''}>${tile(k)}<span class="dtx"><b>${names[k]}</b><small>${k==='jogos'?gm:d}</small></span>${k==='tarefas'&&pend?`<i class="bdg">${pend}</i>`:''}</button>`).join('')).join('')
+ +`<div class="dsep"></div><button class="dit" data-go="cfg" style="--i:${i}">${tile('cfg')}<span class="dtx"><b>Ajustes</b><small>Tema, sons, backup e conta</small></span></button>`};
+const openMenu=()=>{$('dls').innerHTML=menuHTML();$('dcn').textContent=cTxt();$('dgm').textContent=S.admin?'Lazer sem limite':gmTxt()+' min de lazer';$('dhi').textContent=S.user&&S.user.name?'Oi, '+S.user.name+'! Bora fazer acontecer.':'Bora fazer acontecer.';
+ $('drw').classList.add('on');$('drw').setAttribute('aria-hidden','false');$('mbt').setAttribute('aria-expanded','true');setTimeout(()=>{const b=$('dls').querySelector('.dit.on')||$('dls').querySelector('.dit');b&&b.focus({preventScroll:true})},60)};
+const closeMenu=(back=true)=>{if(!$('drw').classList.contains('on'))return;$('drw').classList.remove('on');$('drw').setAttribute('aria-hidden','true');$('mbt').setAttribute('aria-expanded','false');if(back)$('mbt').focus({preventScroll:true})};
+const setMenu=v=>{curV=v;$('hic').innerHTML=tile(v);if($('drw').classList.contains('on'))$('dls').innerHTML=menuHTML()};
+$('mbt').onclick=openMenu;$('dbg').onclick=()=>closeMenu();$('dcl').onclick=()=>closeMenu();
+$('dls').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;const k=b.dataset.go;closeMenu(false);if(k==='cfg')setTimeout(()=>$('cfg').click(),120);else go(k)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drw').classList.contains('on'))closeMenu()});
+{let sx=null,sy=0;const p=$('dpn');p.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});p.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(dx<-60&&Math.abs(dx)>Math.abs(dy))closeMenu()},{passive:true})}
 $('go').onclick=()=>{ac=ac||(()=>{try{return new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}})();const t=T();
  if(!t.running&&t.phase==='foco'&&!t.taskId){const l=$('lnk');l.classList.remove('need');void l.offsetWidth;l.classList.add('need');$('tsel').focus();return toast(S.tasks.some(x=>!x.done)?'Vincule uma tarefa para começar':'Crie uma tarefa primeiro na aba Tarefas')}
  t.running?pause():start()};
@@ -1176,15 +1163,15 @@ window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(name
 
 /* ================= JOGOS ================= */
 const API={get S(){return S},save,toast,modal,close,esc,go:v=>go(v),focusTask:id=>focusTask(id),refreshTasks:()=>{renew();renderTasks();renderFoco()},coins:()=>{$('cn').textContent=cTxt();$('fc').textContent=cTxt();$('lc').textContent=cTxt();$('qc').textContent=cTxt();$('crc').textContent=cTxt()}};
-const initFarm=()=>{window.Habits.init(S);window.Evo.init(S);window.FarmGame.init(S);window.FishGame.init(S);window.QuizGame.init(S);window.CarGame.init(S);window.Feed.init(S);window.Mapa.init(S);if(S.gameMs==null){S.gameMs=((S.gameMin||0)+10)*M;delete S.gameMin;S.coins+=20}};
+const initFarm=()=>{window.Habits.init(S);window.Evo.init(S);window.FishGame.init(S);window.QuizGame.init(S);window.CarGame.init(S);window.Feed.init(S);if(S.gameMs==null){S.gameMs=((S.gameMin||0)+10)*M;delete S.gameMin;S.coins+=20}};
 /* ---------- tempo de jogo ---------- */
 let playing=null,lastTick=0;
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const leftTxt=()=>S.admin?'Admin · sem limite':mmss(S.gameMs)+' de lazer';
 const gmTxt=()=>S.admin?'∞':Math.floor(S.gameMs/M);
-const GNAMES={farm:'Fazenda',lake:'Lago noturno',quiz:'Mente Afiada',cars:'Racha'},GMOD={farm:()=>window.FarmGame,lake:()=>window.FishGame,quiz:()=>window.QuizGame,cars:()=>window.CarGame};
-const setLeft=()=>{const t=leftTxt(),low=!S.admin&&S.gameMs<2*M;['fl','ll','ql','crl'].forEach(i=>{$(i).textContent=t;$(i).classList.toggle('low',low)})};
-const openGame=k=>{if(S.gameMs<=0&&!S.admin){$('lock').classList.add('on');return}playing=k;lastTick=Date.now();$('hub').hidden=true;$('farm').hidden=k!=='farm';$('lake').hidden=k!=='lake';$('quiz').hidden=k!=='quiz';$('cars').hidden=k!=='cars';$('ttl').textContent=GNAMES[k];
+const GNAMES={lake:'Lago noturno',quiz:'Mente Afiada',cars:'Racha'},GMOD={lake:()=>window.FishGame,quiz:()=>window.QuizGame,cars:()=>window.CarGame};
+const setLeft=()=>{const t=leftTxt(),low=!S.admin&&S.gameMs<2*M;['ll','ql','crl'].forEach(i=>{$(i).textContent=t;$(i).classList.toggle('low',low)})};
+const openGame=k=>{if(S.gameMs<=0&&!S.admin){$('lock').classList.add('on');return}playing=k;lastTick=Date.now();$('hub').hidden=true;$('lake').hidden=k!=='lake';$('quiz').hidden=k!=='quiz';$('cars').hidden=k!=='cars';$('ttl').textContent=GNAMES[k];
  setLeft();API.coins();GMOD[k]().open(API)};
 /* tela cheia dos jogos: usa a Fullscreen API e, se o navegador não deixar, cobre o app inteiro com o jogo */
 let fsEl=null,fsHist=false;
@@ -1197,11 +1184,11 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-fs]'))fsEl?exit
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fsReal()&&fsEl&&!fsHist)exitFs()}));
 addEventListener('popstate',()=>{if(fsHist){fsHist=false;exitFs(true)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&fsEl&&!fsReal())exitFs()});
-const closeGame=()=>{if(!playing)return;exitFs();window.FarmGame.close();window.FishGame.close();window.QuizGame.close();window.CarGame.close();playing=null;close();$('hub').hidden=false;$('farm').hidden=true;$('lake').hidden=true;$('quiz').hidden=true;$('cars').hidden=true;$('ttl').textContent='Jogos';save();renderGames()};
+const closeGame=()=>{if(!playing)return;exitFs();window.FishGame.close();window.QuizGame.close();window.CarGame.close();playing=null;close();$('hub').hidden=false;$('lake').hidden=true;$('quiz').hidden=true;$('cars').hidden=true;$('ttl').textContent='Jogos';save();renderGames()};
 const renderGames=()=>{$("wallm").textContent=S.admin?'Sem limite':Math.floor(S.gameMs/M)+' min '+String(Math.floor(S.gameMs%M/1000)).padStart(2,'0')+'s';$('gm').textContent=gmTxt();document.body.classList.toggle('adm',!!S.admin)};
 setInterval(()=>{if(!playing)return;const n=Date.now();if(document.hidden){lastTick=n;return}if(!S.admin)S.gameMs=Math.max(0,S.gameMs-(n-lastTick));lastTick=n;setLeft();$('gm').textContent=gmTxt();
  if(S.gameMs<=0&&!S.admin){closeGame();$('lock').classList.add('on')}save()},1000);
-$('g-farm').onclick=()=>openGame('farm');$('g-lake').onclick=()=>openGame('lake');$('g-quiz').onclick=()=>openGame('quiz');$('g-cars').onclick=()=>openGame('cars');$('fx').onclick=$('lx').onclick=$('qx').onclick=$('crx').onclick=closeGame;
+$('g-lake').onclick=()=>openGame('lake');$('g-quiz').onclick=()=>openGame('quiz');$('g-cars').onclick=()=>openGame('cars');$('lx').onclick=$('qx').onclick=$('crx').onclick=closeGame;
 $('lgo').onclick=()=>{$('lock').classList.remove('on');go('foco')};
 
 /* ================= AJUSTES, BACKUP, INSTALAÇÃO ================= */

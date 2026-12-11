@@ -23,15 +23,15 @@ const avatar=(h,sz)=>h.img?`<img src="${h.img}" alt="" width="${sz}" height="${s
 const checkPerfect=()=>{const a=active(),d=today();if(!a.length)return;const all=a.every(h=>isDone(h,d));
  if(all&&!S.hperf[d]){S.hperf[d]=Date.now();api.save();window.Evo?.confetti?.(80);api.toast('Dia completo! Um neurônio novo acendeu no seu cérebro.');window.Evo?.check?.(api)}
  else if(!all&&S.hperf[d]){delete S.hperf[d];api.save()}};
-/* ---------- tarefa ligada ao hábito (foco + etapas + mapa) ---------- */
+/* ---------- tarefa ligada ao hábito (foco + etapas) ---------- */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const htask=h=>S.tasks.find(t=>t.habitId===h.id);
 const sDone=s=>s.d===today();
 const foot=h=>{const t=htask(h),n=t?(t.steps||[]).length:0,d=t?(t.steps||[]).filter(sDone).length:0;
- return `<div class="hfoot"><button class="hfoc" data-a="foc">▶ Focar</button><button data-a="stp">${n?`Etapas ${d}/${n}`:'+ Etapas'}</button>${t?'<button data-a="map">Mapa</button>':''}</div>`};
+ return `<div class="hfoot"><button class="hfoc" data-a="foc">▶ Focar</button><button data-a="stp">${n?`Etapas ${d}/${n}`:'+ Etapas'}</button></div>`};
 const linkTask=(a,h,cb)=>{api=a;S=a.S;let t=htask(h);if(t)return cb(t);
  const open=S.tasks.filter(x=>!x.done&&!x.habitId);
- api.modal(`<h3>Ligar "${esc(h.n)}" a uma tarefa</h3><p class="meta">A tarefa ligada pode ser focada no Pomodoro, quebrada em etapas e aparece na aba Mapa. Ela volta sozinha todo dia junto com o hábito, e quando você termina ela, o hábito do dia fica feito.</p>
+ api.modal(`<h3>Ligar "${esc(h.n)}" a uma tarefa</h3><p class="meta">A tarefa ligada pode ser focada no Pomodoro e quebrada em etapas. Ela volta sozinha todo dia junto com o hábito, e quando você termina ela, o hábito do dia fica feito.</p>
  <button class="pri wide" id="hl-new">Criar tarefa "${esc(h.n)}"</button>
  ${open.length?`<label class="hlsel">Ou usar uma tarefa que já existe<select id="hl-sel"><option value="">Escolha a tarefa</option>${open.map(x=>`<option value="${esc(x.id)}">${esc(x.t)}</option>`).join('')}</select></label>`:''}
  <div class="row"><button id="hl-x">Cancelar</button></div>`);
@@ -42,7 +42,7 @@ const linkTask=(a,h,cb)=>{api=a;S=a.S;let t=htask(h);if(t)return cb(t);
 const render2=()=>{if($('hab')&&document.getElementById('v-habitos')?.classList.contains('on'))render()};
 const EX=['Aquecer','Praticar','Descanso','Revisar','Finalizar'];
 const editSteps=(a,t,after,focusId)=>{api=a;S=a.S;let L=(t.steps||[]).map(x=>({...x}));const h=(S.habits||[]).find(x=>x.id===t.habitId);
- api.modal(`<h3>Etapas</h3><p class="meta">${esc(t.t)}${h?` · ligada ao hábito ${esc(h.n)}`:''}. Quebre em partes, na ordem em que vai fazer. Elas aparecem no Foco e no Mapa.</p>
+ api.modal(`<h3>Etapas</h3><p class="meta">${esc(t.t)}${h?` · ligada ao hábito ${esc(h.n)}`:''}. Quebre em partes, na ordem em que vai fazer. Elas aparecem no Foco.</p>
  <div class="stl" id="stl"></div>
  <div class="stadd"><input id="st-new" maxlength="60" placeholder="Nova etapa, ex.: 10 minutos de acorde" enterkeyhint="done"><input id="st-min" inputmode="numeric" placeholder="min" aria-label="Minutos"><button class="pri" id="st-add" aria-label="Adicionar">+</button></div>
  <div class="hsug" id="st-ex">${EX.map(x=>`<button class="chip" data-x="${x}">${x}</button>`).join('')}</div>
@@ -79,7 +79,6 @@ const render=()=>{const a=active(),d=today(),done=a.filter(h=>isDone(h,d)).lengt
   if(a==='ed')return edit(h);
   if(a==='foc')return linkTask(api,h,t=>{api.close();if(t.done){t.done=false;t.doneAt=null}api.focusTask(t.id)});
   if(a==='stp')return linkTask(api,h,t=>editSteps(api,t,render));
-  if(a==='map'){api.go('mapa');return window.Mapa?.focusHabit?.(h.id)}
   if(a==='tog'){if(h.log[d])delete h.log[d];else h.log[d]=1}
   if(a==='plus'){const was=isDone(h);h.log[d]=Math.round((amt(h)+stepOf(h))*100)/100;if(!was&&isDone(h))api.toast(h.n+': meta de hoje batida!')}
   if(a==='minus'){const v=Math.max(0,Math.round((amt(h)-stepOf(h))*100)/100);if(v)h.log[d]=v;else delete h.log[d]}
