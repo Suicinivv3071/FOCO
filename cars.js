@@ -202,6 +202,8 @@ function stepR(r,dt,thr){
   if(r.slip){const dec=(2600-1700*thr*tq(r.rpm/P.red,P.tb))*(r.gi?2:1);r.rpm=Math.max(wr,r.rpm-Math.max(500,dec)*dt);if(r.rpm<=wr+40){r.slip=0}}
   else r.rpm=Math.max(wr,P.idle*.85);
   if(r.rpm<P.idle*.9&&r.gi===0){r.rpm=P.idle*.9}
+  // reduziu no talo: freio-motor segura o carro até o giro voltar ao corte
+  if(wr>P.red*1.015){const vr=r.v*P.red*1.01/wr;r.v=Math.max(vr,r.v-13*dt);r.rpm=Math.min(r.rpm,P.red*1.04);r.lift=1}
   // corte de giro
   if(r.rpm>=P.red-20&&!r.cut){r.cut=1;r.cutT=.05}
   if(r.cutT>0){r.cutT-=dt;if(r.cutT<=0){r.cut=0;if(r.rpm>=P.red-20){r.cut=1;r.cutT=.05}}}
@@ -224,8 +226,8 @@ function stepR(r,dt,thr){
  if(r.nt>0)r.nt-=dt;
  if(!thr&&r.rpm>2500)r.lift=1;else r.lift=0;
  if(!r.fin&&r.pos>=(P.dist||DIST)){r.fin=r.t}}
-/* reduzir uma marcha quando quiser (recusa se o giro passar do limite) */
-function downR(r){const P=r.P;if(r.st!=='go'||r.sh>0||r.gi<=0)return '';const nr=wheelRpm(r,r.gi-1);if(nr>P.red*1.03)return 'alto';r.gi--;r.rpm=Math.max(r.rpm,Math.min(P.red,nr));r.slip=0;r.cut=0;return 'ok'}
+/* reduzir uma marcha quando quiser: sem trava de giro, o motor sobe e bate no corte */
+function downR(r){const P=r.P;if(r.st!=='go'||r.sh>0||r.gi<=0)return '';const nr=wheelRpm(r,r.gi-1);r.gi--;r.rpm=Math.max(r.rpm,Math.min(P.red,nr));r.slip=0;r.cut=0;return nr>P.red*.97?'alto':'ok'}
 function shiftR(r){const P=r.P;if(r.st!=='go'||r.sh>0||r.gi>=P.g.length-1)return '';const q=r.rpm/P.red;let k,mul=1;
  if(q>=.985){k='Tarde';mul=1}else if(q>=.87){k='Perfeita!';mul=.65}else if(q>=.76){k='Boa';mul=.9}else{k='Cedo';mul=1.15}
  r.sh=P.shift*mul;r.slip=0;r.cut=0;return k}
@@ -619,8 +621,8 @@ const CSS=`
 .crsh:active,.crsh.dn{transform:translateY(4px);box-shadow:0 2px 0 #000}
 .crgas{width:92px;height:132px;border-radius:22px 22px 30px 30px;background:repeating-linear-gradient(0deg,#2d3340 0 10px,#3b4252 10px 14px);border:3px solid rgba(255,255,255,.35);font-size:14px;box-shadow:0 6px 0 #000}
 .crgas.dn{transform:translateY(4px) scaleY(.97);box-shadow:0 2px 0 #000;background:repeating-linear-gradient(0deg,#b45309 0 10px,#f59e0b 10px 14px)}
-.crnos{position:absolute;left:32px;bottom:calc(136px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#60a5fa,#1e3a8a);border:2px solid #bfdbfe;font-size:11px;line-height:1.1}
-.crdn{position:absolute;left:36px;bottom:calc(212px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b7280,#1f2937);border:2px solid rgba(255,255,255,.4);color:#fff;font-weight:900;font-size:10px;line-height:1.1;pointer-events:auto}.crnos:disabled{opacity:.3}.crnos.on{animation:crpulse .3s infinite alternate}
+.crnos{position:absolute;right:26px;bottom:calc(160px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#60a5fa,#1e3a8a);border:2px solid #bfdbfe;font-size:11px;line-height:1.1}
+.crdn{position:absolute;left:28px;bottom:calc(132px + env(safe-area-inset-bottom));width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b7280,#1f2937);border:2px solid rgba(255,255,255,.4);color:#fff;font-weight:900;font-size:12px;line-height:1.1;pointer-events:auto;box-shadow:0 5px 0 #000}.crnos:disabled{opacity:.3}.crnos.on{animation:crpulse .3s infinite alternate}
 @keyframes crpulse{to{box-shadow:0 0 22px #60a5fa}}
 .crx{position:absolute;top:10px;left:10px;z-index:2;border-radius:99px;padding:7px 12px;font-weight:800;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .crres{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;background:rgba(5,7,13,.72);backdrop-filter:blur(3px)}
@@ -983,7 +985,8 @@ function doShift(){if(!R)return;const me=R.me;
  if(me.st==='pre'){if(R.ph==='stage'||R.ph==='tree'){if(R.ph==='tree'&&R.green){launchR(me,R.t-R.green);const q=me.rpm/R.P.red;const ok=q>=R.lw.lo-.02&&q<=R.lw.hi+.02;say(me.rt<.25?'Reação incrível! '+(me.rt*1000|0)+' ms':(ok?'Boa largada':q>R.lw.hi?'Giro alto: vai patinar!':'Giro baixo: o carro afogou'),ok?'#5ee87a':'#ffd23f');const b=$('crshift');if(b){b.classList.remove('crgreen');b.innerHTML='MARCHA<br>▲'}}
   else if(R.ph==='tree'){if(R.mode==='cop'){launchR(me,0);say('Saiu antes! A polícia vem atrás.','#ffd23f');return}R.jump=1;me.st='out';say('Queimou a largada!','#ff6b6b');endRace(false,'Você soltou antes do verde.')}}return}
  const k=shiftR(me);if(k){say(k==='Perfeita!'?'Troca perfeita!':k==='Tarde'?'Trocou tarde':k==='Cedo'?'Trocou cedo':'Boa troca',k==='Perfeita!'?'#60a5fa':k==='Boa'?'#5ee87a':'#ffd23f');if(R.vm)R.vm.set({clunk:1,brap:(R.P.shift<.25||lvl(ups(car().id),'gbx')>=3)?3:(R.P.exh>=1?2:1),bov:me.boost>.4?1:0})}}
-function doDown(){if(!R)return;const k=downR(R.me);if(k==='ok'){say('Reduziu para a '+(R.me.gi+1)+'ª','#ffd23f');if(R.vm)R.vm.set({clunk:.9,brap:1})}else if(k==='alto')say('Giro alto demais para reduzir','#ff6b6b')}
+function doDown(){if(!R)return;const k=downR(R.me);if(!k)return;say((k==='alto'?'Reduziu no talo! ':'Reduziu para a ')+(k==='alto'?(R.me.gi+1)+'ª':(R.me.gi+1)+'ª'),k==='alto'?'#ff8a3d':'#ffd23f');
+ const vm=R.vm;if(vm){vm.set({clunk:1,brap:k==='alto'?6:4});[160,330,520,760].forEach((t,i)=>setTimeout(()=>{if(R&&R.vm===vm)vm.set({brap:k==='alto'?3:2-(i>1)})},t))}}
 function doNos(){if(!R)return;if(nosR(R.me)){say('NITRO!','#60a5fa');const b=$('crnos');if(b){b.classList.add('on');b.innerHTML='NITRO<br>×'+R.me.nl}}}
 addEventListener('keydown',e=>{if(!R||scr!=='race'||!raf)return;const k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){e.preventDefault();R.thr=1;const g=$('crgas');if(g)g.classList.add('dn')}else if((k===' '||k==='arrowright'||k==='d')&&!e.repeat){e.preventDefault();doShift()}else if((k==='n'||k==='shift')&&!e.repeat){doNos()}else if((k==='arrowdown'||k==='s'||k==='arrowleft'||k==='a')&&!e.repeat){e.preventDefault();doDown()}});
 addEventListener('keyup',e=>{if(!R)return;const k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){R.thr=0;const g=$('crgas');if(g)g.classList.remove('dn')}});
