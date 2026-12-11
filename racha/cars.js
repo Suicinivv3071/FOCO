@@ -1237,7 +1237,6 @@ function drawScene(x,k,w,h){const c=car(),up=ups(c.id),vis=visOf(c.id).eq,col=pa
   x.fillStyle='#222';x.fillRect(w*.86,gy-h*.62,6,h*.62);x.fillStyle='#111';x.fillRect(w*.86-12,gy-h*.66,30,h*.3);['#ffb020','#ffb020','#34e06b'].forEach((cc,i)=>{glow(x,w*.86+3,gy-h*.6+i*h*.09+8,14,cc+'aa');x.fillStyle=cc;x.beginPath();x.arc(w*.86+3,gy-h*.6+i*h*.09+8,5,0,7);x.fill()});
   const rv=CARS[(c.i+5)%CARS.length];drawCar(x,rv,rivalCol({c:rv,s:3},col),w*.1,gy-14,s*.82,{vis:{rim:2,light:1},night:1});mine(w*.02,s,{night:1})}
  else if(k==='career'){if(window.RachaCareer)window.RachaCareer.scene(x,w,h)}
- else if(k==='world'){if(window.RachaWorld)window.RachaWorld.scene(x,w,h)}
  else if(k==='online'){const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#1d4ed8');g.addColorStop(.5,'#3b1d8f');g.addColorStop(1,'#7c3aed');x.fillStyle=g;x.fillRect(0,0,w,h);
   x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=3;for(let i=1;i<4;i++){x.beginPath();x.arc(w/2,h*.38,i*h*.14,Math.PI*1.15,Math.PI*1.85);x.stroke()}x.fillStyle='#0b0e18';x.fillRect(0,gy,w,h);
   const rv=CARS[(c.i+9)%CARS.length];mine(w*.5-s*.98,s*.9);mirrorCar(x,rv,PAINTS[(c.i*5+3)%PAINTS.length],w*.5+s*.53,gy,s*.9,{vis:{rim:3,kit:1}});
@@ -1283,7 +1282,6 @@ let HM={m:0};
 function homeCards(){buildStages();const nx=Math.min(NST,C.stage),st=STAGES[nx-1],L=[];
  if(window.RachaCareer)L.push({k:'career',img:'career',t:'Modo carreira',s:window.RachaCareer.line(),hot:1,go:()=>go('career')});
  L.push({k:'race',img:'race',t:C.stage>NST?'Campeão! Correr de novo':'Racha · Fase '+nx+(boss(nx)?' ★ chefe':''),s:C.stage>NST?'Você venceu todas as fases':'Contra '+st.n+' de '+st.c.n+' · prêmio '+mny(st.prize)+'',hot:1,go:()=>startRace(nx)});
- if(window.RachaWorld)L.push({k:'world',img:'world',t:'Mundo aberto 3D (beta)',s:'Dirija livre pela cidade em 3D',go:()=>window.RachaWorld.open()});
  if(window.RachaNet)L.push({k:'net',img:'online',t:'Racha online',s:'Desafie seus amigos valendo dólares ou a chave',go:()=>go('net')});
  if(C.stage>1){const r=Math.min(NST,C.stage-1);L.push({k:'rep',img:'race',t:'Repetir fase '+r,s:'+'+mny(rep(STAGES[r-1]))+' por vitória contra '+STAGES[r-1].n,go:()=>startRace(r)})}
  L.push({k:'pink',img:'pink',t:'Valendo a chave',s:'Ganhe o carro do rival ou perca o seu',go:()=>{PK=null;go('pink')}});
