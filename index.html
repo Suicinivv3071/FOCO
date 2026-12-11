@@ -699,7 +699,7 @@ header .coins{flex:none}
       <div id="hub">
         <div class="wallet"><div><b id="wallm">0 min</b><span>de jogo guardados</span></div><span>30 min de foco = 10 min de lazer</span></div>
         <div class="games">
-          <button class="gcard" id="g-lake"><svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#0b1430"/><rect y="52" width="120" height="38" fill="#13245a"/><circle cx="86" cy="22" r="10" fill="#f4efd6"/><ellipse cx="86" cy="64" rx="10" ry="2" fill="#f4efd6" opacity=".5"/><g fill="#ffe680"><circle cx="24" cy="40" r="2"/><circle cx="44" cy="30" r="1.6"/><circle cx="60" cy="46" r="2"/><circle cx="34" cy="60" r="1.6"/></g><ellipse cx="40" cy="72" rx="16" ry="4" fill="none" stroke="#8fb0ff" opacity=".6"/></svg><div><h3>Lago noturno</h3><p>Pesque 50 peixes, do comum ao mítico. Venda na peixaria e compre varas mais fortes.</p></div></button>
+          <button class="gcard" id="g-lake"><svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#0b1430"/><rect y="52" width="120" height="38" fill="#13245a"/><circle cx="86" cy="22" r="10" fill="#f4efd6"/><ellipse cx="86" cy="64" rx="10" ry="2" fill="#f4efd6" opacity=".5"/><g fill="#ffe680"><circle cx="24" cy="40" r="2"/><circle cx="44" cy="30" r="1.6"/><circle cx="60" cy="46" r="2"/><circle cx="34" cy="60" r="1.6"/></g><ellipse cx="40" cy="72" rx="16" ry="4" fill="none" stroke="#8fb0ff" opacity=".6"/></svg><div><h3>Lago noturno</h3><p>Pesque 90 peixes em 7 lugares diferentes, monte seu pescador e evolua suas varas.</p></div></button>
           <button class="gcard" id="g-quiz"><svg viewBox="0 0 120 90"><defs><linearGradient id="qgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b5de5"/><stop offset="1" stop-color="#2f63c9"/></linearGradient></defs><rect width="120" height="90" fill="url(#qgr)"/><rect x="18" y="16" width="52" height="64" rx="8" fill="#fff" transform="rotate(-8 44 48)"/><rect x="48" y="12" width="52" height="64" rx="8" fill="#ffd23f" transform="rotate(8 74 44)"/><text x="74" y="56" text-anchor="middle" font-size="34" font-weight="900" fill="#5a2ca0" transform="rotate(8 74 44)">?</text><g fill="#fff"><circle cx="14" cy="14" r="2"/><circle cx="106" cy="78" r="2.5"/><circle cx="104" cy="12" r="1.6"/></g></svg><div><h3>Mente Afiada</h3><p>Quiz com 6 trilhas e 60 curiosidades reais: cérebro, corpo, espaço, natureza, Brasil e hábitos. Ganhe estrelas, cartas e moedas.</p></div></button>
           <button class="gcard" id="g-cars"><svg viewBox="0 0 120 90"><defs><linearGradient id="crg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f24"/><stop offset="1" stop-color="#3a2d5c"/></linearGradient></defs><rect width="120" height="90" fill="url(#crg1)"/><rect y="62" width="120" height="28" fill="#22242b"/><rect y="74" width="120" height="2" fill="#ffd23f" opacity=".7"/><g fill="#ffd98a" opacity=".7"><rect x="8" y="30" width="3" height="4"/><rect x="16" y="24" width="3" height="4"/><rect x="96" y="28" width="3" height="4"/><rect x="104" y="36" width="3" height="4"/></g><path d="M22 66c0-6 4-8 10-9l12-7c4-2 8-3 14-3h12c6 0 10 2 15 6l9 3c5 1 7 3 7 7v3H22z" fill="#ff7a00"/><path d="M48 50l8-4h12l9 6z" fill="#1a2238"/><circle cx="38" cy="68" r="7" fill="#111"/><circle cx="38" cy="68" r="3.5" fill="#c9ced6"/><circle cx="86" cy="68" r="7" fill="#111"/><circle cx="86" cy="68" r="3.5" fill="#c9ced6"/><path d="M21 62l-12-2 12-3z" fill="#60a5fa"/><rect x="100" y="57" width="5" height="3" rx="1" fill="#fff6d8"/></svg><div><h3>Racha</h3><p>Garagem com 12 carros, peças e melhorias, cada um com o próprio ronco. Vença 30 pilotos em arrancadas cada vez mais difíceis.</p></div></button>
         </div>
@@ -760,7 +760,7 @@ header .coins{flex:none}
 })();
 </script>
 <script src="growers.js?v=27"></script>
-<script src="fish.js?v=31"></script>
+<script src="fish.js?v=32"></script>
 <script src="quiz.js?v=24"></script>
 <script src="cars.js?v=42"></script>
 <script src="feed.js?v=26"></script>
@@ -1162,7 +1162,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T().runni
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(names[v])go(v)});
 
 /* ================= JOGOS ================= */
-const API={get S(){return S},save,toast,modal,close,esc,go:v=>go(v),focusTask:id=>focusTask(id),refreshTasks:()=>{renew();renderTasks();renderFoco()},coins:()=>{$('cn').textContent=cTxt();$('fc').textContent=cTxt();$('lc').textContent=cTxt();$('qc').textContent=cTxt();$('crc').textContent=cTxt()}};
+const API={get S(){return S},save,toast,modal,close,esc,go:v=>go(v),focusTask:id=>focusTask(id),refreshTasks:()=>{renew();renderTasks();renderFoco()},coins:()=>{['cn','lc','qc','crc'].forEach(i=>{const e=$(i);if(e)e.textContent=cTxt()})}};
 const initFarm=()=>{window.Habits.init(S);window.Evo.init(S);window.FishGame.init(S);window.QuizGame.init(S);window.CarGame.init(S);window.Feed.init(S);if(S.gameMs==null){S.gameMs=((S.gameMin||0)+10)*M;delete S.gameMin;S.coins+=20}};
 /* ---------- tempo de jogo ---------- */
 let playing=null,lastTick=0;
