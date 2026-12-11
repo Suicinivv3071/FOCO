@@ -181,8 +181,8 @@ const RIV=['Tico Faísca','Juju Pistão','Beto Rolamento','Lara Catraca','Dona G
 const NST=RIV.length,DIST=804;
 const RD=()=>(R&&R.dist)||DIST;
 const boss=s=>s%5===0;
-/* fase já vencida pode ser repetida quantas vezes quiser e paga 75% do prêmio */
-const rep=st=>Math.round(st.prize*.75/5)*5;
+/* fase já vencida pode ser repetida quantas vezes quiser e paga 25% do prêmio */
+const rep=st=>Math.max(5,Math.round(st.prize*.25/5)*5);
 
 /* ================= FÍSICA ================= */
 const RW=.31,EFF=.86,GR=9.81;
@@ -1189,7 +1189,7 @@ function paintScr(el){stopEng();const c=car(),vo=visOf(c.id);if(!VP||VP.id!==c.i
  const ux=$('crvx');if(ux)ux.onclick=()=>{VP=null;paintScr(el)}}
 
 /* ---------- fases ---------- */
-function stagesScr(el){stopEng();buildStages();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Fases</h3></div><p class="note" style="margin:0 0 12px">Cada 5 fases tem um chefe (★) e um lugar novo. Fase vencida pode ser repetida quantas vezes quiser e paga 75% do prêmio: ótimo para juntar dólares para peças.</p><div id="crsd" style="margin-bottom:14px"></div><div class="crst2" id="crsg"></div>`;
+function stagesScr(el){stopEng();buildStages();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Fases</h3></div><p class="note" style="margin:0 0 12px">Cada 5 fases tem um chefe (★) e um lugar novo. Fase vencida pode ser repetida quantas vezes quiser e paga 25% do prêmio: ótimo para juntar dólares para peças.</p><div id="crsd" style="margin-bottom:14px"></div><div class="crst2" id="crsg"></div>`;
  $('crbk').onclick=()=>go('home');const g=$('crsg');const show=s=>{const st=STAGES[s-1],won=s<C.stage;const P=spec(st.c,allUp(st.L));P.hp*=st.m;
   $('crsd').innerHTML=`<div class="crcard"><div class="crriv"><div class="crav" style="background:${st.c.c}">${esc(st.n.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div><div><h4>${boss(s)?'Chefe · ':''}${esc(st.n)}</h4><p>Fase ${s} · ${esc(st.v.n)}</p></div></div>
   <div class="cv"></div><div class="crspec"><span>${esc(st.c.n)}</span><span>${fmt(P.hp)} cv</span><span>peças nível ${st.L}</span><span>habilidade ${Math.round(st.sk*100)}%</span><span>prêmio ${fmt(won?rep(st):st.prize)}</span></div>
