@@ -10,6 +10,8 @@
 <meta name="copyright" content="© 2026 Vini. Todos os direitos reservados.">
 <meta name="description" content="Foco: Pomodoro com recompensas, criado por Vini.">
 <meta name="robots" content="noai, noimageai">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -782,7 +784,7 @@ const sample=()=>{const n=Date.now();return{
  sessions:[],timer:{mode:'pomo',phase:'foco',running:false,endAt:0,rem:25*M,total:25*M,cycle:0,taskId:'',free:40}}};
 const SAMPLE_IDS=['a','b','c','i1','i2','i3'];
 let S;
-const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.timer.phase==='longa')S.timer.phase='curta';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;if(!S.user&&!(S.sessions||[]).length&&S.tasks.every(t=>SAMPLE_IDS.includes(t.id))&&S.ideas.every(i=>SAMPLE_IDS.includes(i.id))){S.tasks=[];S.ideas=[];S.timer.taskId=''}S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});wireCoins();initFarm();applyTheme()};
+const load=d=>{if(d&&d.tasks)S=d;else{try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}S.theme=S.theme||'#e8432e';if(!window.GROWERS[S.plant])S.plant='tomate';S.timer.mode='pomo';if(S.timer.phase==='longa')S.timer.phase='curta';if(S.mixv==null)S.mixv=60;S.combo=S.combo||0;if(!S.user&&!(S.sessions||[]).length&&S.tasks.every(t=>SAMPLE_IDS.includes(t.id))&&S.ideas.every(i=>SAMPLE_IDS.includes(i.id))){S.tasks=[];S.ideas=[];S.timer.taskId=''}S.prefs=Object.assign({sound:true,alarm:'sinos',vol:70,vib:true,notif:false,wake:true},S.prefs||{});S.admin=false;admV=false;if(typeof admCheck==='function')setTimeout(admCheck,0);wireCoins();initFarm();applyTheme()};
 /* Moedas infinitas no modo admin: o saldo real fica guardado; no admin tudo que se gasta é de graça e o que se ganha soma no saldo real. */
 const ADMC=999999999;
 const wireCoins=()=>{const ds=Object.getOwnPropertyDescriptor(S,'coins');if(ds&&ds.get)return;let real=Math.max(0,Math.floor(+S.coins||0));delete S.coins;const o=S;
@@ -1195,8 +1197,17 @@ $('lgo').onclick=()=>{$('lock').classList.remove('on');go('foco')};
 let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-const ADM='8913d9e035481d11bb8afb143eb7dd409354b6d557d8e39ed889d38f64ad2408';
-const sha=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('foco-vini:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}};
+/* Modo admin blindado: a senha NÃO está no código. Só existe aqui o resumo (SHA-256) de uma chave tirada da senha por PBKDF2 lento (600 mil voltas), o que torna inviável descobrir a senha testando. O aparelho guarda só essa chave, nunca a senha; sem ela, admin salvo em backup ou mexido nos dados não vale. Errar 5 vezes trava a tela por um tempo que dobra a cada erro. */
+const ADM='83ae7ba0a22b943360dcf0a6b23a59b692c41bc71df5dadf251428a5f0154b4b',ASALT='foco-vini-admin-v3',AITER=600000,AKEY='foco-admk',ATRY='foco-atry';
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const admOk=async k=>{try{return !!k&&hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('foco-adm-ok:'+k)))===ADM}catch(e){return false}};
+const admKey=async pw=>{try{const te=new TextEncoder(),b=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:te.encode(ASALT),iterations:AITER,hash:'SHA-256'},b,256))}catch(e){return ''}};
+let admV=false;
+const admApply=on=>{admV=on;if(!!S.admin===on)return;S.admin=on;save();renderAll();renderGames();if(playing){if(!on&&S.gameMs<=0){closeGame();$('lock').classList.add('on')}else setLeft()}try{API.coins()}catch(e){}$('cn').textContent=cTxt()};
+const admCheck=async()=>{let k='';try{k=localStorage.getItem(AKEY)||''}catch(e){}const ok=await admOk(k);if(!ok&&k)try{localStorage.removeItem(AKEY)}catch(e){}admApply(ok)};
+setInterval(()=>{if(S&&S.admin&&!admV)admCheck()},3000);
+const aTry=()=>{try{return JSON.parse(localStorage.getItem(ATRY)||'{}')}catch(e){return{}}};
+const aTrySet=o=>{try{o?localStorage.setItem(ATRY,JSON.stringify(o)):localStorage.removeItem(ATRY)}catch(e){}};
 /* Códigos de presente (blindados): nem o código nem o prêmio aparecem aqui. Cada entrada só abre (AES-GCM) com a chave tirada do código digitado por PBKDF2 lento (300 mil voltas), o que torna inviável adivinhar testando. Os códigos usados ficam guardados em 3 lugares do aparelho. */
 const GIFTS=['oam71HlyTqcV8q2n.eWgE5gVvjTmHfvZ+f3CH1H1hTg8AnONQrpztPVIueGQNlLxLZY9LixlxLZ6/Y+H7Hmp+vXHQ2BnF13EnJNMTLWiAGhrw17B72hoUC2P6V5AUpHcB14SgUtvjg0HicpNQ','XhY4kdqnSdiK1w81.b/lZLafk6wEGQFjBLxhVN9xzMPfJmzmykqA+39W1AS9NIi3hb3827wEDMXVOA3U6d7hV28nn3CLysHjf7lLx4Shd+ZvSz3tPWbaIzaynJ2D6Yy+hzw1vXsydWEDXClwqRSg='];
 const GSALT='foco-vini-presente-v2',GITER=300000,GKEY='foco-gifts',GTRY='foco-gtry';
@@ -1225,7 +1236,7 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  <h4>Resgatar código</h4>
  <div class="inst">Ganhou um código de presente? Digite aqui para receber tempo de lazer ou moedas. Cada código vale uma vez.<div style="display:flex;gap:8px;margin-top:6px"><input id="gfp" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" aria-label="Código de presente" style="flex:1;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-transform:uppercase"><button class="chip" id="gfg">Resgatar</button></div></div>
  <h4>Modo admin</h4>
- <div class="inst" id="admw">${S.admin?'<b>Ativo:</b> jogos sem limite de tempo e moedas infinitas. <button class="chip" id="admx">Sair do modo admin</button>':'<div style="display:flex;gap:8px"><input id="admp" type="password" inputmode="numeric" autocomplete="off" placeholder="Senha" aria-label="Senha do modo admin" style="flex:1;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="chip" id="admg">Ativar</button></div>'}</div>
+ <div class="inst" id="admw">${S.admin?'<b>Ativo:</b> jogos sem limite de tempo e moedas infinitas. <button class="chip" id="admx">Sair do modo admin</button>':'<div style="display:flex;gap:8px"><input id="admp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="Senha" aria-label="Senha do modo admin" style="flex:1;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button class="chip" id="admg">Ativar</button></div>'}</div>
  ${S.admin?'<h4>Usuários</h4><div class="inst">Veja quem está usando o app. Só aparece no modo admin. <button class="chip" id="p-users">Ver usuários</button></div>':''}
  <h4>Seu nome</h4><div class="inst">${esc(S.user?.name||'')} <button class="chip" id="p-name">Trocar</button></div>
  <h4>Instalar no celular</h4>
@@ -1250,9 +1261,12 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  $('p-rest').onclick=()=>{$('p-area').innerHTML='<textarea class="bk" id="bkr" placeholder="Cole aqui o backup"></textarea><button class="pri wide" id="bkg" style="margin-top:8px">Restaurar (substitui os dados deste aparelho)</button>';
   $('bkg').onclick=()=>{let d;try{d=dec($('bkr').value)}catch(x){return toast('Esse texto não parece um backup válido.')}if(!d||!Array.isArray(d.tasks))return toast('Esse texto não parece um backup válido.');const old=S;S=d;load(S);renderAll();applyTheme();close();toast('Dados restaurados!',()=>{S=old;renderAll();applyTheme()})}};
  if($('p-clean'))$('p-clean').onclick=()=>{const keep=S.tasks.filter(t=>!SAMPLE_IDS.includes(t.id)),ki=S.ideas.filter(i=>!SAMPLE_IDS.includes(i.id)),ot=S.tasks,oi=S.ideas;S.tasks=keep;S.ideas=ki;if(SAMPLE_IDS.includes(T().taskId))T().taskId='';renderAll();close();toast('Exemplos apagados',()=>{S.tasks=ot;S.ideas=oi;renderAll()})};
- const admOff=()=>{S.admin=false;save();renderGames();if(playing&&S.gameMs<=0){closeGame();$('lock').classList.add('on')}else if(playing)setLeft();close();API.coins();$('cn').textContent=cTxt();toast('Modo admin desligado. Tempo de lazer e moedas normais.')};
+ const admOff=()=>{try{localStorage.removeItem(AKEY)}catch(e){}admV=false;S.admin=false;save();renderGames();if(playing&&S.gameMs<=0){closeGame();$('lock').classList.add('on')}else if(playing)setLeft();close();API.coins();$('cn').textContent=cTxt();toast('Modo admin desligado. Tempo de lazer e moedas normais.')};
  if($('admx'))$('admx').onclick=admOff;
- if($('admg')){const tryA=async()=>{const h=await sha($('admp').value.trim());if(h!==ADM){$('admp').value='';return toast('Senha incorreta')}S.admin=true;save();renderGames();if(playing)setLeft();close();API.coins();$('cn').textContent=cTxt();toast('Modo admin ativo: jogos sem limite e moedas infinitas.')};$('admg').onclick=tryA;$('admp').onkeydown=e=>{if(e.key==='Enter')tryA()}}
+ if($('admg')){let busy=0;const tryA=async()=>{if(busy)return;const pw=$('admp').value;if(!pw)return;const t=aTry(),now=Date.now();if(t.until>now){$('admp').value='';return toast('Muitas tentativas erradas. Espere '+(t.until-now<M?Math.ceil((t.until-now)/1000)+' s':Math.ceil((t.until-now)/M)+' min')+'.')}
+  busy=1;const bt=$('admg');bt.disabled=true;bt.textContent='Conferindo…';$('admp').value='';const k=await admKey(pw),ok=await admOk(k);busy=0;if($('admg')){$('admg').disabled=false;$('admg').textContent='Ativar'}
+  if(!ok){const n=(t.n||0)+1,o={n};if(n>=5)o.until=Date.now()+Math.min(3600e3,30e3*2**(n-5));aTrySet(o);return toast(n>=5?'Senha incorreta. Tela de senha travada por '+(o.until-Date.now()<M?'30 s':Math.round((o.until-Date.now())/M)+' min')+'.':'Senha incorreta. Restam '+(5-n)+' tentativas antes de travar.')}
+  aTrySet(null);try{localStorage.setItem(AKEY,k)}catch(e){}admV=true;S.admin=true;save();renderGames();if(playing)setLeft();close();API.coins();$('cn').textContent=cTxt();toast('Modo admin ativo: jogos sem limite e moedas infinitas.')};$('admg').onclick=tryA;$('admp').onkeydown=e=>{if(e.key==='Enter')tryA()}}
  {let busy=0;const tryG=async()=>{if(busy)return;const v=$('gfp').value;if(!v.trim())return;const t=gTry(),now=Date.now();if(t.until>now)return toast('Muitas tentativas erradas. Tente de novo em '+Math.ceil((t.until-now)/M)+' min.');busy=1;$('gfg').disabled=true;$('gfg').textContent='Conferindo…';const g=await giftOpen(v);busy=0;const bt=$('gfg');if(bt){bt.disabled=false;bt.textContent='Resgatar';$('gfp').value=''}
   if(!g||!g.id){const n=(t.n||0)+1;gTrySet(n>=5?{n:0,until:now+15*M}:{n});return toast(n>=5?'Código inválido. Muitas tentativas erradas: espere 15 min.':'Código inválido')}
   gTrySet(null);const u=await giftUsed();if(u.has(g.id))return toast('Esse código já foi usado neste aparelho');u.add(g.id);await giftMark(u);
@@ -1299,12 +1313,12 @@ const openUsers=async()=>{if(!S.admin)return;
  modal('<h3>Usuários</h3><p class="meta">Carregando…</p>');let d;
  try{const r=await fetch(DB.replace(/\/$/,'')+'/users.json',{cache:'no-store'});d=await r.json()}catch(e){d=null}
  if(!$('mk').classList.contains('on'))return;
- const L=Object.entries(d||{}).map(([id,u])=>({id,...u})).filter(u=>u&&u.name).sort((a,b)=>(b.last||0)-(a.last||0));
+ const L=Object.entries(d&&typeof d==='object'?d:{}).filter(([,u])=>u&&typeof u==='object').map(([id,u])=>({id,...u,last:+u.last||0,first:+u.first||0,name:String(u.name||'').slice(0,40)})).filter(u=>u.name).sort((a,b)=>(b.last||0)-(a.last||0));
  const on=L.filter(u=>Date.now()-(u.last||0)<6*M).length;
  const df=t=>t?new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'-';
  modal(`<h3>Usuários</h3><p class="meta">${d===null?'Não consegui carregar agora. Verifique a internet.':L.length+' pessoa'+(L.length===1?'':'s')+' · '+on+' online agora'}</p>
  <div style="display:grid;gap:8px;max-height:55vh;overflow:auto">${L.map(u=>{const live=Date.now()-(u.last||0)<6*M,me=S.user&&u.id===S.user.id;
-  return `<div class="inst" style="display:grid;gap:2px"><b>${live?'🟢 ':''}${esc(u.name)}${me?' (você)':''}</b><small class="meta" style="margin:0">Visto ${ago(u.last||0)==='agora'?'agora':'há '+ago(u.last||0)} · desde ${df(u.first)} · ${esc(u.dev||'')}${u.app?' (app instalado)':''}</small><small class="meta" style="margin:0">${u.done||0} tarefas feitas · ${Math.round((u.min||0)/6)/10} h de foco</small></div>`}).join('')}</div>
+  return `<div class="inst" style="display:grid;gap:2px"><b>${live?'🟢 ':''}${esc(u.name)}${me?' (você)':''}</b><small class="meta" style="margin:0">Visto ${ago(u.last||0)==='agora'?'agora':'há '+ago(u.last||0)} · desde ${df(u.first)} · ${esc(u.dev||'')}${u.app?' (app instalado)':''}</small><small class="meta" style="margin:0">${Math.max(0,Math.floor(+u.done||0))} tarefas feitas · ${Math.round((+u.min||0)/6)/10} h de foco</small></div>`}).join('')}</div>
  <div class="row"><button id="ur">Atualizar</button><button class="pri" id="mc2">Fechar</button></div>`);
  $('ur').onclick=openUsers;$('mc2').onclick=close};
 
