@@ -792,7 +792,7 @@ const statBars=(c,up)=>{const P=spec(c,up),e=etOf0(c,up);const rows=[['Potência
 const etMemo={};
 const etOf0=(c,up)=>{const k=c.id+JSON.stringify(up||{});if(etMemo[k])return etMemo[k];const P=spec(c,up);const b=bestLaunch(P,.05);return etMemo[k]=simRun(P,{lr:P.red*b.lr,sr:.95}).et};
 
-function render(){stopLoops();const el=$('crv');if(!el)return;Snd.room(scr==='race'?.1:.32);
+function render(){stopLoops();const el=$('crv');if(!el)return;Snd.room(scr==='race'?.1:.32);if(window.RachaMusic)window.RachaMusic.duck(scr==='race');
  if(scr==='home'){home(el);showShame(el)}else if(scr==='shop')shop(el);else if(scr==='mine')shop(el,1);else if(scr==='parts')partsScr(el);else if(scr==='paint')paintScr(el);else if(scr==='part')partScr(el);else if(scr==='stages')stagesScr(el);else if(scr==='race')raceScr(el);else if(scr==='pink')pinkScr(el);else if(scr==='net'&&window.RachaNet)window.RachaNet.screen(el);else if(scr==='copi')copIntro(el);addHero(el)}
 const toTop=()=>{const g=$('cars');if(!g)return;if(g.classList.contains('gfs'))g.scrollTop=0;else{const m=g.closest('main');if(m)m.scrollTop=0}};
 const go=s=>{scr=s;render();toTop()};
