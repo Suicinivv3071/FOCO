@@ -822,6 +822,24 @@ const CSS=`
 #cars.gfs .crrace{height:calc(100svh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:240px}
 #cars.gfs .cr{padding-bottom:0}
 #cars.gfs .crh{margin:0 -16px}
+/* modo horizontal (o jogo é jogado com o celular deitado) */
+@media (orientation:landscape) and (max-height:600px){
+#cars{max-width:none}
+#crv:has(>.crh){display:grid;grid-template-columns:minmax(250px,40%) minmax(0,1fr);column-gap:16px;align-items:start}
+#crv:has(>.crh)>.crh{grid-column:1;grid-row:1/span 8;position:sticky;top:0;margin:0;border-radius:16px}
+#crv:has(>.crh)>:not(.crh){grid-column:2;min-width:0}
+#crv:has(>.crh) #crgc{height:150px}
+.crhero{margin:0 -16px 8px;border-radius:0 0 14px 14px}.crhero canvas{height:52px!important;object-fit:cover;object-position:center 60%}
+.crcar{margin:0 -16px}
+.crfull .crsl{grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:14px;align-content:center}
+.crfull .crsl>.crsv{grid-column:1;grid-row:1/span 7;align-self:center}
+.crfull .crsl>:not(.crsv){grid-column:2}
+#crv:has(>.crws){display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:14px;align-items:start}
+#crv:has(>.crws)>.crhd{grid-column:1/-1}
+#crv:has(>.crws)>.crws{grid-column:1;grid-row:2/span 3;margin:0;height:min(calc(100svh - 130px),280px);border-radius:14px;position:sticky;top:0}
+#crv:has(>.crws)>:not(.crhd):not(.crws){grid-column:2;min-width:0}
+#crv:has(>.crws)>.crwsp{margin-top:0}
+}
 `;
 const ICON_SND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 const ICON_MUTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
@@ -836,6 +854,7 @@ const etOf0=(c,up)=>{const k=c.id+JSON.stringify(up||{});if(etMemo[k])return etM
 function render(){stopLoops();const el=$('crv');if(!el)return;Snd.room(scr==='race'?.1:.32);if(window.RachaMusic)window.RachaMusic.duck(scr==='race');
  if(scr==='home'){home(el);showShame(el)}else if(scr==='shop')shop(el);else if(scr==='mine')shop(el,1);else if(scr==='parts')partsScr(el);else if(scr==='paint')paintScr(el);else if(scr==='part')partScr(el);else if(scr==='stages')stagesScr(el);else if(scr==='race')raceScr(el);else if(scr==='pink')pinkScr(el);else if(scr==='net'&&window.RachaNet)window.RachaNet.screen(el);else if(scr==='copi')copIntro(el);else if(scr==='career'&&window.RachaCareer)window.RachaCareer.screen(el);addHero(el)}
 const toTop=()=>{const g=$('cars');if(!g)return;if(g.classList.contains('gfs'))g.scrollTop=0;else{const m=g.closest('main');if(m)m.scrollTop=0}};
+const LAND=()=>window.matchMedia&&matchMedia('(orientation:landscape) and (max-height:600px)').matches;
 const go=s=>{scr=s;render();toTop()};
 
 /* ---------- garagem ---------- */
@@ -848,7 +867,7 @@ function home(el){const c=car(),up=ups(c.id);buildStages();const nx=Math.min(NST
  <div class="creng"><button id="cron">${engOn?'Desligar':'Ligar motor'}</button><button id="crrev">Acelerar</button><button id="crblip">Reduzida</button></div></div></div>
  <div class="crsec">Correr <small>arraste para o lado</small></div><div class="crcar crmodes" id="crmd"></div><div class="crdn2" id="crmdd"></div>
  <div class="crsec">Garagem</div><div class="crcar crsm" id="crgs"></div>`;
- {const W=Math.max(260,Math.min(620,(el.clientWidth||360)*.82));fillCards($('crmd'),homeCards(),W,Math.round(W*.48));const w2=Math.max(140,Math.min(300,(el.clientWidth||360)*.44));fillCards($('crgs'),garCards(),w2,Math.round(w2*.58));carousel($('crmd'),$('crmdd'),HM.m,i=>HM.m=i)}
+ {const ls=LAND(),W=ls?Math.max(220,Math.min(300,(el.clientWidth||700)*.36)):Math.max(260,Math.min(620,(el.clientWidth||360)*.82));fillCards($('crmd'),homeCards(),W,Math.round(W*(ls?.42:.48)));const w2=ls?Math.max(120,Math.min(170,(el.clientWidth||700)*.2)):Math.max(140,Math.min(300,(el.clientWidth||360)*.44));fillCards($('crgs'),garCards(),w2,Math.round(w2*.58));carousel($('crmd'),$('crmdd'),HM.m,i=>HM.m=i)}
  $('crmot').onclick=()=>{PV={id:c.id,k:'eng',l:lvl(up,'eng'),back:'home'};go('part')};
  $('cron').onclick=async()=>{await Snd.init();if(engOn){engOn=false;if(gv){gv.set({g:0});}$('cron').textContent='Ligar motor';$('cron').classList.remove('on')}else{engStart()}};
  const rb=$('crrev');const dn=async e=>{e.preventDefault();rb.classList.add('on');revHold=true;if(!engOn)await engStart()},upF=()=>{rb.classList.remove('on');revHold=false};
@@ -1529,7 +1548,7 @@ function shop(el,mine){stopEng();const list=CARS.slice().sort((a,b)=>a.p-b.p).fi
  el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>${mine?'Minha garagem':'Concessionária'}</h3><span class="crcnt" id="crcnt"></span></div>
  ${!mine&&!list.length?'<div class="crcard"><h4>Você já tem todos os carros!</h4><p>Não sobrou nenhum à venda. Veja todos em Minha garagem.</p></div>':''}
  <div class="crslw"><button class="crar l" id="crpv" aria-label="Anterior">‹</button><div class="crcar crfull" id="crls"></div><button class="crar r" id="crnx" aria-label="Próximo">›</button></div><div class="crdn2" id="crdt"></div>`;
- $('crbk').onclick=()=>go('home');const ls=$('crls'),W=Math.max(260,Math.min(680,(el.clientWidth||360)-8));
+ $('crbk').onclick=()=>go('home');const ls=$('crls'),W=LAND()?Math.round((el.clientWidth||700)*.42)+24:Math.max(260,Math.min(680,(el.clientWidth||360)-8));
  list.forEach(c=>{const own=C.own.includes(c.id),cur=C.cur===c.id,u=own?ups(c.id):{},P=spec(c,u),et=etOf0(c,u);
   const d=document.createElement('div');d.className='crsl';
   d.innerHTML=`<div class="crsv"></div><div class="crrow"><h4 class="sp">${esc(c.n)}</h4>${own?(cur?'<span class="crtag ok">EM USO</span>':''):`<span class="crprice">${c.p?mny(carPrice(c)):'Grátis'}</span>`}</div>
@@ -1632,7 +1651,7 @@ function copIntro(el){stopEng();const heat=clamp(C.heat||1,1,5);el.innerHTML=`<d
 /* ================= CONTROLE ================= */
 function stopLoops(){cancelAnimationFrame(raf);raf=0;cancelAnimationFrame(hearT)}
 function initC(s){if(!s.cars||typeof s.cars!=='object')s.cars={};const c=s.cars;if(!Array.isArray(c.own)||!c.own.length)c.own=['fag'];if(!c.cur||!CBY[c.cur]||!c.own.includes(c.cur))c.cur=c.own[0];if(!c.up||typeof c.up!=='object')c.up={};if(!c.paint||typeof c.paint!=='object')c.paint={};if(!(c.stage>=1))c.stage=1;c.wins=c.wins|0;c.races=c.races|0;if(!c.best||typeof c.best!=='object'||c.dist!==804){c.best={};c.dist=804}if(!c.vis||typeof c.vis!=='object')c.vis={};if(c.mute==null)c.mute=false}
-function bind(){if(!document.getElementById('crcss')){const st=document.createElement('style');st.id='crcss';st.textContent=CSS;document.head.appendChild(st)}
+function bind(){if(!document.getElementById('crcss')){const st=document.createElement('style');st.id='crcss';st.textContent=CSS;document.head.appendChild(st)}if(window.matchMedia&&!window.__crOr){window.__crOr=1;matchMedia('(orientation:landscape) and (max-height:600px)').addEventListener('change',()=>{if(scr==='home'||scr==='shop'||scr==='mine')render()})}
  root.addEventListener('click',e=>{if(e.target.closest('[data-mute]'))setMute()});
  document.addEventListener('visibilitychange',()=>{if(!raf&&scr!=='home')return;if(document.hidden)Snd.suspend();else if(api&&root&&!root.closest('[hidden]'))Snd.resume()})}
 window.CarGame={_part:(...a)=>drawPart(...a),sell:id=>sellCar(id),sellVal:id=>sellVal(id),canSell:id=>canSell(id),_draw:(...a)=>drawCar(...a),_end:(w,why)=>{if(R&&!R.done)endRace(w,why)},_sim:{racer,stepR,shiftR,launchR},_rec:{recBank,DSP,recBankFor,sndCfg,REC,Snd,recKey},_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
