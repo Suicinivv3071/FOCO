@@ -68,7 +68,7 @@ const DIST=[
  {id:'centro',n:'Centro',resp:350,col:['#2a1250','#09061a'],intro:'No Centro as luzes são mais fortes e a polícia fica mais atenta. Aqui o dinheiro anda de carro importado.',
   foes:[{id:'neon',k:'neon',car:'cic',L:3,mode:'racha',sk:.74,tier:3,pre:'Meu Ciclone brilha mais que você.',win:'Impressionante. O Tigrão vai gostar de te ver cair.',lose:'Brilhei mais, de novo.'},
         {id:'lalo',k:'lalo',car:'pot',L:3,mode:'milha',sk:.76,tier:3,pre:'Uma milha. Cada metro custa caro, e eu cobro.',win:'Tá certo, tá certo. Pode passar.',lose:'Pagou pra ver, perdeu.'}],
-  boss:{id:'tigrao',k:'tigrao',car:'hor',L:4,mode:'milha',sk:.84,tier:4,m:1.01,nick:'O Tigre do Centro',pre:'Uma milha inteira, sem desculpa. Meu Horizonte nunca perdeu aqui.',win:'Quem diria. Um novato me tirou o trono. Siga para a Serra.',lose:'O tigre só dorme, nunca perde.'}},
+  boss:{id:'tigrao',k:'tigrao',car:'hor',L:4,mode:'circuito',dist:1000,sk:.84,tier:4,m:1.01,nick:'O Tigre do Centro',pre:'Circuito do Centro, três voltas, seis pilotos na pista. Termine na minha frente se for capaz!',win:'Quem diria. Um novato me tirou o trono. Siga para a Serra.',lose:'O tigre só dorme, nunca perde.'}},
  {id:'serra',n:'Serra',resp:800,col:['#102a1c','#050e09'],intro:'A Serra é de noite, curva e perigo. Só quem tem muito respeito sobe aqui, e a polícia monta barreira.',
   foes:[{id:'dutra',k:'dutra',car:'ven',L:4,mode:'racha',sk:.82,tier:4,pre:'Somos dois e o carro é um só. Boa sorte.',win:'Um de nós já perdia mesmo. Valéria quer te ver.',lose:'Dois contra um, injusto, mas ganhamos.'},
         {id:'kira',k:'kira',car:'sam',L:4,mode:'milha',sk:.85,tier:4,pre:'Aqui se dirige de lado. Tente acompanhar.',win:'Você é limpo demais. Cuidado com a Sombra.',lose:'Drift é arte, e você não tem arte.'}],
@@ -80,7 +80,7 @@ const DIST=[
 ];
 DIST.forEach(d=>{d.boss.boss=1;d.foes.forEach(f=>f.boss=0)});
 const T804={zeca:31.5,neide:31,bira:28.5,rato:26.5,cacau:25.5,marlene:23,neon:21.5,lalo:20.8,tigrao:19,dutra:17.8,kira:17.2,valeria:16,trovao:15,vikinga:14.4,barao:13.2};
-const MODE={racha:['Racha',804],sprint:['Sprint',402],milha:['Milha',1609],policia:['Corrida com a polícia',1000]};
+const MODE={circuito:['Circuito · 3 voltas · 6 pilotos',1000],racha:['Racha',804],sprint:['Sprint',402],milha:['Milha',1609],policia:['Corrida com a polícia',1000]};
 const INTRO=[
  {w:'dico',t:'Ei, piloto! Sou o Mestre Dico, mecânico e ex-piloto. Esse braço aqui já foi campeão da cidade.'},
  {w:'dico',t:'Um dia a minha equipe foi sabotada, e tudo isso por causa da Liga das Cinco Placas, cinco chefões que mandam em cada canto da cidade.'},
@@ -128,20 +128,26 @@ const cardTxt=g=>g.k==='cash'?'💵 '+N().mny(g.v):g.k==='part'?'🔧 '+g.n+' +1
 /* ---------- corridas ---------- */
 let V={d:0,foe:null,job:null};
 function stFor(f){const n=N(),c=CBY(f.car),M=MODE[f.mode],dist=f.dist||M[1];const st0={s:100+(f.tier||1)*3,n:P[f.k]?P[f.k].n:f.n,c,L:f.L,m:foeM(f,dist),sk:f.sk,v:n.VENUES[(f.tier||1)%n.VENUES.length],prize:0};return {st:st0,dist}}
-function startFoe(f,job){const n=N(),{st:s0,dist}=stFor(f),o={dist,career:{id:f.id,job:job?1:0,tier:f.tier,boss:f.boss?1:0}};
+function circuitEnd(f,res,ctl){const n=N();V.cur=f;const R={win:res.win,why:res.why,me:{fin:res.why?0:res.time},host:document.getElementById('cchost'),exit:()=>ctl.c.dispose()};
+ if(f.job){const k=[2.2,1.4,1,.4,.25,.15][Math.min(5,res.pos-1)];f.cash=Math.round(f.base*k*(f.police?1.5:1)/5)*5;f.resp=Math.max(2,Math.round(f.tier*(res.win?(4-res.pos)*3:1)));f.n='Circuito: '+res.pos+'º lugar'}
+ finish(R)}
+function startCircuit(f){const n=N(),ctl={},d=f.d;const o={track:DIST[d].id,laps:3,bots:5,cops:f.police?2:0,base804:[31.5,25.5,20.5,16.5,14][d],maxP:[900,2600,5200,9500,99999][d],onQuit:()=>n.go('career'),onEnd:res=>circuitEnd(f,res,ctl)};
+ if(f.boss&&!f.job){o.boss={n:P[f.k].n,car:CBY(f.car),t804:T804[f.id]||20};o.base804=T804[f.id]*1.12}
+ ctl.c=window.RachaCircuit.start(o)}
+function startFoe(f,job){const n=N();if(f.mode==='circuito'||f.circ){f.d=f.d==null?DIST.findIndex(D=>D.boss===f||D.foes.includes(f)):f.d;return startCircuit(f)}const {st:s0,dist}=stFor(f),o={dist,career:{id:f.id,job:job?1:0,tier:f.tier,boss:f.boss?1:0}};
  if(f.mode==='policia'){const pc=CBY('rel')||n.CARS[n.CARS.length-1],tgt=n.myET(dist)*1.03-.7;o.polc=pc;o.polm=n.tuneM(pc,3,dist+60,tgt)}
  V.cur=f;n.startMode('car',s0,o)}
 function finish(R){const n=N(),C=n.C(),f=V.cur,box=document.createElement('div');box.className='crres';const s=st();const first=!s.done[f.id]||f.job;
  let h,msg,pz=0,rs=0,cards=null;
- if(R.win){if(f.job){pz=f.cash;rs=f.resp;h='VENCEU!';msg=f.n+' ficou para trás. A cidade viu.';}
+ if(R.win){if(f.job){pz=f.cash;rs=f.resp;h='VENCEU!';msg=f.circ?f.n+'. A cidade viu.':f.n+' ficou para trás. A cidade viu.';}
   else{pz=first?prizeOf(f):Math.max(5,Math.round(prizeOf(f)*.25/5)*5);rs=first?respOf(f):Math.max(1,Math.round(respOf(f)*.25));h=f.boss?'CHEFÃO DERROTADO!':'VENCEU!';msg=first?'Prêmio '+n.mny(pz)+' e +'+rs+' de respeito.':'Repetição: 25% do prêmio ('+n.mny(pz)+') e +'+rs+' de respeito.';
    if(first){s.done[f.id]=1;cards=mkCards(f)}}
   n.gain(pz);n.addResp(rs)}
- else{h='PERDEU';msg=(R.why?R.why+' ':'')+'Sem prêmio. Melhore o carro e tente de novo.';if(!f.job)n.addResp(-3)}
+ else{h='PERDEU';msg=(R.why?R.why+' ':'')+(f.circ?f.n+'. ':'')+'Sem prêmio. Melhore o carro e tente de novo.';if(!f.job)n.addResp(-3)}
  n.api().save();
  box.innerHTML='<div class="crbox"><h3 class="'+(R.win?'w':'l')+'">'+h+'</h3><p style="margin:0;text-align:center">'+esc(msg)+'</p>'+(R.me.fin?'<p style="margin:0;text-align:center;opacity:.8">Seu tempo: '+n.sec(R.me.fin)+'</p>':'')+'<div class="cccards"></div><div class="crrow"><button class="crbtn" data-ok>Continuar</button></div></div>';
- $('crrace').appendChild(box);
- const back=async()=>{n.killRace();if(R.win&&f.boss&&!f.job&&f.id==='barao'&&!s.end){s.end=1;n.api().save();n.go('career');await say(END)}else n.go('career');
+ (R.host||$('crrace')).appendChild(box);if(R.host)box.style.cssText='position:absolute;inset:0;z-index:5';
+ const back=async()=>{if(R.exit)R.exit();else n.killRace();if(R.win&&f.boss&&!f.job&&f.id==='barao'&&!s.end){s.end=1;n.api().save();n.go('career');await say(END)}else n.go('career');
 };
  const ok=box.querySelector('[data-ok]');
  const speak=async()=>{if(f.job)return;const L=R.win?f.win:f.lose;if(L)await say([{w:f.k,t:L}]);if(R.win&&first&&f.boss&&f.id!=='barao')await say([{w:'dico',t:'Boa, piloto! Mais um chefão da Liga no chão. Veja o próximo distrito no mapa.'}])};
@@ -178,6 +184,7 @@ function screen(el){css();const n=N(),s=st();let q=[];if(!s.seen.intro){s.seen.i
    r.innerHTML='<div class="pt"></div><div class="in"><b>'+esc(P[f.k].n)+(f.boss?' ★':'')+'</b><small>'+(f.boss?esc(f.nick)+' · ':'')+MODE[f.mode][0]+' · '+(f.dist||MODE[f.mode][1])+' m</small><small>'+(dn?'✓ vencido · repetir paga 25%':'Prêmio '+n.mny(prizeOf(f)))+'</small></div>';
    r.querySelector('.pt').appendChild(portrait(f.k,64,64));const b=document.createElement('button');b.textContent=op?'Ver carro':'🔒';b.disabled=!op;b.onclick=()=>{V.foe=f;n.render()};r.appendChild(b);fo.appendChild(r)})}
  if(q.length){n.api().save();setTimeout(()=>say(q),350)}
+ if(dOpen(V.d)){const cj=document.createElement('div');cj.innerHTML='<h4 style="margin:14px 0 4px">Circuito de '+D.n+'</h4><p class="note" style="margin:0 0 4px">Dirija você mesmo, 3 voltas, 6 pilotos. Top 3 ganha dólares e respeito. Com polícia, o prêmio sobe 50%.</p>';[['Correr',0],['Com polícia 🚨',1]].forEach(([t,pl])=>{const b=document.createElement('button');b.className='crbtn'+(pl?' alt':'');b.style.marginRight='8px';b.textContent=t;b.onclick=()=>startCircuit({id:'circ'+V.d,job:1,circ:1,d:V.d,tier:V.d+1,police:pl,base:[120,260,480,800,1300][V.d],boss:0,k:'dico',n:'Circuito'});cj.appendChild(b)});el.querySelector('#ccjobs').before(cj)}
  const jb=el.querySelector('#ccjobs');jobs(V.d).forEach((j,i)=>{if(!dOpen(V.d))return;const r=document.createElement('div');r.className='ccf';r.innerHTML='<div class="in"><b>'+esc(j.n)+'</b><small>'+MODE[j.mode][0]+' · '+MODE[j.mode][1]+' m</small><small>Ganha '+n.mny(j.cash)+' e +'+j.resp+' de respeito</small></div>';const b=document.createElement('button');b.textContent='Correr';b.onclick=()=>{j.boss=0;V.cur=j;st().jobs[V.d]=st().jobs[V.d].filter(x=>x!==j);n.api().save();startFoe(j,1)};r.appendChild(b);jb.appendChild(r)});
 }
 function preview(el){const n=N(),f=V.foe,dist=f.dist||MODE[f.mode][1],c=CBY(f.car),vd=verdict(f,dist),cc=n.car();
