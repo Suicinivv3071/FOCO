@@ -224,6 +224,8 @@ function stepR(r,dt,thr){
  if(r.nt>0)r.nt-=dt;
  if(!thr&&r.rpm>2500)r.lift=1;else r.lift=0;
  if(!r.fin&&r.pos>=(P.dist||DIST)){r.fin=r.t}}
+/* reduzir uma marcha quando quiser (recusa se o giro passar do limite) */
+function downR(r){const P=r.P;if(r.st!=='go'||r.sh>0||r.gi<=0)return '';const nr=wheelRpm(r,r.gi-1);if(nr>P.red*1.03)return 'alto';r.gi--;r.rpm=Math.max(r.rpm,Math.min(P.red,nr));r.slip=0;r.cut=0;return 'ok'}
 function shiftR(r){const P=r.P;if(r.st!=='go'||r.sh>0||r.gi>=P.g.length-1)return '';const q=r.rpm/P.red;let k,mul=1;
  if(q>=.985){k='Tarde';mul=1}else if(q>=.87){k='Perfeita!';mul=.65}else if(q>=.76){k='Boa';mul=.9}else{k='Cedo';mul=1.15}
  r.sh=P.shift*mul;r.slip=0;r.cut=0;return k}
@@ -618,7 +620,7 @@ const CSS=`
 .crgas{width:92px;height:132px;border-radius:22px 22px 30px 30px;background:repeating-linear-gradient(0deg,#2d3340 0 10px,#3b4252 10px 14px);border:3px solid rgba(255,255,255,.35);font-size:14px;box-shadow:0 6px 0 #000}
 .crgas.dn{transform:translateY(4px) scaleY(.97);box-shadow:0 2px 0 #000;background:repeating-linear-gradient(0deg,#b45309 0 10px,#f59e0b 10px 14px)}
 .crnos{position:absolute;left:32px;bottom:calc(136px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#60a5fa,#1e3a8a);border:2px solid #bfdbfe;font-size:11px;line-height:1.1}
-.crnos:disabled{opacity:.3}.crnos.on{animation:crpulse .3s infinite alternate}
+.crdn{position:absolute;left:36px;bottom:calc(212px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b7280,#1f2937);border:2px solid rgba(255,255,255,.4);color:#fff;font-weight:900;font-size:10px;line-height:1.1;pointer-events:auto}.crnos:disabled{opacity:.3}.crnos.on{animation:crpulse .3s infinite alternate}
 @keyframes crpulse{to{box-shadow:0 0 22px #60a5fa}}
 .crx{position:absolute;top:10px;left:10px;z-index:2;border-radius:99px;padding:7px 12px;font-weight:800;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.25)}
 .crres{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;background:rgba(5,7,13,.72);backdrop-filter:blur(3px)}
@@ -944,13 +946,13 @@ function paintScr(el){stopEng();const c=car(),vo=visOf(c.id);if(!VP||VP.id!==c.i
  const ux=$('crvx');if(ux)ux.onclick=()=>{VP=null;paintScr(el)}}
 
 /* ---------- fases ---------- */
-function stagesScr(el){stopEng();buildStages();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Fases</h3></div><p class="note" style="margin:0 0 12px">Cada 5 fases tem um chefe (★) e um lugar novo. Fase vencida pode ser repetida quantas vezes quiser e paga 75% do prêmio: ótimo para juntar moedas para peças.</p><div class="crst2" id="crsg"></div><div id="crsd" style="margin-top:14px"></div>`;
+function stagesScr(el){stopEng();buildStages();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Fases</h3></div><p class="note" style="margin:0 0 12px">Cada 5 fases tem um chefe (★) e um lugar novo. Fase vencida pode ser repetida quantas vezes quiser e paga 75% do prêmio: ótimo para juntar moedas para peças.</p><div id="crsd" style="margin-bottom:14px"></div><div class="crst2" id="crsg"></div>`;
  $('crbk').onclick=()=>go('home');const g=$('crsg');const show=s=>{const st=STAGES[s-1],won=s<C.stage;const P=spec(st.c,allUp(st.L));P.hp*=st.m;
   $('crsd').innerHTML=`<div class="crcard"><div class="crriv"><div class="crav" style="background:${st.c.c}">${esc(st.n.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div><div><h4>${boss(s)?'Chefe · ':''}${esc(st.n)}</h4><p>Fase ${s} · ${esc(st.v.n)}</p></div></div>
   <div class="cv"></div><div class="crspec"><span>${esc(st.c.n)}</span><span>${fmt(P.hp)} cv</span><span>peças nível ${st.L}</span><span>habilidade ${Math.round(st.sk*100)}%</span><span>prêmio ${fmt(won?rep(st):st.prize)}</span></div>
   <button class="crbtn" id="crgo2" ${s>C.stage?'disabled':''}>${s>C.stage?'Vença a fase '+(s-1)+' primeiro':won?'Correr de novo':'Correr'}</button></div>`;
   $('crsd').querySelector('.cv').appendChild(thumb(st.c,rivalCol(st,paint(car())),300,110,allUp(st.L),rivalVis(st)));const b=$('crgo2');if(b&&s<=C.stage)b.onclick=()=>startRace(s)};
- for(let s=1;s<=NST;s++){const b=document.createElement('button');b.className='crstg'+(s<C.stage?' crok':s===C.stage?' crnx':' crlk')+(boss(s)?' crbs':'');b.textContent=s;b.onclick=()=>show(s);g.appendChild(b)}
+ for(let s=1;s<=NST;s++){const b=document.createElement('button');b.className='crstg'+(s<C.stage?' crok':s===C.stage?' crnx':' crlk')+(boss(s)?' crbs':'');b.textContent=s;b.onclick=()=>{show(s);const d=$('crsd');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'})};g.appendChild(b)}
  show(Math.min(NST,C.stage))}
 const allUp=L=>{const u={};PARTS.forEach(p=>u[p.k]=L);return u};
 
@@ -959,7 +961,7 @@ let R=null;
 function startRace(s){buildStages();stopEng();R={s,st:STAGES[s-1]};scr='race';render();toTop()}
 function raceScr(el){const st=R.st,c=car(),up=ups(c.id);
  el.innerHTML=`<div class="crrace" id="crrace"><canvas id="crcv"></canvas><button class="crx" id="crq">✕ Sair</button>${muteBtn()}
- <div class="crctl"><button class="crsh" id="crshift">EMBRE-<br>AGEM</button><button class="crnos" id="crnos">NITRO</button><button class="crgas" id="crgas">ACELE-<br>RADOR</button></div></div>`;
+ <div class="crctl"><button class="crsh" id="crshift">EMBRE-<br>AGEM</button><button class="crnos" id="crnos">NITRO</button><button class="crdn" id="crdn">▼<br>REDUZ</button><button class="crgas" id="crgas">ACELE-<br>RADOR</button></div></div>`;
  const P=spec(c,up),BP=spec(st.c,allUp(st.L));BP.T*=st.m;BP.hp*=st.m;P.dist=BP.dist=R.dist||DIST;if(R.mode==='cop')BP.dist=1e6;const me=racer(P),bot=racer(BP);if(R.start)bot.pos=R.start;const lw=bestLaunch(P),bl=bestLaunch(BP);
  const ai={rt:R.mode==='cop'?.9:lerp(.55,.17,st.sk)+Math.random()*.12*(1-st.sk),lr:clamp(bl.lr+(Math.random()-.5)*(1-st.sk)*.5,.3,1),sr:()=>clamp(.95+(Math.random()-.55)*(1-st.sk)*.35,.8,.995),nx:0};ai.nx=ai.sr();
  R=Object.assign(R,{rc:R.mode==='cop'?'#111418':rivalCol(st,paint(c)),rv:R.mode==='cop'?{rim:1,rimc:1,light:2}:rivalVis(st),me,bot,P,BP,lw,ai,ph:'stage',sp:{},post:null,t:0,tree:-1,green:0,thr:0,msg:'',msgT:0,parts:[],marks:[],fin:0,done:0,wa:0,wb:0,ft:0,fls:[],jump:0,cam:0});
@@ -971,6 +973,7 @@ function raceScr(el){const st=R.st,c=car(),up=ups(c.id);
  gas.addEventListener('pointerdown',gd);['pointerup','pointercancel','lostpointercapture'].forEach(v=>gas.addEventListener(v,gu));
  sh.addEventListener('pointerdown',e=>{e.preventDefault();sh.classList.add('dn');doShift()});['pointerup','pointercancel','pointerleave'].forEach(v=>sh.addEventListener(v,()=>sh.classList.remove('dn')));
  nb.addEventListener('pointerdown',e=>{e.preventDefault();doNos()});
+ const dn=$('crdn');dn.addEventListener('pointerdown',e=>{e.preventDefault();doDown()});dn.addEventListener('contextmenu',e=>e.preventDefault());
  [gas,sh,nb].forEach(b=>b.addEventListener('contextmenu',e=>e.preventDefault()));
  nb.hidden=!P.nc;nb.innerHTML='NITRO<br>×'+P.nc;
  $('crq').onclick=()=>{if(R&&R.ph!=='res'){killRace();go('home')}};
@@ -980,8 +983,9 @@ function doShift(){if(!R)return;const me=R.me;
  if(me.st==='pre'){if(R.ph==='stage'||R.ph==='tree'){if(R.ph==='tree'&&R.green){launchR(me,R.t-R.green);const q=me.rpm/R.P.red;const ok=q>=R.lw.lo-.02&&q<=R.lw.hi+.02;say(me.rt<.25?'Reação incrível! '+(me.rt*1000|0)+' ms':(ok?'Boa largada':q>R.lw.hi?'Giro alto: vai patinar!':'Giro baixo: o carro afogou'),ok?'#5ee87a':'#ffd23f');const b=$('crshift');if(b){b.classList.remove('crgreen');b.innerHTML='MARCHA<br>▲'}}
   else if(R.ph==='tree'){if(R.mode==='cop'){launchR(me,0);say('Saiu antes! A polícia vem atrás.','#ffd23f');return}R.jump=1;me.st='out';say('Queimou a largada!','#ff6b6b');endRace(false,'Você soltou antes do verde.')}}return}
  const k=shiftR(me);if(k){say(k==='Perfeita!'?'Troca perfeita!':k==='Tarde'?'Trocou tarde':k==='Cedo'?'Trocou cedo':'Boa troca',k==='Perfeita!'?'#60a5fa':k==='Boa'?'#5ee87a':'#ffd23f');if(R.vm)R.vm.set({clunk:1,brap:(R.P.shift<.25||lvl(ups(car().id),'gbx')>=3)?3:(R.P.exh>=1?2:1),bov:me.boost>.4?1:0})}}
+function doDown(){if(!R)return;const k=downR(R.me);if(k==='ok'){say('Reduziu para a '+(R.me.gi+1)+'ª','#ffd23f');if(R.vm)R.vm.set({clunk:.9,brap:1})}else if(k==='alto')say('Giro alto demais para reduzir','#ff6b6b')}
 function doNos(){if(!R)return;if(nosR(R.me)){say('NITRO!','#60a5fa');const b=$('crnos');if(b){b.classList.add('on');b.innerHTML='NITRO<br>×'+R.me.nl}}}
-addEventListener('keydown',e=>{if(!R||scr!=='race'||!raf)return;const k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){e.preventDefault();R.thr=1;const g=$('crgas');if(g)g.classList.add('dn')}else if((k===' '||k==='arrowright'||k==='d')&&!e.repeat){e.preventDefault();doShift()}else if((k==='n'||k==='shift')&&!e.repeat){doNos()}});
+addEventListener('keydown',e=>{if(!R||scr!=='race'||!raf)return;const k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){e.preventDefault();R.thr=1;const g=$('crgas');if(g)g.classList.add('dn')}else if((k===' '||k==='arrowright'||k==='d')&&!e.repeat){e.preventDefault();doShift()}else if((k==='n'||k==='shift')&&!e.repeat){doNos()}else if((k==='arrowdown'||k==='s'||k==='arrowleft'||k==='a')&&!e.repeat){e.preventDefault();doDown()}});
 addEventListener('keyup',e=>{if(!R)return;const k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){R.thr=0;const g=$('crgas');if(g)g.classList.remove('dn')}});
 function tickRace(dt){const me=R.me,bot=R.bot,P=R.P,ai=R.ai;R.t+=dt;if(R.msgT>0)R.msgT-=dt;
  // árvore: pré-estágio, estágio, 3 amarelas, verde
