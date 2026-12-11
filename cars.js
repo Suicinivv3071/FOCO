@@ -655,7 +655,7 @@ const etMemo={};
 const etOf0=(c,up)=>{const k=c.id+JSON.stringify(up||{});if(etMemo[k])return etMemo[k];const P=spec(c,up);const b=bestLaunch(P,.05);return etMemo[k]=simRun(P,{lr:P.red*b.lr,sr:.95}).et};
 
 function render(){stopLoops();const el=$('crv');if(!el)return;Snd.room(scr==='race'?.1:.32);
- if(scr==='home'){home(el);showShame(el)}else if(scr==='shop')shop(el);else if(scr==='parts')partsScr(el);else if(scr==='paint')paintScr(el);else if(scr==='part')partScr(el);else if(scr==='stages')stagesScr(el);else if(scr==='race')raceScr(el);else if(scr==='pink')pinkScr(el)}
+ if(scr==='home'){home(el);showShame(el)}else if(scr==='shop')shop(el);else if(scr==='mine')shop(el,1);else if(scr==='parts')partsScr(el);else if(scr==='paint')paintScr(el);else if(scr==='part')partScr(el);else if(scr==='stages')stagesScr(el);else if(scr==='race')raceScr(el);else if(scr==='pink')pinkScr(el)}
 const toTop=()=>{const g=$('cars');if(!g)return;if(g.classList.contains('gfs'))g.scrollTop=0;else{const m=g.closest('main');if(m)m.scrollTop=0}};
 const go=s=>{scr=s;render();toTop()};
 
@@ -668,11 +668,11 @@ function home(el){const c=car(),up=ups(c.id);buildStages();const nx=Math.min(NST
  <div class="creng"><button id="cron">${engOn?'Desligar':'Ligar motor'}</button><button id="crrev">Acelerar</button><button id="crblip">Reduzida</button></div></div></div>
  <div style="margin-top:14px"><button class="crgo" id="crgo"><b>${C.stage>NST?'Campeão! Correr de novo':'Racha · Fase '+nx+(boss(nx)?' (chefe)':'')}</b><span>${C.stage>NST?'Você venceu todas as fases':'Contra '+esc(st.n)+' de '+esc(st.c.n)+' · prêmio '+fmt(st.prize)+' moedas'}</span></button></div>
  ${C.stage>1?`<button class="crb crmode" id="crrep" style="width:100%;margin-top:10px"><b>Repetir fase ${Math.min(NST,C.stage-1)} e ganhar moedas</b><span>Contra ${esc(STAGES[Math.min(NST,C.stage-1)-1].n)} · +${fmt(rep(STAGES[Math.min(NST,C.stage-1)-1]))} moedas por vitória · ou escolha outra em Fases</span></button>`:''}
- <div class="crgrid"><button class="crb" id="crsh"><b>Concessionária</b><span>${CARS.length} carros · ${C.own.length} na garagem</span></button><button class="crb" id="crpt"><b>Peças e melhorias</b><span>Motor, turbo, escape, nitro…</span></button>
+ <div class="crgrid"><button class="crb" id="crmy"><b>Minha garagem</b><span>${C.own.length} ${C.own.length>1?'carros seus':'carro seu'} · trocar de carro</span></button><button class="crb" id="crsh"><b>Concessionária</b><span>${CARS.length-C.own.filter(x=>CBY[x]).length} carros à venda</span></button><button class="crb" id="crpt"><b>Peças e melhorias</b><span>Motor, turbo, escape, nitro…</span></button>
  <button class="crb" id="crpn"><b>Visual</b><span>Pintura, aerofólio, bodykit, rodas, neon</span></button><button class="crb" id="crfs"><b>Fases</b><span>${Math.min(C.stage-1,NST)}/${NST} vencidas</span></button>
  <button class="crb crmode" id="crpk"><b>Valendo a chave</b><span>Ganhe o carro do rival ou perca o seu</span></button><button class="crb crmode" id="crcop"><b>Fuga da polícia</b><span>Uma milha com a viatura atrás · nível ${clamp(C.heat||1,1,5)}</span></button></div>
  <p class="note" style="margin-top:12px">Segure o acelerador, mantenha o ponteiro na faixa verde e solte a embreagem no verde. Troque de marcha quando as luzes ficarem azuis.</p>`;
- $('crgo').onclick=()=>startRace(Math.min(NST,C.stage));$('crmot').onclick=()=>{PV={id:c.id,k:'eng',l:lvl(up,'eng'),back:'home'};go('part')};$('crsh').onclick=()=>go('shop');$('crpt').onclick=()=>go('parts');$('crpn').onclick=()=>go('paint');$('crfs').onclick=()=>go('stages');const rp=$('crrep');if(rp)rp.onclick=()=>startRace(Math.min(NST,C.stage-1));$('crpk').onclick=()=>{PK=null;go('pink')};$('crcop').onclick=()=>copStart();
+ $('crgo').onclick=()=>startRace(Math.min(NST,C.stage));$('crmot').onclick=()=>{PV={id:c.id,k:'eng',l:lvl(up,'eng'),back:'home'};go('part')};$('crsh').onclick=()=>go('shop');$('crmy').onclick=()=>go('mine');$('crpt').onclick=()=>go('parts');$('crpn').onclick=()=>go('paint');$('crfs').onclick=()=>go('stages');const rp=$('crrep');if(rp)rp.onclick=()=>startRace(Math.min(NST,C.stage-1));$('crpk').onclick=()=>{PK=null;go('pink')};$('crcop').onclick=()=>copStart();
  $('cron').onclick=async()=>{await Snd.init();if(engOn){engOn=false;if(gv){gv.set({g:0});}$('cron').textContent='Ligar motor';$('cron').classList.remove('on')}else{engStart()}};
  const rb=$('crrev');const dn=async e=>{e.preventDefault();rb.classList.add('on');revHold=true;if(!engOn)await engStart()},upF=()=>{rb.classList.remove('on');revHold=false};
  rb.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(v=>rb.addEventListener(v,upF));
@@ -712,15 +712,17 @@ async function engStart(){await Snd.init();if(!Snd.ok){api.toast('Som indisponí
 const stopEng=()=>{engOn=false;revHold=false;if(gv){gv.set({g:0})}};
 
 /* ---------- concessionária ---------- */
-function shop(el){stopEng();el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Concessionária</h3></div><p class="note" style="margin:0 0 12px">Cada carro tem o próprio motor e ronco. Toque em <b>Ouvir</b> para escutar antes de comprar.</p><div class="crl" id="crls"></div>`;
+/* mine=1: Minha garagem (só os carros do usuário); senão Concessionária (só os que ele não tem) */
+function shop(el,mine){stopEng();const list=CARS.slice().sort((a,b)=>a.p-b.p).filter(c=>mine?C.own.includes(c.id):!C.own.includes(c.id));
+ el.innerHTML=`<div class="crhd"><button id="crbk">‹ Voltar</button><h3>${mine?'Minha garagem':'Concessionária'}</h3></div><p class="note" style="margin:0 0 12px">${mine?'Seus '+list.length+' carros. Toque em <b>Usar</b> para correr com outro.':'Cada carro tem o próprio motor e ronco. Toque em <b>Ouvir</b> para escutar antes de comprar.'}</p>${!mine&&!list.length?'<div class="crcard"><h4>Você já tem todos os carros!</h4><p>Não sobrou nenhum à venda. Veja todos em Minha garagem.</p></div>':''}<div class="crl" id="crls"></div>`;
  $('crbk').onclick=()=>go('home');const ls=$('crls');
- CARS.slice().sort((a,b)=>a.p-b.p).forEach(c=>{const own=C.own.includes(c.id),cur=C.cur===c.id,P=spec(c,ups(c.id)),et=etOf0(c,own?ups(c.id):{});
+ list.forEach(c=>{const own=C.own.includes(c.id),cur=C.cur===c.id,P=spec(c,ups(c.id)),et=etOf0(c,own?ups(c.id):{});
   const d=document.createElement('div');d.className='crcard';d.innerHTML=`<div class="cv"></div><div class="crrow"><h4 class="sp">${esc(c.n)}</h4>${own?'':`<span class="chip"><i class="dot"></i>${c.p?fmt(c.p):'Grátis'}</span>`}</div><p>${esc(c.tag)}</p>
   <div class="crspec"><span>${esc(c.ds)}</span><span>${fmt(P.hp)} cv</span><span>${fmt(c.kg)} kg</span><span>${c.g.length} marchas</span><span>${c.awd?'tração 4x4':'tração traseira'}</span><span>804 m: ${sec(et)}</span></div>
   <div class="crrow"><button class="crbtn alt" data-hear>Ouvir</button><button class="crbtn alt" data-mot>Motor</button><span class="sp"></span>${cur?'<button class="crbtn crok" disabled>Em uso</button>':own?'<button class="crbtn" data-use>Usar</button>':`<button class="crbtn" data-buy ${S.coins<c.p?'disabled':''}>Comprar</button>`}</div>`;
   d.querySelector('.cv').appendChild(thumb(c,paint(c),300,110,own?ups(c.id):{},own?visOf(c.id).eq:{}));
-  d.querySelector('[data-hear]').onclick=e=>hear(c,e.currentTarget);d.querySelector('[data-mot]').onclick=()=>{cancelAnimationFrame(hearT);if(gv)gv.set({g:0});PV={id:c.id,k:'eng',l:own?lvl(ups(c.id),'eng'):0,back:'shop'};go('part')};
-  const u=d.querySelector('[data-use]');if(u)u.onclick=()=>{C.cur=c.id;api.save();api.toast(c.n+' na garagem');go('home')};
+  d.querySelector('[data-hear]').onclick=e=>hear(c,e.currentTarget);d.querySelector('[data-mot]').onclick=()=>{cancelAnimationFrame(hearT);if(gv)gv.set({g:0});PV={id:c.id,k:'eng',l:own?lvl(ups(c.id),'eng'):0,back:mine?'mine':'shop'};go('part')};
+  const u=d.querySelector('[data-use]');if(u)u.onclick=()=>{C.cur=c.id;api.save();api.toast('Agora você corre com o '+c.n);go('home')};
   const b=d.querySelector('[data-buy]');if(b)b.onclick=()=>{if(!pay(c.p))return;C.own.push(c.id);C.cur=c.id;api.save();api.toast('Comprou o '+c.n+'!');go('home')};
   ls.appendChild(d)})}
 let hearT=0;
@@ -918,7 +920,7 @@ function partsScr(el){stopEng();const c=car(),up=ups(c.id);
 function buyPart(c,k){const up=ups(c.id),l=lvl(up,k);if(l>=MAXL)return false;const cost=partCost(c,k,l+1);if(!pay(cost))return false;up[k]=l+1;api.save();api.toast(partName(c,k,l+1)+' instalado');return true}
 function partScr(el){stopEng();const c=CBY[PV.id],own=C.own.includes(c.id),k=PV.k,p=PARTS.find(x=>x.k===k),cur=own?lvl(ups(c.id),k):0,l=PV.l;
  const title=k==='trb'&&!c.turbo&&c.sc?'Compressor':p.n;
- el.innerHTML=`<div class="crhd"><button id="crbk">‹ ${PV.back==='shop'?'Concessionária':PV.back==='home'?'Garagem':'Peças'}</button><h3>${title} · ${esc(c.n)}</h3></div>
+ el.innerHTML=`<div class="crhd"><button id="crbk">‹ ${PV.back==='shop'?'Concessionária':PV.back==='mine'?'Minha garagem':PV.back==='home'?'Garagem':'Peças'}</button><h3>${title} · ${esc(c.n)}</h3></div>
  <div class="crcard"><div class="cv crbig"><canvas id="crpc"></canvas></div>
  <div class="crlv">${Array.from({length:MAXL+1},(_,i)=>`<button data-l="${i}" class="${i===l?'on':''} ${i<=cur?'own':''}">${i?'Nv '+i:'Original'}</button>`).join('')}</div>
  <h4>${esc(partName(c,k,l))}</h4><ul class="crinfo">${partInfo(c,k,l).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
