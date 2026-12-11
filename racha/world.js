@@ -7,8 +7,8 @@ async function open(){const n=N();if(!n||cur)return;const V=window.RachaVehicles
  const c=n.car(),up=n.ups(c.id),P=V.spec(c,up);P.dist=804;const et8=n.myET(804),et4=n.myET(402),pace=804/et8;
  const vmax=Math.min(88,Math.max(30,(120+(pace-26)*5.2)/3.6)),acc=vmax/(5+et4*.28);
  const msg=document.createElement('div');msg.style.cssText='position:fixed;inset:0;z-index:94;background:#0b1020;color:#fff;display:flex;align-items:center;justify-content:center;font:900 18px system-ui';msg.textContent='Carregando a cidade...';document.body.appendChild(msg);
- try{mod=mod||await import('./world3d.js?v=4');n.stopEng&&n.stopEng();
-  cur=await mod.start({V,spec:P,shape:n.bodyOf(c),color:n.paint(c),vmax,acc,vehicle:{id:c.id,hp:P.hp,kg:P.kg},debug:/[?&]fps/.test(location.search),onExit:()=>{cur=null;n.render()},onEnter:p=>{if(p.go)n.go(p.go);else n.api().toast('Ponto de encontro: aqui os amigos vão se reunir quando o online 3D chegar.')}})}
+ try{mod=mod||await import('./world3d.js?v=3');n.stopEng&&n.stopEng();
+  cur=mod.start({shape:n.bodyOf(c),color:n.paint(c),vmax,acc,vehicle:{id:c.id,hp:P.hp,kg:P.kg},debug:/[?&]fps/.test(location.search),onExit:()=>{cur=null;n.render()},onEnter:p=>{if(p.go)n.go(p.go);else n.api().toast('Ponto de encontro: aqui os amigos vão se reunir quando o online 3D chegar.')}})}
  catch(e){console.error(e);n.api().toast('Não foi possível abrir o mundo 3D neste aparelho.')}
  msg.remove()}
 function scene(x,w,h){const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#74b4f0');g.addColorStop(1,'#d6ecff');x.fillStyle=g;x.fillRect(0,0,w,h);
