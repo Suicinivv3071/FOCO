@@ -61,8 +61,8 @@ textarea.fld{min-height:90px;font:12px monospace}
 <div class="welcome" id="welcome"><div class="wb"><h2>RACHA</h2><p>Arrancadas de meia milha, garagem, peças e racha online valendo moedas ou a chave do carro.</p><input class="fld" id="wname" maxlength="20" placeholder="Seu nome de piloto" autocomplete="nickname"><button class="pri" id="wgo">Acelerar</button><p style="font-size:13px;margin-top:14px">Já tem garagem no Foco? Depois, em Ajustes, dá para trazer os carros.</p></div></div>
 <div class="sheet" id="sheet"><div class="sbox" id="sbox"></div></div>
 <div class="toast" id="toast"></div>
-<script src="../cars.js"></script>
-<script src="online.js"></script>
+<script src="../cars.js?v=48"></script>
+<script src="online.js?v=4"></script>
 <script>
 (()=>{
 const KEY='racha-v1',$=id=>document.getElementById(id);
@@ -86,9 +86,11 @@ $('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
 $('gear').onclick=()=>{const b=$('sbox');b.innerHTML=`<h2>Ajustes</h2>
  <h3>Nome de piloto</h3><p>É o nome que seus amigos veem no racha online.</p><input class="fld" id="sname" maxlength="20" value="${String(S.user&&S.user.name||'').replace(/[&<>"]/g,'')}"><button class="sec" id="ssave">Salvar nome</button>
  <h3>Trazer garagem do Foco</h3><p>No Foco, vá em Ajustes > Copiar backup e cole aqui. Vêm os carros, peças e visual (as moedas do Foco ficam no Foco). Substitui a garagem do Racha.</p><textarea class="fld" id="sfoco" placeholder="Cole aqui o backup do Foco"></textarea><button class="sec" id="simp">Trazer carros</button>
+ <h3>Som dos motores</h3><p>Gravado: cada motor é gravado uma vez e fica salvo no celular (mais leve, sem picotar). Ao vivo: o ronco é gerado na hora.</p><button class="sec" id="ssg">${localStorage.getItem('racha-snd')==='live'?'':'✓ '}Gravado</button><button class="sec" id="ssl">${localStorage.getItem('racha-snd')==='live'?'✓ ':''}Ao vivo</button>
  <h3>Backup do Racha</h3><p>Para levar seu progresso para outro celular.</p><button class="sec" id="scopy">Copiar backup</button><button class="sec" id="srest">Restaurar backup</button><div id="sarea"></div>
  <button class="pri" id="sx">Fechar</button><p class="about">Racha © 2026 Vini. Todos os direitos reservados.</p>`;
  $('sheet').classList.add('on');$('sx').onclick=close;
+ const sm=v=>{try{if(v)localStorage.setItem('racha-snd','live');else localStorage.removeItem('racha-snd')}catch(e){}save();location.reload()};$('ssg').onclick=()=>sm(0);$('ssl').onclick=()=>sm(1);
  $('ssave').onclick=()=>{const n=$('sname').value.trim().replace(/\s+/g,' ').slice(0,20);if(n.length<2)return toast('Nome muito curto');S.user=Object.assign(S.user||{},{name:n});save();toast('Nome salvo')};
  $('simp').onclick=()=>{let d;try{d=dec($('sfoco').value)}catch(e){return toast('Esse texto não parece um backup do Foco')}if(!d||!d.cars||!Array.isArray(d.cars.own))return toast('Esse backup não tem garagem do Racha');
   window.CarGame.close();S.cars=d.cars;delete S.cars.pend;delete S.cars.shame;window.CarGame.init(S);save();close();start();toast('Garagem trazida: '+S.cars.own.length+' carros')};

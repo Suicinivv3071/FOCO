@@ -74,7 +74,7 @@ function lobby(){const k=K();el.innerHTML=`${head('Racha online')}
   <div class="crnb" id="crbets">${BETS.map(v=>`<button class="crbtn alt" data-v="${v}">${k.fmt(v)}</button>`).join('')}<button class="crbtn alt" data-v="k">Valendo a chave</button></div></div>
  <div class="crcard"><h4>Entrar com código</h4><div class="crrow"><input id="crcode" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="CÓDIGO" class="crin"><button class="crbtn" id="crjoin">Entrar</button></div></div>
  <div class="crcard"><h4>Salas abertas</h4><div id="crrooms"><p>${NS.list?'':'Procurando…'}</p></div><div class="crrow"><span class="sp"></span><button class="crbtn alt" id="crrf">Atualizar</button></div></div>`;
- $('crbk').onclick=back;NS.err='';
+ $('crbk').onclick=back;NS.err='';if(k.hero)k.hero(el);
  el.querySelectorAll('#crbets [data-v]').forEach(b=>b.onclick=()=>create(b.dataset.v==='k'?{k:'k'}:{k:'c',v:+b.dataset.v}));
  const ci=$('crcode');ci.oninput=()=>{ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};$('crjoin').onclick=()=>join(ci.value);ci.onkeydown=e=>{if(e.key==='Enter')join(ci.value)};
  $('crrf').onclick=()=>{NS.list=null;lobby()};
@@ -114,7 +114,7 @@ function roomScr(){const k=K();if(!room){el.innerHTML=`${head('Sala '+code)}<p c
  <div class="crrow" style="margin-top:12px"><button class="crbtn alt" id="crinv">Convidar</button><button class="crbtn alt" id="crcar">Trocar carro</button><span class="sp"></span>${me?`<button class="crbtn ${me.ok?'alt':''}" id="crok" ${why&&!me.ok?'disabled':''}>${me.ok?'Cancelar':'Estou pronto'}</button>`:''}</div>
  <p class="note">Quando os dois estiverem prontos, a corrida começa sozinha em 5 segundos. Sair no meio da corrida conta como derrota.</p>
  <div class="crrow"><span class="sp"></span><button class="crbtn alt" id="crlv">Sair da sala</button></div>`;
- $('crbk').onclick=back;$('crlv').onclick=()=>{leave();paint()};
+ $('crbk').onclick=back;$('crlv').onclick=()=>{leave();paint()};if(k.hero)k.hero(el);
  el.querySelectorAll('[data-cv]').forEach(d=>{const p=d.dataset.cv==='me'?clean(me):o;if(p)d.appendChild(k.thumb(k.CBY[p.car],p.col,300,104,p.up,p.vis))});
  const bs=$('crbets');if(bs)bs.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{const nb=x.dataset.v==='k'?{k:'k'}:{k:'c',v:+x.dataset.v};req('PATCH','rooms/'+code,{bet:nb,'h/ok':false,'g/ok':false}).catch(()=>{})});
  $('crinv').onclick=()=>invite();$('crcar').onclick=()=>k.go('mine');
