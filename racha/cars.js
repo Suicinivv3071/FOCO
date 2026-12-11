@@ -1500,14 +1500,14 @@ function homeCards(){buildStages();const nx=Math.min(NST,C.stage),st=STAGES[nx-1
  L.push({k:'cop',img:'cop',t:'Fuga da polícia',s:'Uma milha com a viatura atrás · nível '+clamp(C.heat||1,1,5),go:()=>go('copi')});
  L.push({k:'stg',img:'stages',t:'Fases',s:Math.min(C.stage-1,NST)+' de '+NST+' vencidas · escolha qualquer uma',go:()=>go('stages')});
  return L}
-function redeemBox(){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px';
- d.innerHTML='<div style="background:#14171f;border-radius:16px;padding:18px;max-width:340px;width:100%;color:#fff"><h3 style="margin:0 0 8px">Resgatar carro</h3><p style="opacity:.8;font-size:14px">Cole o código que você recebeu.</p><input id="rcin" placeholder="RC1..." style="width:100%;padding:10px;border-radius:8px;border:0;margin:8px 0;box-sizing:border-box"><button id="rcok" style="width:100%;padding:12px;border-radius:10px;border:0;background:#ffd23f;font-weight:900">Resgatar</button><button id="rcno" style="width:100%;padding:10px;margin-top:6px;border:0;background:none;color:#fff;opacity:.7">Cancelar</button></div>';
- document.body.appendChild(d);d.querySelector('#rcno').onclick=()=>d.remove();
- d.querySelector('#rcok').onclick=()=>{let o;try{o=JSON.parse(decodeURIComponent(escape(atob(d.querySelector('#rcin').value.trim().replace(/^RC1\./,'')))))}catch(e){return api.toast('Código inválido')}
-  const k=o&&CBY[o.c];if(!k||!(o.l>=0&&o.l<=5)||!o.n)return api.toast('Código inválido');C.used=C.used||{};if(C.used[o.n])return api.toast('Esse código já foi usado');
-  C.used[o.n]=1;if(!C.own.includes(k.id))C.own.push(k.id);C.up[k.id]=allUp(o.l|0);C.vis[k.id]=C.vis[k.id]||{eq:{},own:{}};C.cur=k.id;api.save();d.remove();api.toast(k.n+' voltou para sua garagem!');go('home')}}
+const RGIFTS=['TWwfZbLXf/mY79Y9.iF+fIKPBKkbJUaK1+enV59LB2L2EgntdOqTcwjpL+M/cb4/l39sEbSPhg60ajsn0a1ZbvbpnQyU5mmwlxA0xHigV8YeE/ZovbNah2/Gxz7Bn0E9ZX3RlK2H9xyf36euE3RZnLxng98voEZJskAKKjFPFoj6Mf0O8P6gaiCvT+2WnimjL'];
+async function redeemCode(txt){try{const n=String(txt).toUpperCase().replace(/[\s-]+/g,'');if(n.length<10)return 0;const te=new TextEncoder(),b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+ const base=await crypto.subtle.importKey('raw',te.encode(n),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('racha-vini-resgate-v1'),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ for(const g of RGIFTS){const [iv,ct]=g.split('.');let o;try{o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(iv)},key,b64(ct))))}catch(e){continue}
+  const k=CBY[o.c];if(!k)return 0;C.used=C.used||{};if(C.used[o.id]){api.toast('Esse código já foi usado');return 1}
+  C.used[o.id]=1;if(!C.own.includes(k.id))C.own.push(k.id);C.up[k.id]=Object.assign(allUp(0),o.u||{});C.vis[k.id]=C.vis[k.id]||{eq:{},own:{}};C.cur=k.id;api.save();api.toast(k.n+' voltou para sua garagem!');go('home');return 1}}catch(e){}return 0}
 function garCards(){return[{img:'mine',t:'Minha garagem',s:C.own.length+(C.own.length>1?' carros':' carro'),go:()=>go('mine')},{img:'shop',t:'Concessionária',s:(CARS.length-C.own.filter(x=>CBY[x]).length)+' à venda',go:()=>go('shop')},
- {img:'work',t:'Oficina',s:'Motor, turbo, câmbio, nitro…',go:()=>go('parts')},{img:'paint',t:'Visual',s:'Pintura, rodas, aerofólio',go:()=>go('paint')},{img:'shop',t:'Resgatar carro',s:'Tenho um código de resgate',go:redeemBox}]}
+ {img:'work',t:'Oficina',s:'Motor, turbo, câmbio, nitro…',go:()=>go('parts')},{img:'paint',t:'Visual',s:'Pintura, rodas, aerofólio',go:()=>go('paint')}]}
 function fillCards(box,list,w,h){list.forEach(m=>{const b=document.createElement('button');b.className='crmc'+(m.hot?' crhot':'');b.appendChild(scene(m.img,w,h));const t=document.createElement('div');t.className='crmt';t.innerHTML=`<b>${esc(m.t)}</b><span>${esc(m.s)}</span>`;b.appendChild(t);b.onclick=m.go;box.appendChild(b)})}
 
 /* ---------- concessionária e minha garagem: um carro por vez, de lado ---------- */
@@ -1623,7 +1623,7 @@ function bind(){if(!document.getElementById('crcss')){const st=document.createEl
  root.addEventListener('click',e=>{if(e.target.closest('[data-mute]'))setMute()});
  document.addEventListener('visibilitychange',()=>{if(!raf&&scr!=='home')return;if(document.hidden)Snd.suspend();else if(api&&root&&!root.closest('[hidden]'))Snd.resume()})}
 window.CarGame={_part:(...a)=>drawPart(...a),sell:id=>sellCar(id),sellVal:id=>sellVal(id),canSell:id=>canSell(id),_draw:(...a)=>drawCar(...a),_end:(w,why)=>{if(R&&!R.done)endRace(w,why)},_sim:{racer,stepR,shiftR,launchR},_rec:{recBank,DSP,recBankFor,sndCfg,REC,Snd,recKey},_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
- net:{CARS,C:()=>C,S:()=>S,api:()=>api,car,ups,paint,visOf,CBY,thumb,fmt,mny,esc,sec,pay,gain,addResp,loseKey,allUp,racer,stepR,shiftR,downR,nosR,launchR,PARTS,DIST,VENUES,go,render,toTop,stopEng,
+ net:{redeemCode,CARS,C:()=>C,S:()=>S,api:()=>api,car,ups,paint,visOf,CBY,thumb,fmt,mny,esc,sec,pay,gain,addResp,loseKey,allUp,racer,stepR,shiftR,downR,nosR,launchR,PARTS,DIST,VENUES,go,render,toTop,stopEng,
   hero:el=>addHero(el),start:(st,o)=>{buildStages();stopEng();R=Object.assign({s:0,st,mode:'net',dist:DIST},o);C.pend={mode:'net',bet:o.bet,coins:o.coins,opp:st.n};api.save();scr='race';render();toTop()},
   scr:()=>scr,R:()=>R},
  init(s){initC(s)},

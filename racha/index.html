@@ -62,7 +62,7 @@ textarea.fld{min-height:90px;font:12px monospace}
 <div class="welcome" id="welcome"><div class="wb"><h2>RACHA</h2><p>Arrancadas de meia milha, garagem, peças e racha online valendo dólares ou a chave do carro.</p><input class="fld" id="wname" maxlength="20" placeholder="Seu nome de piloto" autocomplete="nickname"><button class="pri" id="wgo">Acelerar</button><p style="font-size:13px;margin-top:14px">Já tem garagem no Foco? Depois, em Ajustes, dá para trazer os carros.</p></div></div>
 <div class="sheet" id="sheet"><div class="sbox" id="sbox"></div></div>
 <div class="toast" id="toast"></div>
-<script src="cars.js?v=54"></script>
+<script src="cars.js?v=55"></script>
 <script src="online.js?v=5"></script>
 <script src="music.js?v=1"></script>
 <script>
@@ -96,7 +96,7 @@ $('gear').onclick=()=>{const b=$('sbox');b.innerHTML=`<h2>Ajustes</h2>
  const sm=v=>{try{if(v)localStorage.setItem('racha-snd','live');else localStorage.removeItem('racha-snd')}catch(e){}save();location.reload()};$('ssg').onclick=()=>sm(0);$('ssl').onclick=()=>sm(1);
  const MU=window.RachaMusic;if(MU){const sm2=$('smus');const draw=()=>{sm2.innerHTML=MU.TRACKS.map(t=>`<button class="sec ${MU.cfg.on&&MU.cfg.t===t.id?'on':''}" data-t="${t.id}">${t.n} <small>· ${t.g}</small></button>`).join('')+`<button class="sec ${MU.cfg.on&&MU.cfg.t==='mix'?'on':''}" data-t="mix">Todas, alternando</button><button class="sec ${MU.cfg.on?'':'on'}" data-t="off">Sem música</button>`;
   sm2.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='off'){if(MU.cfg.on)MU.toggle()}else MU.pick(b.dataset.t);draw();musBtn()})};draw();$('smv').value=MU.cfg.v;$('smv').oninput=e=>MU.vol(+e.target.value)}
- $('ssave').onclick=()=>{const n=$('sname').value.trim().replace(/\s+/g,' ').slice(0,20);if(n.length<2)return toast('Nome muito curto');S.user=Object.assign(S.user||{},{name:n});save();toast('Nome salvo')};
+ $('ssave').onclick=async()=>{if(window.CarGame&&window.CarGame.net&&await window.CarGame.net.redeemCode($('sname').value)){close();return}const n=$('sname').value.trim().replace(/\s+/g,' ').slice(0,20);if(n.length<2)return toast('Nome muito curto');S.user=Object.assign(S.user||{},{name:n});save();toast('Nome salvo')};
  $('simp').onclick=()=>{let d;try{d=dec($('sfoco').value)}catch(e){return toast('Esse texto não parece um backup do Foco')}if(!d||!d.cars||!Array.isArray(d.cars.own))return toast('Esse backup não tem garagem do Racha');
   window.CarGame.close();S.cars=d.cars;delete S.cars.pend;delete S.cars.shame;window.CarGame.init(S);save();close();start();toast('Garagem trazida: '+S.cars.own.length+' carros')};
  $('scopy').onclick=()=>{const t=enc(S);if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Backup copiado'),()=>show(t));else show(t)};
