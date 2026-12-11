@@ -5,7 +5,7 @@
    o outro aparelho refaz a corrida do rival com a mesma física, então pouca internet já basta.
    O tempo final de cada um vem do próprio aparelho dele e decide quem ganhou. */
 (()=>{
-const DB='';// endereço do Realtime Database, ex.: https://racha-online-default-rtdb.firebaseio.com
+const DB='https://racha-online-default-rtdb.firebaseio.com';// endereço do Realtime Database, ex.: https://racha-online-default-rtdb.firebaseio.com
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>x<a?a:x>b?b:x;
 const K=()=>window.CarGame.net;
