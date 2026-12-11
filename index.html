@@ -1197,11 +1197,16 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const ADM='8913d9e035481d11bb8afb143eb7dd409354b6d557d8e39ed889d38f64ad2408';
 const sha=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('foco-vini:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}};
-/* Códigos de presente: só o hash fica no código; cada código vale uma vez por aparelho. */
-/* valor: número = minutos de lazer; {c:N} = moedas. */
-const GIFTS={'9212373731bf2ae3673a216b16513a35ea91e7f1fdc8d2e4fce326a0d95baace':30,'e517da9b5ca057d3d1bc5274da4fda52b431a683b6e6caa62a6aba960f7d09ac':{c:2000}};
-const GKEY='foco-gifts';
-const giftUsed=()=>{let l=[];try{l=JSON.parse(localStorage.getItem(GKEY)||'[]')}catch(e){}return new Set([...(S.gifts||[]),...l])};
+/* Códigos de presente (blindados): nem o código nem o prêmio aparecem aqui. Cada entrada só abre (AES-GCM) com a chave tirada do código digitado por PBKDF2 lento (300 mil voltas), o que torna inviável adivinhar testando. Os códigos usados ficam guardados em 3 lugares do aparelho. */
+const GIFTS=['oam71HlyTqcV8q2n.eWgE5gVvjTmHfvZ+f3CH1H1hTg8AnONQrpztPVIueGQNlLxLZY9LixlxLZ6/Y+H7Hmp+vXHQ2BnF13EnJNMTLWiAGhrw17B72hoUC2P6V5AUpHcB14SgUtvjg0HicpNQ','XhY4kdqnSdiK1w81.b/lZLafk6wEGQFjBLxhVN9xzMPfJmzmykqA+39W1AS9NIi3hb3827wEDMXVOA3U6d7hV28nn3CLysHjf7lLx4Shd+ZvSz3tPWbaIzaynJ2D6Yy+hzw1vXsydWEDXClwqRSg='];
+const GSALT='foco-vini-presente-v2',GITER=300000,GKEY='foco-gifts',GTRY='foco-gtry';
+const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const giftOpen=async code=>{try{const n=code.toUpperCase().replace(/[\s-]+/g,''),te=new TextEncoder(),base=await crypto.subtle.importKey('raw',te.encode(n),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode(GSALT),iterations:GITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);for(const g of GIFTS){const[iv,ct]=g.split('.');try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(iv)},key,b64(ct))))}catch(e){}}}catch(e){}return null};
+const gIdb=(mode,fn)=>new Promise(r=>{try{const q=indexedDB.open('foco-extra',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{try{const t=q.result.transaction('kv',mode),x=fn(t.objectStore('kv'));t.oncomplete=()=>r(x&&x.result);t.onerror=()=>r(null)}catch(e){r(null)}};q.onerror=()=>r(null)}catch(e){r(null)}});
+const giftUsed=async()=>{let l=[];try{l=JSON.parse(localStorage.getItem(GKEY)||'[]')}catch(e){}const d=await gIdb('readonly',s=>s.get('gifts'));return new Set([...(S.gifts||[]),...l,...(Array.isArray(d)?d:[])])};
+const giftMark=async u=>{const a=[...u];S.gifts=a;try{localStorage.setItem(GKEY,JSON.stringify(a))}catch(e){}await gIdb('readwrite',s=>s.put(a,'gifts'))};
+const gTry=()=>{try{return JSON.parse(localStorage.getItem(GTRY)||'{}')}catch(e){return{}}};
+const gTrySet=o=>{try{o?localStorage.setItem(GTRY,JSON.stringify(o)):localStorage.removeItem(GTRY)}catch(e){}};
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim().replace(/\s+/g,'')))));
 const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permission:'indisponível';
@@ -1248,7 +1253,11 @@ const openCfg=()=>{const p=P(),perm='Notification' in window?Notification.permis
  const admOff=()=>{S.admin=false;save();renderGames();if(playing&&S.gameMs<=0){closeGame();$('lock').classList.add('on')}else if(playing)setLeft();close();API.coins();$('cn').textContent=cTxt();toast('Modo admin desligado. Tempo de lazer e moedas normais.')};
  if($('admx'))$('admx').onclick=admOff;
  if($('admg')){const tryA=async()=>{const h=await sha($('admp').value.trim());if(h!==ADM){$('admp').value='';return toast('Senha incorreta')}S.admin=true;save();renderGames();if(playing)setLeft();close();API.coins();$('cn').textContent=cTxt();toast('Modo admin ativo: jogos sem limite e moedas infinitas.')};$('admg').onclick=tryA;$('admp').onkeydown=e=>{if(e.key==='Enter')tryA()}}
- {const tryG=async()=>{const v=$('gfp').value.toUpperCase().replace(/\s+/g,'');if(!v)return;const h=await sha(v),mn=GIFTS[h];if(!mn){$('gfp').value='';return toast('Código inválido')}const u=giftUsed();if(u.has(h)){$('gfp').value='';return toast('Esse código já foi usado neste aparelho')}u.add(h);S.gifts=[...u];try{localStorage.setItem(GKEY,JSON.stringify(S.gifts))}catch(e){}if(typeof mn==='object'){S.coins+=mn.c;save();API.coins();close();return toast('Presente resgatado: +'+mn.c+' moedas!')}S.gameMs=(S.gameMs||0)+mn*M;save();renderGames();if(playing)setLeft();close();toast('Presente resgatado: +'+mn+' min de lazer!')};$('gfg').onclick=tryG;$('gfp').onkeydown=e=>{if(e.key==='Enter')tryG()}}
+ {let busy=0;const tryG=async()=>{if(busy)return;const v=$('gfp').value;if(!v.trim())return;const t=gTry(),now=Date.now();if(t.until>now)return toast('Muitas tentativas erradas. Tente de novo em '+Math.ceil((t.until-now)/M)+' min.');busy=1;$('gfg').disabled=true;$('gfg').textContent='Conferindo…';const g=await giftOpen(v);busy=0;const bt=$('gfg');if(bt){bt.disabled=false;bt.textContent='Resgatar';$('gfp').value=''}
+  if(!g||!g.id){const n=(t.n||0)+1;gTrySet(n>=5?{n:0,until:now+15*M}:{n});return toast(n>=5?'Código inválido. Muitas tentativas erradas: espere 15 min.':'Código inválido')}
+  gTrySet(null);const u=await giftUsed();if(u.has(g.id))return toast('Esse código já foi usado neste aparelho');u.add(g.id);await giftMark(u);
+  if(g.c){S.coins+=g.c;save();API.coins();close();return toast('Presente resgatado: +'+g.c+' moedas!')}
+  if(g.m){S.gameMs=(S.gameMs||0)+g.m*M;save();renderGames();if(playing)setLeft();close();toast('Presente resgatado: +'+g.m+' min de lazer!')}};$('gfg').onclick=tryG;$('gfp').onkeydown=e=>{if(e.key==='Enter')tryG()}}
  if($('p-users'))$('p-users').onclick=openUsers;
  $('p-name').onclick=()=>askName(true);
  $('mc').onclick=close};
