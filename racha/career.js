@@ -114,17 +114,17 @@ const prizeOf=f=>Math.round((f===null?0:(f.boss?1:.35)*f.tier*f.tier*60+f.tier*4
 const respOf=f=>Math.round(f.tier*(f.boss?22:8));
 function mkCards(f){const n=N(),C=n.C(),c=n.car(),up=n.ups(c.id),cards=[];const t=f.tier;
  const cash=()=>({k:'cash',v:Math.round((f.boss?1.4:.6)*t*t*45/5)*5+40});
- const part=()=>{const ps=n.PARTS.filter(p=>n.lvl(up,p.k)<n.MAXL);if(!ps.length)return cash();const p=ps.sort((a,b)=>n.lvl(up,a.k)-n.lvl(up,b.k))[Math.floor(Math.random()*Math.min(3,ps.length))];return {k:'part',p:p.k,n:p.n}};
+ const part=()=>{const ps=n.PARTS;const p=ps[Math.floor(Math.random()*ps.length)];return {k:'part',p:p.k,n:p.n,l:Math.max(1,Math.min(n.MAXL,Math.round(t*.8+Math.random()*1.5)))}};
  const vis=()=>{const vo=n.visOf(c.id),pool=[];n.VIS.forEach(v=>{if(v.k==='rimc'||v.k==='tint')return;v.o.forEach((o,i)=>{if(i>0&&!(vo.own[v.k]||[]).includes(i)&&(f.boss?i>=Math.ceil(v.o.length/2):1))pool.push({k:'vis',v:v.k,i,n:v.n+': '+o})})});return pool.length?rnd(pool):cash()};
  const rs=()=>({k:'resp',v:Math.round(t*(f.boss?12:5))});
  if(f.boss){cards.push(cash(),part(),vis());if(t>=4)cards[0].v=Math.round(cards[0].v*1.5/5)*5}
  else{const pool=[cash,part,vis,rs,cash];while(cards.length<3)cards.push(rnd(pool)())}
  return cards.sort(()=>Math.random()-.5)}
 function giveCard(g){const n=N(),C=n.C(),c=n.car();if(g.k==='cash'){n.gain(g.v);return n.mny(g.v)+' em dinheiro'}
- if(g.k==='part'){const up=n.ups(c.id);up[g.p]=Math.min(n.MAXL,n.lvl(up,g.p)+1);return 'Peça nova: '+g.n+' nível '+up[g.p]+' no '+c.n}
+ if(g.k==='part'){n.invAdd(g.p,g.l||1);return 'Peça guardada na Oficina: '+g.n+' nível '+(g.l||1)}
  if(g.k==='vis'){const vo=n.visOf(c.id);(vo.own[g.v]=vo.own[g.v]||[]).push(g.i);return 'Visual exclusivo: '+g.n+' (aplique em Visual)'}
  if(g.k==='resp'){n.addResp(g.v);return '+'+g.v+' de respeito'}return ''}
-const cardTxt=g=>g.k==='cash'?'💵 '+N().mny(g.v):g.k==='part'?'🔧 '+g.n+' +1':g.k==='vis'?'🎨 '+g.n:'★ +'+g.v+' respeito';
+const cardTxt=g=>g.k==='cash'?'💵 '+N().mny(g.v):g.k==='part'?'🔧 '+g.n+' nv '+(g.l||1):g.k==='vis'?'🎨 '+g.n:'★ +'+g.v+' respeito';
 /* ---------- corridas ---------- */
 let V={d:0,foe:null,job:null};
 function stFor(f){const n=N(),c=CBY(f.car),M=MODE[f.mode],dist=f.dist||M[1];const st0={s:100+(f.tier||1)*3,n:P[f.k]?P[f.k].n:f.n,c,L:f.L,m:foeM(f,dist),sk:f.sk,v:n.VENUES[(f.tier||1)%n.VENUES.length],prize:0};return {st:st0,dist}}
@@ -151,9 +151,11 @@ function finish(R){const n=N(),C=n.C(),f=V.cur,box=document.createElement('div')
 };
  const ok=box.querySelector('[data-ok]');
  const speak=async()=>{if(f.job)return;const L=R.win?f.win:f.lose;if(L)await say([{w:f.k,t:L}]);if(R.win&&first&&f.boss&&f.id!=='barao')await say([{w:'dico',t:'Boa, piloto! Mais um chefão da Liga no chão. Veja o próximo distrito no mapa.'}])};
- if(cards){const cc=box.querySelector('.cccards');let opened=0;ok.disabled=true;cards.forEach(g=>{const b=document.createElement('button');b.className='cccard';b.innerHTML='<span class="ccback">?</span><span class="ccfront"></span>';cc.appendChild(b);
-  b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');b.querySelector('.ccfront').textContent=cardTxt(g);giveCard(g);n.api().save();if(++opened>=cards.length)ok.disabled=false}});
-  const tip=document.createElement('p');tip.style.cssText='margin:0;text-align:center;opacity:.8;font-size:13px';tip.textContent='Toque nas 3 cartas para virar e pegar os presentes';cc.before(tip)}
+ if(cards){const cc=box.querySelector('.cccards');ok.disabled=true;let done=0;const tip=document.createElement('p');tip.style.cssText='margin:0;text-align:center;opacity:.85;font-size:13px';tip.textContent='Escolha UMA carta. Depois mostramos o que tinha nas outras.';
+  const bs=cards.map(()=>{const b=document.createElement('button');b.className='cccard';b.innerHTML='<span class="ccback">?</span><span class="ccfront"></span>';cc.appendChild(b);return b});
+  bs.forEach((b,idx)=>{b.onclick=()=>{if(done)return;done=1;b.classList.add('on');b.querySelector('.ccfront').textContent=cardTxt(cards[idx]);const m=giveCard(cards[idx]);n.api().save();tip.textContent='Você levou: '+m;ok.disabled=false;
+   setTimeout(()=>bs.forEach((o,j)=>{if(j!==idx){o.classList.add('on','miss');o.querySelector('.ccfront').textContent=cardTxt(cards[j])}}),800)}});
+  cc.before(tip)}
  ok.onclick=async()=>{ok.disabled=true;await speak();await back()}}
 /* ---------- corridas da cidade ---------- */
 function newJob(d){const s=st();const D=DIST[d],pool=N().CARS.filter(c=>c.p<=[800,2500,5000,9000,99999][d]);const c=rnd(pool),t=d+1,L=Math.max(1,Math.min(5,d+1+(Math.random()<.4?1:0)));
@@ -167,7 +169,7 @@ function css(){if($('cccss'))return;const s=document.createElement('style');s.id
 .ccf{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:16px;padding:10px;margin:8px 0}.ccf .pt{border-radius:12px;overflow:hidden;flex:0 0 auto}.ccf .pt canvas{display:block}.ccf .in{flex:1;min-width:0}.ccf b{display:block}.ccf small{display:block;opacity:.75}.ccf button{background:var(--tom,#e8432e);color:#fff;font-weight:900;border-radius:99px;padding:9px 14px}.ccf.lk{opacity:.55}.ccf.dn{border:1px solid #3f9a4a}
 .ccg{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#3a2506,#1b1305);border:1px solid #ffd23f;border-radius:16px;padding:8px;margin:6px 0}.ccg .pt{border-radius:12px;overflow:hidden;flex:0 0 auto}.ccg .pt canvas{display:block}.ccg p{margin:0;font-size:14px;font-weight:700}
 .ccvs>div:not(.v){display:flex;flex-direction:column;align-items:center;gap:6px}.ccvs{display:flex;align-items:center;justify-content:space-around;gap:6px;margin:8px 0}.ccvs .v{font-weight:900;font-size:20px;color:#ffd23f}.ccst{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.ccst span{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;font-size:13px}
-.cccards{display:flex;gap:10px;justify-content:center;margin:10px 0}.cccard{width:92px;height:128px;position:relative;perspective:600px;background:none}.cccard .ccback,.cccard .ccfront{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;padding:6px;backface-visibility:hidden;transition:transform .5s}.cccard .ccback{background:linear-gradient(135deg,#7c3aed,#1d4ed8);font-size:36px;color:#ffd23f;border:2px solid #ffd23f}.cccard .ccfront{background:#fff7d6;color:#2b1600;font-size:13px;transform:rotateY(180deg);border:2px solid #ffd23f}.cccard.on .ccback{transform:rotateY(180deg)}.cccard.on .ccfront{transform:rotateY(0)}`;document.head.appendChild(s)}
+.cccard.miss{opacity:.5;filter:grayscale(.7)}.cccards{display:flex;gap:10px;justify-content:center;margin:10px 0}.cccard{width:92px;height:128px;position:relative;perspective:600px;background:none}.cccard .ccback,.cccard .ccfront{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;padding:6px;backface-visibility:hidden;transition:transform .5s}.cccard .ccback{background:linear-gradient(135deg,#7c3aed,#1d4ed8);font-size:36px;color:#ffd23f;border:2px solid #ffd23f}.cccard .ccfront{background:#fff7d6;color:#2b1600;font-size:13px;transform:rotateY(180deg);border:2px solid #ffd23f}.cccard.on .ccback{transform:rotateY(180deg)}.cccard.on .ccfront{transform:rotateY(0)}`;document.head.appendChild(s)}
 function screen(el){css();const n=N(),s=st();let q=[];if(!s.seen.intro){s.seen.intro=1;q=q.concat(INTRO)}
  const D=DIST[V.d];
  if(V.foe){return preview(el)}

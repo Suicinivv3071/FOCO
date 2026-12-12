@@ -1403,7 +1403,7 @@ function showRes(){if(!R||R.ph==='res')return;if(R.mode)return showModeRes();R.p
  ${!R.win&&!R.why?`<p style="margin:0;font-size:13px;opacity:.8;text-align:center">Dica: ${tip()}</p>`:''}
  <div class="crrow">${R.win&&R.s<NST?`<button class="crbtn" data-nx>Próxima fase</button>`:''}<button class="crbtn ${R.win?'alt':''}" data-again>Correr de novo</button><span class="sp"></span><button class="crbtn alt" data-gar>Garagem</button></div></div>`;
  $('crrace').appendChild(box);
- const nx=box.querySelector('[data-nx]');if(nx)nx.onclick=()=>{killRace();startRace(R?R.s+1:1)};
+ const nx=box.querySelector('[data-nx]');if(nx)nx.onclick=()=>{const ns=R?R.s+1:C.stage;killRace();startRace(Math.min(NST,ns))};
  box.querySelector('[data-again]').onclick=()=>{const s=R.s;killRace();startRace(s)};box.querySelector('[data-gar]').onclick=()=>{killRace();go('home')}}
 /* derrotas dos modos (usadas no resultado e no abandono) */
 function copFine(heat){const fine=Math.min(S.coins,Math.round((40+heat*30)/5)*5);if(fine)S.coins-=fine;if(api&&api.coins)api.coins();C.heat=1;return 'Multa de '+mny(fine)+' e o nível da polícia volta para 1.'}
@@ -1678,11 +1678,18 @@ function xray(x,c,X0,gy,s,k,t,up){const B=bodyOf(c),mid=MIDE(c),X=u=>X0+u*s,Y=v=
  else if(k==='wgt'){box(p[0]-.09,p[1]-.07,p[0]-.02,p[1]+.02,10);box(p[0]+.01,p[1]-.07,p[0]+.08,p[1]+.02,10)}
  else if(k==='nos'){const n=lvl(up,'nos')>=3?2:1;for(let i=0;i<n;i++)box(p[0]-.05+i*.045,p[1]-.03,p[0]-.015+i*.045,p[1]+.03,12)}
  x.restore()}
+const invL=()=>C.inv||(C.inv=[]);
+const invAdd=(k,l)=>{invL().push({k,l,id:Date.now().toString(36)+Math.random().toString(36).slice(2,5)});api.save()};
+const invVal=it=>{const c=car();return Math.max(5,Math.round(partCost(c,it.k,it.l)*.5/5)*5)};
+function invSell(i){const it=invL()[i];if(!it)return;const v=invVal(it);invL().splice(i,1);gain(v);api.toast('Peça vendida por '+mny(v))}
+function invEquip(i,cid){const it=invL()[i],c=CBY[cid];if(!it||!c||!C.own.includes(cid))return;const up=ups(cid),cur=lvl(up,it.k);if(cur>=it.l){api.toast('Esse carro já tem peça igual ou melhor');return}invL().splice(i,1);if(cur>0)invL().push({k:it.k,l:cur,id:Date.now().toString(36)});up[it.k]=it.l;api.save();api.toast(partName(c,it.k,it.l)+' instalado no '+c.n)}
+function invBox(el,again){const L=invL();if(!L.length)return '';return `<div class="crcard"><h4>Peças ganhas (${L.length})</h4><p>Instale em qualquer carro seu ou venda.</p>${L.map((it,i)=>{const pt=PARTS.find(p=>p.k===it.k);return `<div class="crrow" style="margin:6px 0;flex-wrap:wrap"><b class="sp">${esc(pt.n)} · nível ${it.l}</b><select data-s="${i}">${C.own.map(id=>`<option value="${id}" ${id===car().id?'selected':''}>${esc(CBY[id].n)} (nv ${lvl(ups(id),it.k)})</option>`).join('')}</select><button class="crbtn" data-e="${i}">Instalar</button><button class="crbtn alt" data-v="${i}">Vender · ${fmt(invVal(it))}</button></div>`}).join('')}</div>`}
+function invBind(box,again){box.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const i=+b.dataset.e;invEquip(i,box.querySelector('[data-s="'+i+'"]').value);again()});box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{invSell(+b.dataset.v);again()})}
 function partsScr(el){stopEng();const c=car(),up=ups(c.id);if(!PARTS.some(p=>p.k===WS.k))WS.k='eng';
  el.innerHTML=`<div class="crhd"><button id="crbk">‹ Garagem</button><h3>Oficina</h3><span class="crcnt">${esc(c.n)}</span></div>
  <div class="crws"><canvas id="crwc"></canvas><div class="crwet"><span>804 m</span><b>${sec(etOf0(c,up))}</b></div></div>
- <div class="crcar crwsp" id="crpch"></div><div id="crpin"></div>`;
- $('crbk').onclick=()=>go('home');const ch=$('crpch');
+ <div class="crcar crwsp" id="crpch"></div><div id="crpin"></div><div id="crinv">${invBox()}</div>`;
+ $('crbk').onclick=()=>go('home');invBind($('crinv'),()=>partsScr(el));const ch=$('crpch');
  PARTS.forEach(p=>{const l=lvl(up,p.k),b=document.createElement('button');b.className='crchip'+(p.k===WS.k?' on':'');b.dataset.k=p.k;
   b.innerHTML=`<canvas width="96" height="64"></canvas><b>${p.k==='trb'&&!c.turbo&&c.sc?'Compressor':p.n}</b><div class="crdots">${Array.from({length:MAXL},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</div>`;
   const x=b.querySelector('canvas').getContext('2d');x.scale(96/252,64/168);drawPart(x,252,168,c,p.k,l);
@@ -1724,7 +1731,7 @@ function bind(){if(!document.getElementById('crcss')){const st=document.createEl
  root.addEventListener('click',e=>{if(e.target.closest('[data-mute]'))setMute()});
  document.addEventListener('visibilitychange',()=>{if(!raf&&scr!=='home')return;if(document.hidden)Snd.suspend();else if(api&&root&&!root.closest('[hidden]'))Snd.resume()})}
 window.CarGame={_part:(...a)=>drawPart(...a),sell:id=>sellCar(id),sellVal:id=>sellVal(id),canSell:id=>canSell(id),_draw:(...a)=>drawCar(...a),_end:(w,why)=>{if(R&&!R.done)endRace(w,why)},_sim:{racer,stepR,shiftR,launchR},_rec:{recBank,DSP,recBankFor,sndCfg,REC,Snd,recKey},_R:()=>R,_start:s=>startRace(s),_snd:()=>({ok:Snd.ok,wk:Snd.wk,st:Snd.ctx&&Snd.ctx.state,vs:Snd.vs.length}),CARS,PARTS,spec,simRun,bestLaunch,etOf,buildStages,DSP,partCost,
- net:{redeemCode,killRace,CARS,startMode,thumb,tuneM,spec,simRun,bestLaunch,myET,lvl,partName,MAXL,VIS,PAINTS,RESP,respLv,respV,disc,shade,bodyOf,rivalCol,draw:(...a)=>drawCar(...a),C:()=>C,S:()=>S,api:()=>api,car,ups,paint,visOf,CBY,thumb,fmt,mny,esc,sec,pay,gain,addResp,loseKey,allUp,racer,stepR,shiftR,downR,nosR,launchR,PARTS,DIST,VENUES,go,render,toTop,stopEng,
+ net:{invAdd,invL,redeemCode,killRace,CARS,startMode,thumb,tuneM,spec,simRun,bestLaunch,myET,lvl,partName,MAXL,VIS,PAINTS,RESP,respLv,respV,disc,shade,bodyOf,rivalCol,draw:(...a)=>drawCar(...a),C:()=>C,S:()=>S,api:()=>api,car,ups,paint,visOf,CBY,thumb,fmt,mny,esc,sec,pay,gain,addResp,loseKey,allUp,racer,stepR,shiftR,downR,nosR,launchR,PARTS,DIST,VENUES,go,render,toTop,stopEng,
   hero:el=>addHero(el),start:(st,o)=>{buildStages();stopEng();R=Object.assign({s:0,st,mode:'net',dist:DIST},o);C.pend={mode:'net',bet:o.bet,coins:o.coins,opp:st.n};api.save();scr='race';render();toTop()},
   scr:()=>scr,R:()=>R},
  init(s){initC(s)},
