@@ -56,7 +56,7 @@ textarea.fld{min-height:90px;font:12px monospace}
  document.body.appendChild(d)}if(document.body)block();else document.addEventListener('DOMContentLoaded',block)})();
 </script>
 <div class="app">
- <header><h1>RACHA</h1><span class="coins" id="coins">0</span><button class="gear" id="mus" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="moff" d="M3 3l18 18"/></svg></button><button class="gear" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+ <header><button class="gear" id="avab" aria-label="Perfil" data-ava="40" style="padding:0;overflow:hidden"></button><h1>RACHA</h1><span class="coins" id="coins">0</span><button class="gear" id="mus" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="moff" d="M3 3l18 18"/></svg></button><button class="gear" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
  <main><div id="cars"><div class="cr" id="crv"></div></div></main>
 </div>
 <div class="welcome" id="welcome"><div class="wb"><h2>RACHA</h2><p>Arrancadas de meia milha, garagem, peças e racha online valendo dólares ou a chave do carro.</p><input class="fld" id="wname" maxlength="20" placeholder="Seu nome de piloto" autocomplete="nickname"><button class="pri" id="wgo">Acelerar</button><p style="font-size:13px;margin-top:14px">Já tem garagem no Foco? Depois, em Ajustes, dá para trazer os carros.</p></div></div>
@@ -66,7 +66,8 @@ textarea.fld{min-height:90px;font:12px monospace}
 <script src="online.js?v=5"></script>
 <script src="circuit.js?v=1"></script>
 <script src="career.js?v=5"></script>
-<script src="music.js?v=1"></script>
+<script src="music.js?v=2"></script>
+<script src="perfil.js?v=1"></script>
 <script>
 (()=>{
 const KEY='racha-v1',$=id=>document.getElementById(id);
@@ -79,6 +80,7 @@ let tT=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on'
 const coins=()=>{$('coins').textContent='$ '+fmt(S.coins)};
 const api={S,save,toast,coins};
 window.CarGame.init(S);coins();
+if(window.RachaPerfil){window.RachaPerfil.init(S,save);document.querySelectorAll('[data-ava]').forEach(e=>e.innerHTML=window.RachaPerfil.html(+e.dataset.ava||40))}$('avab').onclick=()=>$('gear').click();
 const start=()=>{window.CarGame.open(api)};
 if(!S.user||!S.user.name){$('welcome').classList.add('on');const go=()=>{const n=$('wname').value.trim().replace(/\s+/g,' ').slice(0,20);if(n.length<2){toast('Digite seu nome (2 letras ou mais)');return}S.user={name:n,since:Date.now()};save();$('welcome').classList.remove('on');start()};$('wgo').onclick=go;$('wname').onkeydown=e=>{if(e.key==='Enter')go()}}
 else start();
@@ -88,20 +90,18 @@ const dec=t=>JSON.parse(decodeURIComponent(escape(atob(String(t).trim().replace(
 const close=()=>$('sheet').classList.remove('on');
 $('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
 $('gear').onclick=()=>{const b=$('sbox');b.innerHTML=`<h2>Ajustes</h2>
+ <h3>Foto do perfil</h3><div id="spf"></div>
  <h3>Nome de piloto</h3><p>É o nome que seus amigos veem no racha online.</p><input class="fld" id="sname" maxlength="20" value="${String(S.user&&S.user.name||'').replace(/[&<>"]/g,'')}"><button class="sec" id="ssave">Salvar nome</button>
- <h3>Trazer garagem do Foco</h3><p>No Foco, vá em Ajustes > Copiar backup e cole aqui. Vêm os carros, peças e visual (o dinheiro do Foco fica no Foco). Substitui a garagem do Racha.</p><textarea class="fld" id="sfoco" placeholder="Cole aqui o backup do Foco"></textarea><button class="sec" id="simp">Trazer carros</button>
  <h3>Resgatar código</h3><p>Tem um código de presente ou de carro? Cole aqui.</p><input class="fld" id="srcod" placeholder="Código" autocapitalize="characters"><button class="sec" id="srgo">Resgatar</button>
- <h3>Música de fundo</h3><p>Três músicas originais, feitas para o Racha. Na corrida ela abaixa para você ouvir o motor.</p><div id="smus"></div><p style="margin-top:8px">Volume</p><input type="range" id="smv" min="0" max="1" step="0.05" style="width:100%">
- <h3>Som dos motores</h3><p>Gravado: cada motor é gravado uma vez e fica salvo no celular (mais leve, sem picotar). Ao vivo: o ronco é gerado na hora.</p><button class="sec" id="ssg">${localStorage.getItem('racha-snd')==='live'?'':'✓ '}Gravado</button><button class="sec" id="ssl">${localStorage.getItem('racha-snd')==='live'?'✓ ':''}Ao vivo</button>
+ <h3>Música</h3><p>As músicas do Racha tocam sozinhas, em sequência, e abaixam na corrida.</p><input type="range" id="smv" min="0" max="1" step="0.05" style="width:100%">
  <h3>Backup do Racha</h3><p>Para levar seu progresso para outro celular.</p><button class="sec" id="scopy">Copiar backup</button><button class="sec" id="srest">Restaurar backup</button><div id="sarea"></div>
  <button class="pri" id="sx">Fechar</button><p class="about">Racha © 2026 Vini. Todos os direitos reservados. Músicas originais do Racha.</p>`;
  $('sheet').classList.add('on');$('sx').onclick=close;
- const sm=v=>{try{if(v)localStorage.setItem('racha-snd','live');else localStorage.removeItem('racha-snd')}catch(e){}save();location.reload()};$('ssg').onclick=()=>sm(0);$('ssl').onclick=()=>sm(1);
- const MU=window.RachaMusic;if(MU){const sm2=$('smus');const draw=()=>{sm2.innerHTML=MU.TRACKS.map(t=>`<button class="sec ${MU.cfg.on&&MU.cfg.t===t.id?'on':''}" data-t="${t.id}">${t.n} <small>· ${t.g}</small></button>`).join('')+`<button class="sec ${MU.cfg.on&&MU.cfg.t==='mix'?'on':''}" data-t="mix">Todas, alternando</button><button class="sec ${MU.cfg.on?'':'on'}" data-t="off">Sem música</button>`;
-  sm2.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='off'){if(MU.cfg.on)MU.toggle()}else MU.pick(b.dataset.t);draw();musBtn()})};draw();$('smv').value=MU.cfg.v;$('smv').oninput=e=>MU.vol(+e.target.value)}
+ if(window.RachaPerfil)window.RachaPerfil.picker($('spf'));
+ const MU=window.RachaMusic;if(MU){$('smv').value=MU.cfg.v;$('smv').oninput=e=>MU.vol(+e.target.value)}
  $('srgo').onclick=async()=>{const N=window.CarGame&&window.CarGame.net;if(!N)return toast('Jogo ainda carregando');if(await N.redeemCode($('srcod').value))close();else toast('Código inválido')};
  $('ssave').onclick=async()=>{if(window.CarGame&&window.CarGame.net&&await window.CarGame.net.redeemCode($('sname').value)){close();return}const n=$('sname').value.trim().replace(/\s+/g,' ').slice(0,20);if(n.length<2)return toast('Nome muito curto');S.user=Object.assign(S.user||{},{name:n});save();toast('Nome salvo')};
- $('simp').onclick=()=>{let d;try{d=dec($('sfoco').value)}catch(e){return toast('Esse texto não parece um backup do Foco')}if(!d||!d.cars||!Array.isArray(d.cars.own))return toast('Esse backup não tem garagem do Racha');
+ if($('simp'))$('simp').onclick=()=>{let d;try{d=dec($('sfoco').value)}catch(e){return toast('Esse texto não parece um backup do Foco')}if(!d||!d.cars||!Array.isArray(d.cars.own))return toast('Esse backup não tem garagem do Racha');
   window.CarGame.close();S.cars=d.cars;delete S.cars.pend;delete S.cars.shame;window.CarGame.init(S);save();close();start();toast('Garagem trazida: '+S.cars.own.length+' carros')};
  $('scopy').onclick=()=>{const t=enc(S);if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Backup copiado'),()=>show(t));else show(t)};
  const show=t=>{$('sarea').innerHTML='<textarea class="fld" readonly></textarea>';$('sarea').firstChild.value=t;$('sarea').firstChild.select()};

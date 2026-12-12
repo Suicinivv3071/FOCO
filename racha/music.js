@@ -8,7 +8,7 @@ const TRACKS=[
  {id:'turbo',n:'Linha de Chegada',g:'Drum and bass',bpm:174}];
 const KEY='racha-music';
 let cfg={on:true,t:'neon',v:.55};try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
+cfg.t='mix';const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 let ctx=null,out=null,duckG=null,src=null,curId='',ducked=false,bufs={},busy=null;
 
