@@ -825,6 +825,7 @@ const CSS=`
 /* modo horizontal (o jogo é jogado com o celular deitado) */
 @media (orientation:landscape) and (max-height:600px){
 #cars{max-width:none}
+@media (max-height:520px){.crrace,#cars.gfs .crrace{height:calc((100svh - 50px)/.68);min-height:0}.crhero{display:none}}
 #crv:has(>.crh){display:grid;grid-template-columns:minmax(250px,40%) minmax(0,1fr);column-gap:16px;align-items:start}
 #crv:has(>.crh)>.crh{grid-column:1;grid-row:1/span 8;position:sticky;top:0;margin:0;border-radius:16px}
 #crv:has(>.crh)>:not(.crh){grid-column:2;min-width:0}
@@ -867,7 +868,7 @@ function home(el){const c=car(),up=ups(c.id);buildStages();const nx=Math.min(NST
  <div class="creng"><button id="cron">${engOn?'Desligar':'Ligar motor'}</button><button id="crrev">Acelerar</button><button id="crblip">Reduzida</button></div></div></div>
  <div class="crsec">Correr <small>arraste para o lado</small></div><div class="crcar crmodes" id="crmd"></div><div class="crdn2" id="crmdd"></div>
  <div class="crsec">Garagem</div><div class="crcar crsm" id="crgs"></div>`;
- {const ls=LAND(),W=ls?Math.max(220,Math.min(300,(el.clientWidth||700)*.36)):Math.max(260,Math.min(620,(el.clientWidth||360)*.82));fillCards($('crmd'),homeCards(),W,Math.round(W*(ls?.42:.48)));const w2=ls?Math.max(120,Math.min(170,(el.clientWidth||700)*.2)):Math.max(140,Math.min(300,(el.clientWidth||360)*.44));fillCards($('crgs'),garCards(),w2,Math.round(w2*.58));carousel($('crmd'),$('crmdd'),HM.m,i=>HM.m=i)}
+ {const ls=LAND(),W=ls?Math.max(230,Math.min(380,(el.clientWidth||700)*.34)):Math.max(260,Math.min(620,(el.clientWidth||360)*.82));fillCards($('crmd'),homeCards(),W,Math.round(W*(ls?.42:.48)));const w2=ls?Math.max(130,Math.min(200,(el.clientWidth||700)*.18)):Math.max(140,Math.min(300,(el.clientWidth||360)*.44));fillCards($('crgs'),garCards(),w2,Math.round(w2*.58));carousel($('crmd'),$('crmdd'),HM.m,i=>HM.m=i)}
  $('crmot').onclick=()=>{PV={id:c.id,k:'eng',l:lvl(up,'eng'),back:'home'};go('part')};
  $('cron').onclick=async()=>{await Snd.init();if(engOn){engOn=false;if(gv){gv.set({g:0});}$('cron').textContent='Ligar motor';$('cron').classList.remove('on')}else{engStart()}};
  const rb=$('crrev');const dn=async e=>{e.preventDefault();rb.classList.add('on');revHold=true;if(!engOn)await engStart()},upF=()=>{rb.classList.remove('on');revHold=false};

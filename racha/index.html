@@ -27,6 +27,7 @@ header h1{margin:0;font:italic 900 24px system-ui;letter-spacing:1px;background:
 .gear{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1d2333}.gear svg{width:22px;height:22px}
 main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px max(14px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 #cars{max-width:720px;margin:0 auto}
+@media (orientation:landscape) and (max-height:520px){header,main{zoom:.68}.sheet .sbox{zoom:.8;max-width:620px}.toast{zoom:.8}}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:50;max-width:calc(100% - 32px);text-align:center}
 .toast.on{display:block}
@@ -62,7 +63,7 @@ textarea.fld{min-height:90px;font:12px monospace}
 <div class="welcome" id="welcome"><div class="wb"><h2>RACHA</h2><p>Arrancadas de meia milha, garagem, peças e racha online valendo dólares ou a chave do carro.</p><input class="fld" id="wname" maxlength="20" placeholder="Seu nome de piloto" autocomplete="nickname"><button class="pri" id="wgo">Acelerar</button><p style="font-size:13px;margin-top:14px">Já tem garagem no Foco? Depois, em Ajustes, dá para trazer os carros.</p></div></div>
 <div class="sheet" id="sheet"><div class="sbox" id="sbox"></div></div>
 <div class="toast" id="toast"></div>
-<script src="cars.js?v=65"></script>
+<script src="cars.js?v=66"></script>
 <script src="online.js?v=5"></script>
 <script src="circuit.js?v=1"></script>
 <script src="career.js?v=4"></script>
