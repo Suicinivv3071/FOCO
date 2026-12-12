@@ -9,6 +9,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -27,6 +29,8 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private boolean offlineShown = false;
+    private ValueCallback<Uri[]> filePick;
+    private static final int PICK = 71;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -70,6 +74,22 @@ public class MainActivity extends Activity {
             }
         });
 
+        // seletor de arquivos (foto do perfil)
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (filePick != null) filePick.onReceiveValue(null);
+                filePick = cb;
+                try {
+                    Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("image/*");
+                    startActivityForResult(Intent.createChooser(i, "Escolher foto"), PICK);
+                } catch (Exception e) { filePick = null; cb.onReceiveValue(null); return false; }
+                return true;
+            }
+        });
+
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl(HOME);
     }
@@ -81,6 +101,16 @@ public class MainActivity extends Activity {
         "<p>Na primeira vez o Racha precisa de internet para baixar o jogo. Depois ele abre mesmo offline (menos o racha online).</p>" +
         "<button style='background:#ff5a36;color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:17px' " +
         "onclick='location.href=\"" + HOME + "\"'>Tentar de novo</button></body></html>";
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != PICK || filePick == null) return;
+        Uri[] r = null;
+        if (res == RESULT_OK && data != null && data.getData() != null) r = new Uri[]{data.getData()};
+        filePick.onReceiveValue(r);
+        filePick = null;
+    }
 
     @Override
     public void onBackPressed() {
