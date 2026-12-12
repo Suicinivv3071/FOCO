@@ -553,7 +553,7 @@ const BO2={fag:{rh:.385,ra:.13,rb:.55,hood:.19,nose:.13,wx:.71},ves:{rh:.35,wx:.
  tor:{rh:.285,ra:.4,rb:.62,hood:.2,nose:.16,wx:.8,tail:.19},pen:{rh:.28,ra:.42,rb:.6,hood:.17,nose:.12,deck:.15,wx:.79},cic:{rh:.305,ra:.3,rb:.5,hood:.2,nose:.16,deck:.12,wx:.72,wing:1},sam:{rh:.295,ra:.36,rb:.6,hood:.19,nose:.14,deck:.14,wx:.76,wing:3},est:{rh:.315,ra:.34,rb:.64,hood:.22,nose:.17,deck:.22,wx:.78},
  brv:{rh:.32,ra:.4,rb:.6,hood:.25,nose:.22,deck:.2,wx:.78},pot:{rh:.305,ra:.36,rb:.58,hood:.215,nose:.18,deck:.19,wx:.74},ral:{rh:.34,ra:.28,rb:.58,hood:.2,nose:.15},ven:{rh:.325,ra:.3,rb:.62,hood:.23,nose:.17},
  fal:{rh:.285,ra:.34,rb:.56,hood:.18,nose:.13,deck:.12,wx:.74},jac:{rh:.275,ra:.3,rb:.54,hood:.16,nose:.12,deck:.09,wx:.72},fra:{rh:.28,ra:.28,rb:.52,hood:.21,nose:.15,wx:.62},lor:{rh:.3,ra:.32,rb:.56,hood:.22,nose:.16,deck:.18,wx:.66},bra:{rh:.24,ra:.38,rb:.54,hood:.115,nose:.095},fur:{rh:.25,ra:.3,rb:.5,hood:.13,nose:.12}};
-Object.keys(BO2).forEach(k=>{BO[k]=Object.assign(BO[k]||{},BO2[k])});
+/* BO2 (silhuetas refinadas em 12/12) desativado: o Vini preferiu os desenhos originais dos carros */
 const bodyOf=c=>{const B=Object.assign({},BODY[c.b],BO[c.id]||{});if(B.belt==null)B.belt=Math.max(B.tail,B.hood)+.008;return B};
 const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=k<0?0:255,t=Math.abs(k);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return 'rgb('+r+','+g+','+b+')'};
 /* curva suave que passa por todos os pontos (Catmull-Rom); pontos com 3º valor 1 viram quina */
